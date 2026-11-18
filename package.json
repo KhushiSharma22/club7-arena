@@ -7,8 +7,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "admin:create": "tsx scripts/create-admin.ts",
-    "test": "tsx --test tests/*.test.ts"
+    "admin:create": "node --env-file-if-exists=.env.local --import tsx scripts/create-admin.ts",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "db:backup": "node --env-file-if-exists=.env.local --import tsx scripts/backup-db.ts",
+    "test:seed": "node --env-file-if-exists=.env.local --import tsx scripts/seed-test-slots.ts",
+    "test:backend": "node --env-file-if-exists=.env.local --import tsx scripts/backend-smoke.ts"
   },
   "dependencies": {
     "better-sqlite3": "^12.11.1",

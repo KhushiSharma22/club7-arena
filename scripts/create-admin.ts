@@ -10,7 +10,7 @@ try {
   if (!process.env.ADMIN_PASSWORD) {
     const directory = path.join(process.cwd(), ".data"); mkdirSync(directory, {recursive:true, mode:0o700});
     const filename = path.join(directory, `admin-${Date.now()}.txt`);
-    writeFileSync(filename, `Club 7 local staff sign-in\nURL: http://127.0.0.1:3000/admin\nEmail: ${email}\nPassword: ${password}\n\nKeep this file private. Delete after storing the credentials in your password manager.\n`, {mode:0o600});
+    writeFileSync(filename, `Club 7 local staff sign-in\nURL: ${process.env.APP_ORIGIN || "http://127.0.0.1:3000"}/admin\nEmail: ${email}\nPassword: ${password}\n\nKeep this file private. Delete after storing the credentials in your password manager.\n`, {mode:0o600});
     console.log(`Staff account created. Credentials saved privately to ${filename}`);
   } else console.log("Staff account created.");
 } catch (e) { console.error(e instanceof Error && e.message.includes("UNIQUE") ? "An account with this email already exists." : "Could not create account. Check email and password (12–128 characters)."); process.exit(1); }

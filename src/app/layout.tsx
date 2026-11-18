@@ -1,3 +1,5 @@
+import { SubmissionProvider } from "@/components/site/SubmissionFlow";
+import { isClientPreview } from "@/lib/preview-mode";
 import type { Metadata } from "next";
 import { Bebas_Neue, Inter } from "next/font/google";
 import SiteHeader from "@/components/site/SiteHeader";
@@ -108,7 +110,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
         />
         <SiteHeader />
-        {children}
+        <SubmissionProvider enabled={!isClientPreview()}>{children}</SubmissionProvider>
         <footer className="site-contact-footer"><span>Club 7 · Sector 89, Faridabad</span><a href="tel:+919911046717">Call us: 9911046717</a><a href="https://wa.me/919911046717" target="_blank" rel="noopener noreferrer">WhatsApp: 9911046717 ↗</a></footer>
         <WhatsAppFloat />
       </body>

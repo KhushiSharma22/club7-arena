@@ -24,7 +24,8 @@ test("staff sessions authenticate, expire and revoke",()=>{
 });
 test("weekly publishing respects weekdays, overlaps and shared resources",()=>{
  assert.deepEqual(createSlots(template,admin),{created:2,skipped:0});
- assert.deepEqual(createSlots({...template,sport:"football",resource:"TEST  COURT"},admin),{created:0,skipped:2});
+ assert.deepEqual(createSlots({...template,sport:"football",resource:"TEST  COURT"},admin),{created:2,skipped:0});
+ assert.deepEqual(createSlots({...template,resource:"TEST  COURT"},admin),{created:0,skipped:2});
  const result=createSlots({...template,resource:"Week court",to:"2099-01-07",weekdays:[1,3,5]},admin);assert.equal(result.created,6);
  assert.throws(()=>createSlots({...template,duration:90},admin));
  assert.throws(()=>createSlots({...template,from:"2099-02-30"},admin));

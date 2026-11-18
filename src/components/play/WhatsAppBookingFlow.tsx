@@ -5,7 +5,7 @@ import { PLAY_SPORTS, type PlaySportId } from "@/lib/play-data";
 import { addDays, fromISODate, fullDateLabel, getTodayInKolkata, shortDateLabel, shortDayLabel, toISODate } from "@/lib/date-utils";
 import { manualBookingMessage, validateManualBooking, type ManualBooking, type ManualBookingErrors } from "@/lib/manual-booking";
 import { whatsappHref } from "@/lib/constants";
-import WhatsAppDraft from "@/components/site/WhatsAppDraft";
+import {useEnquirySubmission,SubmissionResult} from "@/components/site/SubmissionFlow";
 
 function Field({ label, error, ...props }: InputHTMLAttributes<HTMLInputElement> & { label: string; error?: string }) {
   return <label>{label}<input {...props} aria-invalid={!!error} aria-describedby={error ? `${props.id}-error` : undefined} />{error && <span className="booking-field-error" id={`${props.id}-error`}>{error}</span>}</label>;
@@ -21,14 +21,14 @@ export default function WhatsAppBookingFlow({ activeId, onSelect }: { activeId: 
   const [people, setPeople] = useState("");
   const [notes, setNotes] = useState("");
   const [errors, setErrors] = useState<ManualBookingErrors>({});
-  const [draft, setDraft] = useState("");
+  const submission = useEnquirySubmission();
   const selectedDate = date || today;
   const sport = PLAY_SPORTS.find(s => s.id === activeId)!;
   useEffect(() => {
     const update = () => setToday(toISODate(getTodayInKolkata()));
     update(); const timer = setInterval(update, 30000); return () => clearInterval(timer);
   }, []);
-  function submit(e: FormEvent<HTMLFormElement>) {
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data: ManualBooking = { sport: activeId, date: selectedDate, time, duration, name, phone, email, people, notes };
     const next = validateManualBooking(data);
@@ -39,13 +39,13 @@ export default function WhatsAppBookingFlow({ activeId, onSelect }: { activeId: 
       return;
     }
     const href = whatsappHref(manualBookingMessage(data));
-    window.open(href, "_blank", "noopener,noreferrer");
-    setDraft(href);
+    await submission.submit({...data,type:"booking",preferredDate:data.date},href);
   }
   return <main id="book-enquiry" className="booking-page">
     <header className="booking-heading"><p>CLUB 7 / BOOK A SLOT</p><h1>Make time for your game.</h1><span>Choose your preferred time and share your details on WhatsApp. Club 7 will confirm your slot directly.</span></header>
     <div className="booking-preview-note"><strong>Bookings confirmed by Club 7</strong><span>Times are preferences, not live availability. The team confirms the slot, price and payment on WhatsApp.</span></div>
-    {draft ? <WhatsAppDraft href={draft} onEdit={() => setDraft("")} /> : <form className="booking-layout" onSubmit={submit} noValidate>
+    {submission.error && <p role="alert">{submission.error}</p>}
+    {submission.result ? <SubmissionResult result={submission.result} onEdit={submission.clear} /> : <form className="booking-layout" onSubmit={submit} noValidate>
       <div className="booking-fields">
         <section className="booking-step" aria-labelledby="slot-title"><div className="booking-step-title"><span>01</span><div><h2 id="slot-title">Choose your preferred slot</h2><p>All times in IST · Subject to confirmation</p></div></div>
           <label className="booking-label" htmlFor="booking-sport">Sport</label><select id="booking-sport" value={activeId} onChange={e => onSelect(e.target.value as PlaySportId)}>{PLAY_SPORTS.map(s => <option key={s.id} value={s.id}>{s.shortName}</option>)}</select>
@@ -59,7 +59,7 @@ export default function WhatsAppBookingFlow({ activeId, onSelect }: { activeId: 
           <label className="booking-notes">Anything we should know? <span>(optional)</span><textarea id="request-notes" rows={3} maxLength={500} placeholder="Equipment questions, preferred turf or anything about your group." value={notes} onChange={e=>setNotes(e.target.value)} /></label>
         </section>
       </div>
-      <aside className="booking-summary"><div className="booking-summary-heading"><span>YOUR REQUEST</span><span>CLUB<span className="booking-brand-seven">7</span></span></div><h2>{sport.shortName}</h2><p className="booking-venue">Sector 89, Faridabad</p><dl className="booking-slot-details"><div><dt>Preferred date</dt><dd>{selectedDate ? fullDateLabel(fromISODate(selectedDate)) : "Choose a date"}</dd></div><div><dt>Start time</dt><dd>{time ? `${time} IST` : "Choose a time"}</dd></div><div><dt>Duration</dt><dd>{duration} minutes</dd></div><div><dt>Group size</dt><dd>{people || "—"}</dd></div></dl><div className="booking-manual-price"><strong>Price confirmed by Club 7</strong><p>The team will check availability and share the total and payment details with you.</p></div><button className="booking-pay" type="submit">Request slot on WhatsApp <span aria-hidden="true">↗</span></button><p className="booking-payment-note">Review the prefilled message and tap Send.<br />No online payment is collected.</p><div className="booking-summary-foot">This enquiry does not hold a slot. Your booking is confirmed only by the Club 7 team.</div><a className="booking-call" href="tel:+919911046717">Need help? Call 9911046717</a></aside>
+      <aside className="booking-summary"><div className="booking-summary-heading"><span>YOUR REQUEST</span><span>CLUB<span className="booking-brand-seven">7</span></span></div><h2>{sport.shortName}</h2><p className="booking-venue">Sector 89, Faridabad</p><dl className="booking-slot-details"><div><dt>Preferred date</dt><dd>{selectedDate ? fullDateLabel(fromISODate(selectedDate)) : "Choose a date"}</dd></div><div><dt>Start time</dt><dd>{time ? `${time} IST` : "Choose a time"}</dd></div><div><dt>Duration</dt><dd>{duration} minutes</dd></div><div><dt>Group size</dt><dd>{people || "—"}</dd></div></dl><div className="booking-manual-price"><strong>Price confirmed by Club 7</strong><p>The team will check availability and share the total and payment details with you.</p></div><button className="booking-pay" type="submit" disabled={submission.busy}>{submission.busy ? "Saving…" : submission.enabled ? "Send slot enquiry" : "Request slot on WhatsApp"} <span aria-hidden="true">↗</span></button><p className="booking-payment-note">Review the prefilled message and tap Send.<br />No online payment is collected.</p><div className="booking-summary-foot">This enquiry does not hold a slot. Your booking is confirmed only by the Club 7 team.</div><a className="booking-call" href="tel:+919911046717">Need help? Call 9911046717</a></aside>
     </form>}
   </main>;
 }

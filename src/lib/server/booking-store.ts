@@ -1,3 +1,4 @@
+import { resourceKey } from "./resources";
 import { randomUUID } from "node:crypto";
 import { getDb } from "./db";
 import { hash } from "./auth";
@@ -22,7 +23,7 @@ function minutes(value: unknown, allowEnd = false) {
   if (typeof value !== "string" || !/^([01]\d|2[0-3]):[0-5]\d$/.test(value)) throw new ApiError(400, "Enter a valid time.");
   return Number(value.slice(0,2)) * 60 + Number(value.slice(3));
 }
-function audit(adminId: string, action: string, target: string) { getDb().prepare("INSERT INTO audit(adminId, action, target, createdAt) VALUES (?, ?, ?, ?)").run(adminId, action, target, Date.now()); }
+export function audit(adminId: string, action: string, target: string) { getDb().prepare("INSERT INTO audit(adminId, action, target, createdAt) VALUES (?, ?, ?, ?)").run(adminId, action, target, Date.now()); }
 export function createSlots(data: Record<string, unknown>, adminId: string) {
   const sport = sportValue(data.sport), resource = text(data.resource, "court or turf name", 60);
   const from = dateValue(data.from), to = dateValue(data.to);
@@ -35,7 +36,7 @@ export function createSlots(data: Record<string, unknown>, adminId: string) {
   const weekdays = data.weekdays as number[], db = getDb();
   return db.transaction(() => {
     let created = 0, skipped = 0;
-    const overlap = db.prepare("SELECT id FROM slots WHERE resourceKey = ? AND startsAt < ? AND endsAt > ? LIMIT 1");
+    const overlap = db.prepare("SELECT id FROM slots WHERE resourceKey = ? AND sport = ? AND startsAt < ? AND endsAt > ? LIMIT 1");
     const insert = db.prepare("INSERT INTO slots(id,sport,resource,resourceKey,startsAt,endsAt,pricePaise,maxPeople,createdBy,createdAt) VALUES (?,?,?,?,?,?,?,?,?,?)");
     for (let day = 0; day <= days; day++) {
       const date = new Date(Date.parse(from) + day * 86400000);
@@ -44,9 +45,9 @@ export function createSlots(data: Record<string, unknown>, adminId: string) {
       for (let time = start; time + duration <= end; time += duration) {
         const startsAt = midnight + time * 60000, endsAt = startsAt + duration * 60000;
         if (startsAt <= Date.now()) { skipped++; continue; }
-        if (overlap.get(resource.toLowerCase().replace(/\s+/g, " "), endsAt, startsAt)) { skipped++; continue; }
+        if (overlap.get(resourceKey(resource), sport, endsAt, startsAt)) { skipped++; continue; }
         const id = randomUUID();
-        insert.run(id, sport, resource, resource.toLowerCase().replace(/\s+/g, " "), startsAt, endsAt, pricePaise, maxPeople, adminId, Date.now()); created++;
+        insert.run(id, sport, resource, resourceKey(resource), startsAt, endsAt, pricePaise, maxPeople, adminId, Date.now()); created++;
       }
     }
     audit(adminId, "slots.publish", JSON.stringify({ created, skipped, sport, from, to }));
@@ -54,23 +55,29 @@ export function createSlots(data: Record<string, unknown>, adminId: string) {
   }).immediate();
 }
 const slotColumns = "s.id,s.sport,s.resource,s.startsAt,s.endsAt,s.pricePaise,s.maxPeople,s.state,s.version";
+export function expireHolds(now = Date.now()) {
+  getDb().prepare("UPDATE bookings SET status = 'cancelled', cancelledReason = 'Checkout hold expired' WHERE status = 'pending' AND bookingMode = 'checkout' AND holdExpiresAt <= ?").run(now);
+}
 export function availableSlots(sport: unknown, date: unknown) {
+  expireHolds();
   const day = dateValue(date), game = sportValue(sport);
   const start = Date.parse(`${day}T00:00:00+05:30`);
-  return getDb().prepare(`SELECT ${slotColumns} FROM slots s WHERE s.sport = ? AND s.startsAt >= ? AND s.startsAt < ? AND s.startsAt > ? AND s.state = 'open' AND NOT EXISTS (SELECT 1 FROM bookings b WHERE b.slotId = s.id AND b.status IN ('pending','confirmed')) ORDER BY s.startsAt, s.resource`).all(game, start, start + 86400000, Date.now()) as Slot[];
+  return getDb().prepare(`SELECT ${slotColumns} FROM slots s WHERE s.sport = ? AND s.startsAt >= ? AND s.startsAt < ? AND s.startsAt > ? AND s.state = 'open' AND NOT EXISTS (SELECT 1 FROM bookings b JOIN slots occupied ON occupied.id=b.slotId WHERE occupied.resourceKey=s.resourceKey AND occupied.startsAt<s.endsAt AND occupied.endsAt>s.startsAt AND b.status IN ('pending','confirmed')) ORDER BY s.startsAt, s.resource`).all(game, start, start + 86400000, Date.now()) as Slot[];
 }
 export function adminSlots(from: unknown, to: unknown) {
+  expireHolds();
   const start = Date.parse(`${dateValue(from)}T00:00:00+05:30`), end = Date.parse(`${dateValue(to)}T00:00:00+05:30`) + 86400000;
   if (end < start || end - start > 91 * 86400000) throw new ApiError(400, "Choose a range of up to 90 days.");
-  return getDb().prepare(`SELECT ${slotColumns}, EXISTS(SELECT 1 FROM bookings b WHERE b.slotId = s.id AND b.status IN ('pending','confirmed')) as booked FROM slots s WHERE startsAt >= ? AND startsAt < ? ORDER BY startsAt, resource`).all(start, end) as Slot[];
+  return getDb().prepare(`SELECT ${slotColumns}, EXISTS(SELECT 1 FROM bookings b JOIN slots occupied ON occupied.id=b.slotId WHERE occupied.resourceKey=s.resourceKey AND occupied.startsAt<s.endsAt AND occupied.endsAt>s.startsAt AND b.status IN ('pending','confirmed')) as booked FROM slots s WHERE startsAt >= ? AND startsAt < ? ORDER BY startsAt, resource`).all(start, end) as Slot[];
 }
 export function updateSlot(data: Record<string, unknown>, adminId: string) {
+  expireHolds();
   const id = text(data.id, "slot"), db = getDb();
   return db.transaction(() => {
     const slot = db.prepare("SELECT * FROM slots WHERE id = ?").get(id) as Slot | undefined;
     if (!slot) throw new ApiError(404, "Slot not found.");
     if (slot.startsAt <= Date.now()) throw new ApiError(409, "Past slots cannot be changed.");
-    if (db.prepare("SELECT id FROM bookings WHERE slotId = ? AND status IN ('pending','confirmed')").get(id)) throw new ApiError(409, "This slot is booked. Cancel the booking before changing it.");
+    if (db.prepare("SELECT b.id FROM bookings b JOIN slots occupied ON occupied.id=b.slotId WHERE occupied.resourceKey=? AND occupied.startsAt<? AND occupied.endsAt>? AND b.status IN ('pending','confirmed')").get(resourceKey(slot.resource),slot.endsAt,slot.startsAt)) throw new ApiError(409, "This slot is booked. Cancel the booking before changing it.");
     if (data.state !== "open" && data.state !== "closed") throw new ApiError(400, "Invalid slot state.");
     const price = integer(data.pricePaise, "price", 0, 10000000), max = integer(data.maxPeople, "group size", 1, 100);
     db.prepare("UPDATE slots SET state = ?, pricePaise = ?, maxPeople = ?, version = version + 1 WHERE id = ?").run(data.state, price, max, id);
@@ -78,7 +85,8 @@ export function updateSlot(data: Record<string, unknown>, adminId: string) {
     return { ok: true };
   }).immediate();
 }
-export function reserveSlot(data: Record<string, unknown>) {
+export function reserveSlot(data: Record<string, unknown>, checkout = false) {
+  expireHolds();
   const slotId = text(data.slotId, "slot"), name = text(data.name, "name"), email = text(data.email, "email", 254).toLowerCase(), phone = text(data.phone, "phone", 25);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new ApiError(400, "Enter a valid email address.");
   if (!/^[+\d ()-]+$/.test(phone) || phone.replace(/\D/g, "").length < 8 || phone.replace(/\D/g, "").length > 15) throw new ApiError(400, "Enter a valid phone number.");
@@ -95,24 +103,34 @@ export function reserveSlot(data: Record<string, unknown>) {
       return { id: existing.id, totalPaise: existing.totalPaise, status: existing.status };
     }
     const slot = db.prepare("SELECT * FROM slots WHERE id = ?").get(slotId) as Slot | undefined;
-    if (!slot || slot.state !== "open" || slot.startsAt <= Date.now() || db.prepare("SELECT id FROM bookings WHERE slotId = ? AND status IN ('pending','confirmed')").get(slotId)) throw new ApiError(409, "This slot is no longer available. Please choose another.");
+    if (!slot || slot.state !== "open" || slot.startsAt <= Date.now() || db.prepare("SELECT b.id FROM bookings b JOIN slots occupied ON occupied.id=b.slotId WHERE occupied.resourceKey=? AND occupied.startsAt<? AND occupied.endsAt>? AND b.status IN ('pending','confirmed')").get(resourceKey(slot.resource),slot.endsAt,slot.startsAt)) throw new ApiError(409, "This slot is no longer available. Please choose another.");
     if (slot.pricePaise !== expectedPrice || slot.version !== expectedVersion) throw new ApiError(409, "The venue updated this slot. Review the latest details and select it again.");
     if (people > slot.maxPeople) throw new ApiError(400, `This slot allows up to ${slot.maxPeople} people.`);
     const id = randomUUID();
+    if (checkout && slot.pricePaise < 100) throw new ApiError(400, "Online payment requires a slot price of at least ₹1. Please contact the venue.");
     db.prepare("INSERT INTO bookings(id,slotId,name,email,phone,people,notes,totalPaise,requestKey,requestHash,createdAt) VALUES (?,?,?,?,?,?,?,?,?,?,?)").run(id, slotId, name, email, phone, people, notes, slot.pricePaise, requestKey, requestHash, Date.now());
+    if (checkout) db.prepare("UPDATE bookings SET bookingMode = 'checkout', holdExpiresAt = ? WHERE id = ?").run(Date.now() + 15 * 60000, id);
     return { id, totalPaise: slot.pricePaise, status: "pending" };
   }).immediate();
 }
 export function listBookings(from: unknown, to: unknown) {
+  expireHolds();
   const start = Date.parse(`${dateValue(from)}T00:00:00+05:30`), end = Date.parse(`${dateValue(to)}T00:00:00+05:30`) + 86400000;
   if (end < start || end - start > 91 * 86400000) throw new ApiError(400, "Choose a range of up to 90 days.");
-  return getDb().prepare("SELECT b.id,b.slotId,b.name,b.email,b.phone,b.people,b.notes,b.totalPaise,b.status,b.paymentStatus,b.createdAt,s.sport,s.resource,s.startsAt,s.endsAt FROM bookings b JOIN slots s ON s.id = b.slotId WHERE s.startsAt >= ? AND s.startsAt < ? ORDER BY b.createdAt DESC").all(start, end) as Booking[];
+  return getDb().prepare(`SELECT b.id,b.slotId,b.name,b.email,b.phone,b.people,b.notes,b.totalPaise,b.status,b.paymentStatus,b.createdAt,b.bookingMode,b.holdExpiresAt,b.cancelledReason,b.paymentReview,
+    (SELECT orderId FROM paymentOrders WHERE bookingId=b.id) as orderId,
+    (SELECT state FROM paymentOrders WHERE bookingId=b.id) as orderState,
+    (SELECT id FROM payments WHERE bookingId=b.id ORDER BY updatedAt DESC LIMIT 1) as paymentId,
+    COALESCE((SELECT SUM(amountPaise) FROM payments WHERE bookingId=b.id AND status IN ('captured','refunded')),CASE WHEN b.paymentStatus='paid' THEN b.totalPaise ELSE 0 END) as paidAmountPaise,
+    COALESCE((SELECT SUM(refundedPaise) FROM payments WHERE bookingId=b.id),0) as refundedPaise,s.sport,s.resource,s.startsAt,s.endsAt FROM bookings b JOIN slots s ON s.id = b.slotId WHERE s.startsAt >= ? AND s.startsAt < ? ORDER BY b.createdAt DESC`).all(start, end) as Booking[];
 }
 export function updateBooking(data: Record<string, unknown>, adminId: string) {
+  expireHolds();
   const id = text(data.id, "booking"), db = getDb();
   return db.transaction(() => {
     const booking = db.prepare("SELECT * FROM bookings WHERE id = ?").get(id) as Booking | undefined;
     if (!booking) throw new ApiError(404, "Booking not found.");
+    if (booking.bookingMode === "checkout" && data.action !== "cancel") throw new ApiError(409, "Online bookings are confirmed only by verified captured payments. Use payment reconciliation instead.");
     if (data.action === "cancel") {
       db.prepare("UPDATE bookings SET status = 'cancelled' WHERE id = ?").run(id);
     } else if (data.action === "approve" && booking.status === "pending") {

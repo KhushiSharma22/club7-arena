@@ -1,6 +1,6 @@
 "use client";
 
-import WhatsAppDraft from "@/components/site/WhatsAppDraft";
+import {useEnquirySubmission,SubmissionResult} from "@/components/site/SubmissionFlow";
 import { useState } from "react";
 import type { ChangeEvent, FormEvent, InputHTMLAttributes } from "react";
 import { useRevealOnView } from "@/lib/useRevealOnView";
@@ -48,13 +48,7 @@ type EnquiryFormProps = {
   headcountPlaceholder?: string;
 };
 
-/**
- * The single-purpose sibling of the old multi-occasion planner: the
- * page itself already says what's being planned, so there's no
- * occasion picker here — one occasion, one compact form. Same
- * WhatsApp hand-off as everywhere else on the site (no backend for
- * events exists), just a shorter path to it.
- */
+/** Saves structured enquiries to the staff inbox; presentation builds retain WhatsApp handoff. */
 export default function EnquiryForm({
   occasion,
   eyebrow = "Let's make it happen",
@@ -72,7 +66,7 @@ export default function EnquiryForm({
   const [date, setDate] = useState("");
   const [notes, setNotes] = useState("");
   const [errors, setErrors] = useState<Errors>({});
-  const [draft, setDraft] = useState("");
+  const submission = useEnquirySubmission();
 
   function validate(): Errors {
     const next: Errors = {};
@@ -84,7 +78,7 @@ export default function EnquiryForm({
     return next;
   }
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     const next = validate();
     setErrors(next);
@@ -104,8 +98,7 @@ export default function EnquiryForm({
     ].filter(Boolean);
 
     const href = whatsappHref(lines.join("\n"));
-    window.open(href, "_blank", "noopener,noreferrer");
-    setDraft(href);
+    await submission.submit({type:occasion === "Birthday" ? "birthday" : "corporate",name,phone,headcount,preferredDate:date,notes}, href);
   }
 
   return (
@@ -131,10 +124,11 @@ export default function EnquiryForm({
         className="mt-12 max-w-xl transition-[opacity,transform] duration-700 ease-out md:mt-14"
         style={{ opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(20px)", transitionDelay: visible ? "140ms" : "0ms" }}
       >
-        {draft ? (
-          <WhatsAppDraft href={draft} onEdit={() => setDraft("")} />
+        {submission.result ? (
+          <SubmissionResult result={submission.result} onEdit={submission.clear} />
         ) : (
           <form onSubmit={handleSubmit} noValidate className="events-plan-form flex flex-col gap-y-9">
+            {submission.error && <p className="submission-error" role="alert">{submission.error}</p>}
             <div className="grid grid-cols-1 gap-x-8 gap-y-9 sm:grid-cols-2">
               <FormRow id="plan-name" label="Name" type="text" autoComplete="name" value={name} onChange={(e: ChangeEvent<HTMLInputElement>) => setName(e.target.value)} error={errors.name} />
               <FormRow
@@ -188,13 +182,14 @@ export default function EnquiryForm({
 
             <div className="mt-2 flex flex-col items-start gap-3">
               <button
+                disabled={submission.busy}
                 type="submit"
                 className="inline-flex items-center gap-2 bg-c7-red px-7 py-4 font-body text-body font-medium uppercase tracking-[0.08em] text-c7-ink transition-colors hover:bg-c7-red-dim focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-c7-red"
               >
-                Continue on WhatsApp
+                {submission.busy ? "Saving…" : submission.enabled ? "Send enquiry" : "Continue on WhatsApp"}
                 <span aria-hidden="true">↗</span>
               </button>
-              <p className="font-body text-body-sm text-c7-ink-dim">Review your enquiry in WhatsApp, then send it to our team.</p>
+              <p className="font-body text-body-sm text-c7-ink-dim">{submission.enabled ? "Your enquiry is saved for our team to follow up." : "Review your enquiry in WhatsApp, then send it to our team."}</p>
             </div>
 
             <div className="border-t border-c7-line/15 pt-6">

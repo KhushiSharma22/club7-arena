@@ -1,6 +1,6 @@
 "use client";
 
-import WhatsAppDraft from "@/components/site/WhatsAppDraft";
+import {useEnquirySubmission,SubmissionResult} from "@/components/site/SubmissionFlow";
 import { useState } from "react";
 import type { ChangeEvent, FormEvent, InputHTMLAttributes } from "react";
 import { useRevealOnView } from "@/lib/useRevealOnView";
@@ -38,16 +38,7 @@ function Field({
   );
 }
 
-/**
- * A team-registration form, not a generic enquiry — the field set
- * (team name, captain, squad size, sport, timing) is what a team
- * actually needs to supply before Club 7 can slot them into a
- * tournament, informed by how other Faridabad venues structure their
- * own tournament sign-ups. Same WhatsApp hand-off as the rest of the
- * site: no live tournament calendar or entry fee exists to quote here
- * honestly, so this registers interest and Club 7 follows up with
- * dates and pricing once a fixture is set.
- */
+/** Saves structured enquiries to the staff inbox; presentation builds retain WhatsApp handoff. */
 export default function TournamentForm() {
   const { ref, visible } = useRevealOnView<HTMLDivElement>(0.15);
 
@@ -60,7 +51,7 @@ export default function TournamentForm() {
   const [timing, setTiming] = useState<(typeof TOURNAMENT_TIMING)[number] | "">("");
   const [players, setPlayers] = useState("");
   const [errors, setErrors] = useState<Errors>({});
-  const [draft, setDraft] = useState("");
+  const submission = useEnquirySubmission();
 
   function validate(): Errors {
     const next: Errors = {};
@@ -74,7 +65,7 @@ export default function TournamentForm() {
     return next;
   }
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     const next = validate();
     setErrors(next);
@@ -97,8 +88,7 @@ export default function TournamentForm() {
     ].filter(Boolean);
 
     const href = whatsappHref(lines.join("\n"));
-    window.open(href, "_blank", "noopener,noreferrer");
-    setDraft(href);
+    await submission.submit({type:"tournament",name:captain,phone,email,team,sport,squad,timing,players}, href);
   }
 
   return (
@@ -126,10 +116,11 @@ export default function TournamentForm() {
         className="mt-12 max-w-xl transition-[opacity,transform] duration-700 ease-out md:mt-14"
         style={{ opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(20px)", transitionDelay: visible ? "140ms" : "0ms" }}
       >
-        {draft ? (
-          <WhatsAppDraft href={draft} onEdit={() => setDraft("")} />
+        {submission.result ? (
+          <SubmissionResult result={submission.result} onEdit={submission.clear} />
         ) : (
           <form onSubmit={handleSubmit} noValidate className="events-plan-form flex flex-col gap-y-9">
+            {submission.error && <p className="submission-error" role="alert">{submission.error}</p>}
             <div className="grid grid-cols-1 gap-x-8 gap-y-9 sm:grid-cols-2">
               <Field id="team-name" label="Team Name" type="text" value={team} onChange={(e: ChangeEvent<HTMLInputElement>) => setTeam(e.target.value)} error={errors.team} />
               <Field id="team-captain" label="Captain / Contact Name" type="text" value={captain} onChange={(e: ChangeEvent<HTMLInputElement>) => setCaptain(e.target.value)} error={errors.captain} />
@@ -233,13 +224,14 @@ export default function TournamentForm() {
 
             <div className="mt-2 flex flex-col items-start gap-3">
               <button
+                disabled={submission.busy}
                 type="submit"
                 className="inline-flex items-center gap-2 bg-c7-red px-7 py-4 font-body text-body font-medium uppercase tracking-[0.08em] text-c7-ink transition-colors hover:bg-c7-red-dim focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-c7-red"
               >
-                Register on WhatsApp
+                {submission.busy ? "Saving…" : submission.enabled ? "Register interest" : "Register on WhatsApp"}
                 <span aria-hidden="true">↗</span>
               </button>
-              <p className="font-body text-body-sm text-c7-ink-dim">Review your team&apos;s details in WhatsApp, then send it to our team.</p>
+              <p className="font-body text-body-sm text-c7-ink-dim">{submission.enabled ? "Your details are saved securely for Club 7 to follow up." : "Review your team’s details in WhatsApp, then send it to our team."}</p>
             </div>
 
             <div className="border-t border-c7-line/15 pt-6">

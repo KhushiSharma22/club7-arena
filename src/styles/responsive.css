@@ -205,3 +205,5 @@ main figure, main article, main fieldset, .events-hero > *, .academy-hero > *, .
  .academy-page .academy-practice-photo { width: min(100%, 340px); margin-inline: auto; }
  .academy-page .academy-practice-photo img { aspect-ratio: 9 / 16; object-fit: contain; }
 }
+
+.submission-error {padding:14px;border:1px solid #e9ad9b66;color:#f0c1b2;line-height:1.7;overflow-wrap:anywhere}.events-plan-form button:disabled,.academy-enquiry button:disabled{opacity:.6;cursor:wait}.booking-receipt dd,.whatsapp-draft strong{overflow-wrap:anywhere}.booking-receipt>button{margin:12px 12px 0 0;min-height:48px}.booking-receipt .booking-pay{width:auto;max-width:100%}@media(max-width:599px){.booking-receipt>button,.booking-receipt .booking-pay{width:100%;margin-right:0}}

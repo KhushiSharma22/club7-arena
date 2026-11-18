@@ -1,0 +1,58 @@
+import {test,after} from "node:test";
+import assert from "node:assert/strict";
+import {mkdtempSync,rmSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import {randomUUID,randomBytes,createHmac} from "node:crypto";
+const directory=mkdtempSync(join(tmpdir(),"club7-payments-"));process.env.CLUB7_DB_PATH=join(directory,"test.sqlite");
+process.env.RAZORPAY_KEY_ID="rzp_test_unit";process.env.RAZORPAY_KEY_SECRET="unit-only-secret";process.env.RAZORPAY_WEBHOOK_SECRET="unit-webhook-secret";
+import {getDb} from "../src/lib/server/db";
+import {createAdmin} from "../src/lib/server/auth";
+import {createSlots,availableSlots,updateBooking,listBookings} from "../src/lib/server/booking-store";
+import {startCheckout,createPaymentOrder,verifyCheckout,bookingReceipt,ownedBooking,reconcileBooking,reconcileOrderLink} from "../src/lib/server/payments";
+import {createEnquiry,listEnquiries,updateEnquiry} from "../src/lib/server/enquiries";
+import {processWebhook} from "../src/lib/server/webhooks";
+import {validSignature,type ProviderPayment,type ProviderOrder} from "../src/lib/server/razorpay";
+createAdmin("staff@example.com","unit-only-long-password");const admin=(getDb().prepare("SELECT id FROM admins").get() as {id:string}).id;
+const originalFetch=globalThis.fetch;const orders=new Map<string,ProviderOrder>(),payments=new Map<string,ProviderPayment>();let sequence=0,orderCalls=0,failCreate=false;
+globalThis.fetch=async(input,init)=>{
+ const path=new URL(String(input)).pathname.replace('/v1/','');
+ if(path==='orders'&&init?.method==='POST'){
+  orderCalls++;const data=JSON.parse(String(init.body));const order={id:`order_unit${++sequence}`,...data};orders.set(order.id,order);
+  if(failCreate){failCreate=false;throw new Error('Network interrupted after provider created order');}
+  return Response.json(order);
+ }
+ if(path.startsWith('payments/'))return Response.json(payments.get(path.split('/')[1]));
+ if(path.endsWith('/payments'))return Response.json({items:[...payments.values()].filter(p=>p.order_id===path.split('/')[1])});
+ return Response.json(orders.get(path.split('/')[1]));
+};
+function fixture(){const resource=`Court ${++sequence}`;createSlots({sport:"pickleball",resource,from:"2099-01-01",to:"2099-01-01",start:"18:00",end:"19:00",duration:60,pricePaise:50000,maxPeople:4,weekdays:[0,1,2,3,4,5,6]},admin);const slot=availableSlots("pickleball","2099-01-01").find(s=>s.resource===resource)!;const payload={slotId:slot.id,expectedVersion:slot.version,expectedPricePaise:slot.pricePaise,name:"Test Customer",email:"customer@example.com",phone:"9999999999",people:2,notes:"Test only",requestKey:randomUUID(),checkoutToken:randomBytes(32).toString('hex')};const booking=startCheckout(payload);return {slot,payload,booking,proof:{bookingId:booking.id,token:booking.token}};}
+function payment(orderId:string,status="captured",amount=50000){const p={id:`pay_unit${++sequence}`,order_id:orderId,amount,currency:"INR",status,amount_refunded:0};payments.set(p.id,p);return p;}
+function signed(orderId:string,paymentId:string){return {razorpay_payment_id:paymentId,razorpay_order_id:orderId,razorpay_signature:createHmac('sha256',process.env.RAZORPAY_KEY_SECRET!).update(`${orderId}|${paymentId}`).digest('hex')};}
+function webhook(p:ProviderPayment,event="payment.captured",id=randomUUID()){const raw=JSON.stringify({event,payload:{payment:{entity:{id:p.id}}}});return processWebhook(raw,createHmac('sha256',process.env.RAZORPAY_WEBHOOK_SECRET!).update(raw).digest('hex'),id);}
+after(()=>{globalThis.fetch=originalFetch;getDb().close();rmSync(directory,{recursive:true,force:true});});
+test('checkout retries reuse the booking, preserve hold and reject token theft',()=>{const f=fixture();assert.equal(startCheckout(f.payload).id,f.booking.id);assert.ok(f.booking.holdExpiresAt!>Date.now());assert.throws(()=>startCheckout({...f.payload,checkoutToken:randomBytes(32).toString('hex')}),/access/);assert.throws(()=>ownedBooking({...f.proof,token:randomBytes(32).toString('hex')}),/not found/);assert.throws(()=>updateBooking({id:f.booking.id,action:'approve'},admin),/verified/);});
+test('one order per booking, verified captured payment confirms and duplicate callback is harmless',async()=>{const f=fixture(),before=orderCalls;const o=await createPaymentOrder(f.proof);assert.equal((await createPaymentOrder(f.proof)).orderId,o.orderId);assert.equal(orderCalls,before+1);const p=payment(o.orderId!);const result=await verifyCheckout({...f.proof,...signed(o.orderId!,p.id)});assert.equal(result.status,'confirmed');assert.equal(result.paymentStatus,'paid');assert.equal((await verifyCheckout({...f.proof,...signed(o.orderId!,p.id)})).status,'confirmed');assert.equal(availableSlots('pickleball','2099-01-01').some(s=>s.id===f.slot.id),false);});
+test('bad signatures, wrong amounts, foreign orders and authorization alone do not confirm',async()=>{const f=fixture(),o=await createPaymentOrder(f.proof),p=payment(o.orderId!,'authorized');await assert.rejects(verifyCheckout({...f.proof,...signed(o.orderId!,p.id),razorpay_signature:'0'.repeat(64)}),/signature/);assert.equal((await verifyCheckout({...f.proof,...signed(o.orderId!,p.id)})).paymentStatus,'pending');p.status='captured';p.amount=1;await assert.rejects(verifyCheckout({...f.proof,...signed(o.orderId!,p.id)}),/amount/);p.amount=50000;p.order_id='order_foreign';await assert.rejects(verifyCheckout({...f.proof,...signed(o.orderId!,p.id)}),/belong/);});
+test('expired holds release slots; late capture is recorded for staff review without stealing a replacement booking',async()=>{const f=fixture(),o=await createPaymentOrder(f.proof);getDb().prepare('UPDATE bookings SET holdExpiresAt=1 WHERE id=?').run(f.booking.id);assert.ok(availableSlots('pickleball','2099-01-01').some(s=>s.id===f.slot.id));const replacement=startCheckout({...f.payload,requestKey:randomUUID(),checkoutToken:randomBytes(32).toString('hex')});const p=payment(o.orderId!);const receipt=await verifyCheckout({...f.proof,...signed(o.orderId!,p.id)});assert.equal(receipt.status,'cancelled');assert.equal(receipt.paymentStatus,'paid');assert.equal(receipt.paymentReview,true);assert.equal(bookingReceipt(replacement.id).status,'pending');});
+test('signed webhooks deduplicate and stale failure notifications cannot downgrade a captured payment',async()=>{const f=fixture(),o=await createPaymentOrder(f.proof),p=payment(o.orderId!),eventId=randomUUID();assert.deepEqual(await webhook(p,'payment.captured',eventId),{received:true});assert.deepEqual(await webhook(p,'payment.captured',eventId),{received:true,duplicate:true});await webhook(p,'payment.failed');assert.equal(bookingReceipt(f.booking.id).status,'confirmed');await assert.rejects(processWebhook('{}','x'),/signature/);});
+test('refunds are visible and flagged without pretending cancellation sends a refund',async()=>{const f=fixture(),o=await createPaymentOrder(f.proof),p=payment(o.orderId!);await webhook(p);p.amount_refunded=20000;await webhook(p,'refund.processed');const b=listBookings('2099-01-01','2099-01-01').find(b=>b.id===f.booking.id)!;assert.equal(b.refundedPaise,20000);assert.equal(b.paymentReview,1);updateBooking({id:b.id,action:'cancel'},admin);assert.equal(bookingReceipt(b.id).paymentStatus,'paid');});
+test('uncertain order creation never creates a second order; staff can recover a validated provider receipt',async()=>{const f=fixture(),before=orderCalls;failCreate=true;await assert.rejects(createPaymentOrder(f.proof),/interrupted/);await assert.rejects(createPaymentOrder(f.proof),/review/);assert.equal(orderCalls,before+1);const o=[...orders.values()].find(o=>o.receipt===f.booking.id)!;await reconcileOrderLink({bookingId:f.booking.id,orderId:o.id},admin);assert.equal((await createPaymentOrder(f.proof)).orderId,o.id);payment(o.id);assert.equal((await reconcileBooking(f.booking.id,admin)).status,'confirmed');});
+test('all five enquiry forms persist structured details with safe idempotent retries',()=>{const base={name:'Parent / Contact',phone:'9999999999',requestKey:randomUUID()};const samples=[{type:'birthday',headcount:'20',notes:'Cake & snacks'},{type:'corporate',headcount:45,preferredDate:'2099-01-02'},{type:'tournament',team:'Test XI',sport:'Box Cricket',squad:'11',players:'A\nB',timing:'Just registering interest',email:'captain@example.com'},{type:'academy',age:'10',experience:'Just starting out'},{type:'booking',sport:'football',preferredDate:'2099-01-03',time:'18:00',duration:'60',people:'10'}];for(const sample of samples){const data={...base,...sample,requestKey:randomUUID()},r=createEnquiry(data);assert.equal(createEnquiry(data).id,r.id);assert.throws(()=>createEnquiry({...data,name:'Changed'}),/changed/);const list=listEnquiries(new URLSearchParams({type:sample.type}));assert.ok(list.enquiries.some(e=>e.id===r.id));}});
+test('invalid form payloads are rejected; enquiry search, statuses and optimistic staff edits work',()=>{assert.throws(()=>createEnquiry({type:'academy',name:'X',phone:'bad',experience:'Just starting out',requestKey:randomUUID()}),/phone/);assert.throws(()=>createEnquiry({type:'birthday',name:'X',phone:'9999999999',headcount:0,requestKey:randomUUID()}),/guest/);const row=listEnquiries(new URLSearchParams({q:'Test XI'})).enquiries[0];assert.ok(row);updateEnquiry({id:row.id,status:'contacted',staffNotes:'Called captain; awaiting dates',updatedAt:row.updatedAt},admin);assert.throws(()=>updateEnquiry({id:row.id,status:'closed',updatedAt:row.updatedAt},admin),/another staff/);const result=listEnquiries(new URLSearchParams({status:'contacted',q:'Test XI'}));assert.equal(result.total,1);assert.equal(result.enquiries[0].staffNotes,'Called captain; awaiting dates');assert.equal(validSignature('body','0'.repeat(64),'secret'),false);});
+test('shared Turf 2 inventory hides all overlapping football/cricket times, keeps adjacent and independent areas free, restores on expiry',()=>{
+ const base={resource:'Turf 2',from:'2099-02-01',to:'2099-02-01',start:'18:00',end:'20:00',duration:60,pricePaise:50000,maxPeople:14,weekdays:[0,1,2,3,4,5,6]};
+ assert.equal(createSlots({...base,sport:'cricket'},admin).created,2);
+ assert.equal(createSlots({...base,sport:'football',resource:'TURF-2',start:'17:30',end:'20:30',duration:30},admin).created,6);
+ createSlots({...base,sport:'football',resource:'Turf 1'},admin);
+ const cricket=availableSlots('cricket','2099-02-01')[0],football=availableSlots('football','2099-02-01').find(s=>s.resource==='TURF-2'&&s.startsAt===cricket.startsAt)!;
+ function request(slot:typeof cricket){return {slotId:slot.id,expectedVersion:slot.version,expectedPricePaise:slot.pricePaise,name:'Shared Turf Test',email:'shared@example.com',phone:'9000090000',people:10,notes:'',requestKey:randomUUID(),checkoutToken:randomBytes(32).toString('hex')};}
+ const held=startCheckout(request(cricket));
+ const visible=availableSlots('football','2099-02-01');assert.equal(visible.some(s=>s.resource==='TURF-2'&&s.startsAt<cricket.endsAt&&s.endsAt>cricket.startsAt),false);
+ assert.ok(visible.some(s=>s.resource==='TURF-2'&&s.endsAt===cricket.startsAt));assert.ok(visible.some(s=>s.resource==='Turf 1'));
+ assert.throws(()=>startCheckout(request(football)),/no longer available/);
+ getDb().prepare('UPDATE bookings SET holdExpiresAt=1 WHERE id=?').run(held.id);
+ assert.ok(availableSlots('football','2099-02-01').some(s=>s.id===football.id));
+ const footballHold=startCheckout(request(football));assert.equal(availableSlots('cricket','2099-02-01').some(s=>s.id===cricket.id),false);
+ updateBooking({id:footballHold.id,action:'cancel'},admin);assert.ok(availableSlots('cricket','2099-02-01').some(s=>s.id===cricket.id));
+});
