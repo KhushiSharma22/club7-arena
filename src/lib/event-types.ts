@@ -1,0 +1,2 @@
+export const eventCategories=['community','tournament','social','workshop'] as const;
+export type ClubEvent={deletedAt?:number|null;id:string;slug:string;name:string;category:typeof eventCategories[number];status:'draft'|'published'|'archived';summary:string;description:string;startsAt:number|null;endsAt:number|null;location:string;cover:string;gallery:string[];sport:string;playersPerTeam:number|null;entryInfo:string;version:number;createdAt:number;updatedAt:number};

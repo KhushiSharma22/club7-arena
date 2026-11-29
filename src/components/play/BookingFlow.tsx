@@ -9,6 +9,8 @@ import PaymentReceipt, {type CheckoutReceipt as Receipt} from "./PaymentReceipt"
 export default function BookingFlow({ activeId, onSelect }: { activeId: PlaySportId; onSelect: (id: PlaySportId) => void }) {
   const [today, setToday] = useState("");
   const [date, setDate] = useState("");
+  const [durationChoice,setDurationChoice]=useState(60);
+  const duration=activeId!=="pickleball"?Math.max(60,durationChoice):durationChoice;
   const [selection, setSelection] = useState<Slot | null>(null);
   const [inventory, setInventory] = useState<{ key: string; slots: Slot[] }>({key: "", slots: []});
   const [error, setError] = useState("");
@@ -19,10 +21,10 @@ export default function BookingFlow({ activeId, onSelect }: { activeId: PlaySpor
   const [retry, setRetry] = useState<{ payload: Record<string, unknown>; slot: Slot } | null>(null);
   const posting = useRef(false);
   const selectedDate = date || today;
-  const key = `${activeId}:${selectedDate}`;
+  const key = `${activeId}:${selectedDate}:${duration}`;
   const loading = inventory.key !== key;
   const slots = loading ? [] : inventory.slots;
-  const selected = slots.find(s => s.id === selection?.id && s.version === selection.version) || null;
+  const selected = slots.find(s => s.id === selection?.id && s.version === selection.version && s.quoteKey===selection.quoteKey) || null;
   const sport = PLAY_SPORTS.find(s => s.id === activeId)!;
 
   useEffect(()=>{const timer=setTimeout(()=>{try{const saved=JSON.parse(sessionStorage.getItem("club7_checkout")||"null");if(saved?.id&&saved?.token&&saved?.slot?.id&&saved.status==="pending")setReceipt(saved);}catch{}},0);return()=>clearTimeout(timer);},[]);
@@ -38,7 +40,7 @@ export default function BookingFlow({ activeId, onSelect }: { activeId: PlaySpor
       if (fetching) return;
       fetching = true;
       try {
-        const response = await fetch(`/api/slots?sport=${activeId}&date=${selectedDate}`, {cache:"no-store", signal: controller.signal});
+        const response = await fetch(`/api/slots?sport=${activeId}&date=${selectedDate}&duration=${duration}`, {cache:"no-store", signal: controller.signal});
         const data = await response.json();
         if (!response.ok) throw new Error(data.error || "Could not load slots.");
         if (!controller.signal.aborted) { setInventory({key, slots:data.slots}); setError(""); }
@@ -48,7 +50,7 @@ export default function BookingFlow({ activeId, onSelect }: { activeId: PlaySpor
     void load(); const timer = setInterval(load, 15000);
     const focus = () => { void load(); }; window.addEventListener("focus", focus);
     return () => { controller.abort(); clearInterval(timer); window.removeEventListener("focus", focus); };
-  }, [activeId, selectedDate, key, refresh]);
+  }, [activeId, selectedDate, key, refresh,duration]);
 
   async function sendRequest(payload: Record<string, unknown>, slot: Slot) {
     if (posting.current) return;
@@ -65,7 +67,7 @@ export default function BookingFlow({ activeId, onSelect }: { activeId: PlaySpor
     event.preventDefault();
     if (!selected || error) return;
     const values = Object.fromEntries(new FormData(event.currentTarget));
-    const payload = {...values, people:Number(values.people), slotId:selected.id, expectedVersion:selected.version, expectedPricePaise:selected.pricePaise, requestKey:crypto.randomUUID(), checkoutToken:Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,"0")).join("")};
+    const payload = {...values, people:Number(values.people), slotId:selected.id, quoteKey:selected.quoteKey, expectedVersion:selected.version, expectedPricePaise:selected.pricePaise, requestKey:crypto.randomUUID(), checkoutToken:Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,"0")).join("")};
     setRetry({payload, slot:selected});
     await sendRequest(payload, selected);
   }
@@ -82,13 +84,14 @@ export default function BookingFlow({ activeId, onSelect }: { activeId: PlaySpor
             <label className="booking-label" htmlFor="booking-sport">Sport</label><select id="booking-sport" disabled={busy} value={activeId} onChange={e => {setSelection(null); onSelect(e.target.value as PlaySportId);}}>{PLAY_SPORTS.map(s => <option key={s.id} value={s.id}>{s.shortName}</option>)}</select>
             <div className="booking-date-heading"><label className="booking-label" htmlFor="booking-date">Date</label><input id="booking-date" type="date" required disabled={busy} min={today} value={selectedDate} onChange={e => chooseDate(e.target.value)} /></div>
             <div className="booking-days" role="group" aria-label="Choose date">{today && Array.from({length:5}, (_, i) => addDays(fromISODate(today), i)).map(day => <button type="button" disabled={busy} key={toISODate(day)} aria-pressed={selectedDate === toISODate(day)} onClick={() => chooseDate(toISODate(day))}><span>{shortDayLabel(day, fromISODate(today))}</span><strong>{shortDateLabel(day)}</strong></button>)}</div>
-            <div className="booking-time-heading"><h3 id="time-label">Available slots</h3><span>Full slot price · INR</span></div>
+            <label className="booking-label" htmlFor="booking-duration">How long do you want to play?</label><select id="booking-duration" disabled={busy} value={duration} onChange={e=>{setDurationChoice(Number(e.target.value));setSelection(null);setNotice("");}}>{Array.from({length:activeId==='pickleball'?16:15},(_,i)=>(activeId==='pickleball'?30:60)+i*30).map(minutes=><option value={minutes} key={minutes}>{Math.floor(minutes/60)?`${Math.floor(minutes/60)} hour${minutes>=120?'s':''}`:''}{minutes%60?`${minutes>=60?' ':''}30 minutes`:''}</option>)}</select><p className="booking-payment-note">{activeId==='pickleball'?'Minimum 30 minutes.':'Minimum 1 hour.'} Extend in 30-minute steps. Prices below cover your full duration.</p>
+            <div className="booking-time-heading"><h3 id="time-label">Available slots</h3><span>Total for selected duration · INR</span></div>
             {error ? <div className="booking-empty" role="alert"><p>{error}</p><button type="button" onClick={() => setRefresh(v => v + 1)}>Retry loading slots ↗</button></div> : loading ? <p className="booking-empty" role="status">Checking the schedule…</p> : slots.length === 0 ? <div className="booking-empty"><h3>No open slots for this day.</h3><p>Try another date or sport. New times appear here as the team publishes them.</p></div> : <div className="booking-times booking-live-times" role="group" aria-labelledby="time-label">{slots.map(slot => <button type="button" disabled={busy} key={slot.id} aria-pressed={selected?.id === slot.id} onClick={() => {setSelection(slot); setNotice("");}}><strong>{slotTime(slot.startsAt)}</strong><span>to {slotTime(slot.endsAt)} · {(slot.endsAt-slot.startsAt)/60000} min</span><span>{slot.resource}</span><b>{rupees(slot.pricePaise)}</b></button>)}</div>}
             {selection && !selected && !loading && !error && <p className="booking-slot-warning" role="alert">Your selected slot changed or is no longer available. Please select an available slot.</p>}
           </section>
           <section className="booking-step" aria-labelledby="details-title"><div className="booking-step-title"><span>02</span><div><h2 id="details-title">Who&apos;s playing?</h2><p>We&apos;ll use these details to follow up on your request.</p></div></div><div className="booking-contact-grid"><label>Full name<input name="name" autoComplete="name" required maxLength={100} pattern=".*\S.*" placeholder="Your full name" /></label><label>Phone number<input name="phone" type="tel" autoComplete="tel" required pattern="[+]?[0-9 ]{8,20}" placeholder="+91 98765 43210" /></label><label>Email address<input name="email" type="email" autoComplete="email" required maxLength={254} placeholder="you@example.com" /></label><label>Number of people<input name="people" type="number" min="1" max={selected?.maxPeople || 100} step="1" required placeholder={selected ? `Up to ${selected.maxPeople}` : "Group size"} /></label></div><label className="booking-notes">Anything we should know? <span>(optional)</span><textarea name="notes" rows={2} maxLength={500} placeholder="Equipment questions or anything about your group." /></label></section>
         </div>
-        <aside className="booking-summary"><div className="booking-summary-heading"><span>YOUR REQUEST</span><span>CLUB<span className="booking-brand-seven">7</span></span></div><h2>{sport.shortName}</h2><p className="booking-venue">Sector 89, Faridabad</p><dl className="booking-slot-details"><div><dt>Date</dt><dd>{selectedDate ? fullDateLabel(fromISODate(selectedDate)) : "Choose a date"}</dd></div><div><dt>Time</dt><dd>{selected ? `${slotTime(selected.startsAt)} – ${slotTime(selected.endsAt)}` : "Choose a slot"}</dd></div><div><dt>Court / turf</dt><dd>{selected?.resource || "—"}</dd></div><div><dt>Duration</dt><dd>{selected ? `${(selected.endsAt-selected.startsAt)/60000} minutes` : "—"}</dd></div></dl><div className="booking-price-heading"><h3>Price breakdown</h3><span>Venue rate</span></div><dl className="booking-prices"><div><dt>Full slot price</dt><dd>{selected ? rupees(selected.pricePaise) : "—"}</dd></div><div><dt>Added online fees</dt><dd>₹0</dd></div></dl><div className="booking-total" aria-live="polite"><div><span>Total</span><small>Secure Razorpay checkout</small></div><strong>{selected ? rupees(selected.pricePaise) : "—"}</strong></div><button className="booking-pay" type="submit" disabled={!selected || busy || !!error || !!retry}>{busy ? "Holding your slot…" : "Continue to payment"}<span aria-hidden="true">↗</span></button><p className="booking-payment-note">Payment opens in secure Razorpay checkout.<br />A verified payment confirms your booking.</p>{notice && <p className="booking-payment-message" role="alert">{notice}</p>}{retry && !busy && <button className="booking-pay" type="button" onClick={() => {if(retry) void sendRequest(retry.payload, retry.slot);}}>Retry this request</button>}<div className="booking-summary-foot">The slot is held for 15 minutes during checkout. Prices and availability are checked again when you submit.</div></aside>
+        <aside className="booking-summary"><div className="booking-summary-heading"><span>YOUR REQUEST</span><span>CLUB<span className="booking-brand-seven">7</span></span></div><h2>{sport.shortName}</h2><p className="booking-venue">Sector 89, Faridabad</p><dl className="booking-slot-details"><div><dt>Date</dt><dd>{selectedDate ? fullDateLabel(fromISODate(selectedDate)) : "Choose a date"}</dd></div><div><dt>Time</dt><dd>{selected ? `${slotTime(selected.startsAt)} – ${slotTime(selected.endsAt)}` : "Choose a slot"}</dd></div><div><dt>Court / turf</dt><dd>{selected?.resource || "—"}</dd></div><div><dt>Duration</dt><dd>{selected ? `${(selected.endsAt-selected.startsAt)/60000} minutes` : "—"}</dd></div></dl><div className="booking-price-heading"><h3>Price breakdown</h3><span>Venue rate</span></div><dl className="booking-prices"><div><dt>Selected duration</dt><dd>{selected ? rupees(selected.pricePaise) : "—"}</dd></div><div><dt>Added online fees</dt><dd>₹0</dd></div></dl><div className="booking-total" aria-live="polite"><div><span>Total</span><small>Secure Razorpay checkout</small></div><strong>{selected ? rupees(selected.pricePaise) : "—"}</strong></div><button className="booking-pay" type="submit" disabled={!selected || busy || !!error || !!retry}>{busy ? "Holding your slot…" : "Continue to payment"}<span aria-hidden="true">↗</span></button><p className="booking-payment-note">Payment opens in secure Razorpay checkout.<br />A verified payment confirms your booking.</p>{notice && <p className="booking-payment-message" role="alert">{notice}</p>}{retry && !busy && <button className="booking-pay" type="button" onClick={() => {if(retry) void sendRequest(retry.payload, retry.slot);}}>Retry this request</button>}<div className="booking-summary-foot">The slot is held for 15 minutes during checkout. Prices and availability are checked again when you submit.</div></aside>
       </form>}
     </main>
   );

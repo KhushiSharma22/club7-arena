@@ -70,6 +70,21 @@ export function getDb() {
     CREATE INDEX IF NOT EXISTS enquiries_created ON enquiries(createdAt DESC);
     CREATE INDEX IF NOT EXISTS booking_holds ON bookings(holdExpiresAt) WHERE status = 'pending';
   `);
+  const bookingRangeColumns = new Set((db.pragma("table_info(bookings)") as {name:string}[]).map(c => c.name));
+  for (const [name,definition] of Object.entries({startsAt:"INTEGER",endsAt:"INTEGER",resourceKey:"TEXT"})) if(!bookingRangeColumns.has(name))db.exec(`ALTER TABLE bookings ADD COLUMN ${name} ${definition}`);
+  db.exec(`UPDATE bookings SET startsAt=(SELECT startsAt FROM slots WHERE id=slotId),endsAt=(SELECT endsAt FROM slots WHERE id=slotId),resourceKey=(SELECT resourceKey FROM slots WHERE id=slotId) WHERE startsAt IS NULL;
+    DROP INDEX IF EXISTS one_booking_per_slot;
+    CREATE INDEX IF NOT EXISTS booking_occupancy ON bookings(resourceKey,startsAt,endsAt,status);
+    CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY,value TEXT NOT NULL,updatedAt INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS events(id TEXT PRIMARY KEY,slug TEXT NOT NULL UNIQUE,name TEXT NOT NULL,category TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'draft',summary TEXT NOT NULL,description TEXT NOT NULL,startsAt INTEGER,endsAt INTEGER,location TEXT NOT NULL,cover TEXT NOT NULL,gallery TEXT NOT NULL DEFAULT '[]',sport TEXT NOT NULL DEFAULT '',playersPerTeam INTEGER,entryInfo TEXT NOT NULL DEFAULT '',version INTEGER NOT NULL DEFAULT 1,createdAt INTEGER NOT NULL,updatedAt INTEGER NOT NULL);
+    CREATE INDEX IF NOT EXISTS events_public ON events(status,startsAt);
+    CREATE TABLE IF NOT EXISTS eventMedia(id TEXT PRIMARY KEY,mime TEXT NOT NULL,bytes BLOB NOT NULL,createdAt INTEGER NOT NULL);
+  `);
+  const eventColumns = new Set((db.pragma("table_info(events)") as {name:string}[]).map(c=>c.name));
+  if(!eventColumns.has("deletedAt"))db.exec("ALTER TABLE events ADD COLUMN deletedAt INTEGER");
+  const enquiryColumns = new Set((db.pragma("table_info(enquiries)") as {name:string}[]).map(c => c.name));
+  if (!enquiryColumns.has("followUpAt")) db.exec("ALTER TABLE enquiries ADD COLUMN followUpAt INTEGER");
+  db.exec("CREATE INDEX IF NOT EXISTS enquiries_work ON enquiries(status,followUpAt,createdAt)");
   if (Number(db.pragma("user_version", {simple:true})) < 1) {
     const update=db.prepare("UPDATE slots SET resourceKey=? WHERE id=?");
     db.transaction(()=>{for(const row of db!.prepare("SELECT id,resource FROM slots").all() as {id:string;resource:string}[])update.run(resourceKey(row.resource),row.id);db!.pragma("user_version=1");}).immediate();

@@ -1,7 +1,7 @@
 "use client";
 
 import {useEnquirySubmission,SubmissionResult} from "@/components/site/SubmissionFlow";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { ChangeEvent, FormEvent, InputHTMLAttributes } from "react";
 import { useRevealOnView } from "@/lib/useRevealOnView";
 import { WHATSAPP_HREF, whatsappHref } from "@/lib/constants";
@@ -39,20 +39,23 @@ function Field({
 }
 
 /** Saves structured enquiries to the staff inbox; presentation builds retain WhatsApp handoff. */
-export default function TournamentForm() {
+export default function TournamentForm({eventId,eventSport,eventPlayers}:{eventId?:string;eventSport?:string;eventPlayers?:number}) {
   const { ref, visible } = useRevealOnView<HTMLDivElement>(0.15);
 
   const [team, setTeam] = useState("");
   const [captain, setCaptain] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [sport, setSport] = useState<TournamentSport | "">("");
-  const [squad, setSquad] = useState("");
+  const [sport, setSport] = useState<TournamentSport | "">((eventSport as TournamentSport)||"");
+  const [limits,setLimits]=useState<Record<string,number>>({});
+  const [limitError,setLimitError]=useState("");
   const [timing, setTiming] = useState<(typeof TOURNAMENT_TIMING)[number] | "">("");
   const [players, setPlayers] = useState("");
   const [errors, setErrors] = useState<Errors>({});
   const submission = useEnquirySubmission();
 
+  useEffect(()=>{if(eventPlayers)return;let active=true;fetch('/api/tournament-settings',{cache:'no-store'}).then(async r=>{if(!r.ok)throw new Error();return r.json();}).then(data=>{if(active)setLimits(data.players);}).catch(()=>{if(active)setLimitError('Could not load the team format. Refresh the page or contact Club 7.');});return()=>{active=false;};},[eventPlayers]);
+  const requiredPlayers=eventPlayers||limits[sport]||0;
   function validate(): Errors {
     const next: Errors = {};
     if (!team.trim()) next.team = "Give your team a name.";
@@ -61,7 +64,7 @@ export default function TournamentForm() {
       next.phone = "Add a valid phone number.";
     }
     if (!sport) next.sport = "Choose a sport.";
-    if (!/^\d+$/.test(squad.trim()) || Number(squad) < 1) next.squad = "Enter the number of players (1 or more).";
+    if (!requiredPlayers) next.squad = "Wait for the team format to load, then choose your sport.";
     return next;
   }
 
@@ -82,13 +85,13 @@ export default function TournamentForm() {
       `Phone: ${phone.trim()}`,
       email.trim() ? `Email: ${email.trim()}` : null,
       `Sport: ${sport}`,
-      `Squad size: ${squad.trim()} players`,
+      `Squad size: ${requiredPlayers} players`,
       timing ? `Timing: ${timing}` : null,
       players.trim() ? `Player names: ${players.trim()}` : null,
     ].filter(Boolean);
 
     const href = whatsappHref(lines.join("\n"));
-    await submission.submit({type:"tournament",name:captain,phone,email,team,sport,squad,timing,players}, href);
+    await submission.submit({type:"tournament",name:captain,phone,email,team,sport,squad:requiredPlayers,timing,players,eventId}, href);
   }
 
   return (
@@ -108,7 +111,7 @@ export default function TournamentForm() {
           Get on the list.
         </h2>
         <p className="mt-4 font-body text-body-lg text-c7-ink-dim">
-          No live fixture is running right now — this registers your team&apos;s interest. Club 7 confirms the sport, dates and entry details with your captain directly once the next tournament is set.
+          {eventId?"Register your team for this event. Club 7 will follow up with your captain about entry and match details.":"Register interest in the next tournament. Club 7 sets the team size for each sport and confirms dates and entry details with your captain."}
         </p>
       </div>
 
@@ -120,7 +123,7 @@ export default function TournamentForm() {
           <SubmissionResult result={submission.result} onEdit={submission.clear} />
         ) : (
           <form onSubmit={handleSubmit} noValidate className="events-plan-form flex flex-col gap-y-9">
-            {submission.error && <p className="submission-error" role="alert">{submission.error}</p>}
+            {limitError&&<p className="submission-error" role="alert">{limitError}</p>}{submission.error && <p className="submission-error" role="alert">{submission.error}</p>}
             <div className="grid grid-cols-1 gap-x-8 gap-y-9 sm:grid-cols-2">
               <Field id="team-name" label="Team Name" type="text" value={team} onChange={(e: ChangeEvent<HTMLInputElement>) => setTeam(e.target.value)} error={errors.team} />
               <Field id="team-captain" label="Captain / Contact Name" type="text" value={captain} onChange={(e: ChangeEvent<HTMLInputElement>) => setCaptain(e.target.value)} error={errors.captain} />
@@ -150,7 +153,7 @@ export default function TournamentForm() {
             <fieldset>
               <legend className="font-body text-tag tracking-[0.2em] uppercase text-c7-ink-dim">Sport</legend>
               <div className="mt-4 flex flex-wrap gap-x-8 gap-y-4">
-                {TOURNAMENT_SPORTS.map((opt) => {
+                {TOURNAMENT_SPORTS.filter(opt=>opt!=="Not sure yet"&&(!eventSport||opt===eventSport)).map((opt) => {
                   const active = sport === opt;
                   return (
                     <label key={opt} className="flex cursor-pointer items-center gap-2.5">
@@ -178,12 +181,12 @@ export default function TournamentForm() {
             <div className="grid grid-cols-1 gap-x-8 gap-y-9 sm:grid-cols-2">
               <Field
                 id="team-squad"
-                label="Squad Size"
+                label="Players per team (set by Club 7)"
                 type="text"
                 inputMode="numeric"
-                placeholder="e.g. 8 players"
-                value={squad}
-                onChange={(e: ChangeEvent<HTMLInputElement>) => setSquad(e.target.value)}
+                placeholder="Choose a sport"
+                value={requiredPlayers||""}
+                readOnly
                 error={errors.squad}
               />
               <div>
@@ -224,7 +227,7 @@ export default function TournamentForm() {
 
             <div className="mt-2 flex flex-col items-start gap-3">
               <button
-                disabled={submission.busy}
+                disabled={submission.busy||!requiredPlayers}
                 type="submit"
                 className="inline-flex items-center gap-2 bg-c7-red px-7 py-4 font-body text-body font-medium uppercase tracking-[0.08em] text-c7-ink transition-colors hover:bg-c7-red-dim focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-c7-red"
               >

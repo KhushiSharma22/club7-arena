@@ -97,3 +97,30 @@ The HTTP smoke test checks all five forms in the inbox, staff authentication/aut
 ## Existing client presentation
 
 `CLUB7_PREVIEW_MODE=1` keeps SQLite APIs/staff access disabled and enquiry forms on WhatsApp. `CLUB7_BOOKING_MODE=whatsapp` selects the temporary preferred-time enquiry flow. With the backend enabled, even that manual slot-enquiry form saves to the staff inbox. These switches are read at build time for marketing pages, so rebuild when changing modes. The existing public Vercel site remains in its presentation mode until an explicitly authorized launch.
+
+
+### Staff workspace
+
+The local admin workspace separates Overview, Bookings & payments, Enquiries, Schedule and Publish slots. Enquiries default to an active queue; closed and spam records remain recoverable in Archive. Staff can add internal notes and an IST follow-up date, find due follow-ups, search/filter all five form types, and update up to 25 selected records together. Bulk changes are transactional and reject stale versions without partially updating a selection. Follow-ups are dashboard reminders, not automatic messages.
+
+Venue setup: Turf 1 is cricket only; Turf 2 offers cricket and football with a shared occupancy lock; Pickleball Court is pickleball only. The publishing form limits area choices by sport, and the server rejects incompatible sport assignments to these configured areas. No opening hours or prices are seeded into the empty staff schedule.
+
+
+## Events, rates and flexible bookings (local backend)
+
+- **Events** in the admin: create a draft with name, URL, category, summary, details, IST date/time, location, entry information and photographs. Upload a cover and up to 8 gallery images (JPEG/PNG/WebP, max 8 MB per image). Uploads are decoded, orientation corrected, metadata removed and converted to WebP up to 2000 px; SVG and animated uploads are rejected. Images are stored with the persistent SQLite database and included in backups. Draft images and preview pages require a staff session.
+- Publish to list an event at `/events` and create `/events/{slug}`. URLs remain stable after creation. Archive to hide an event; existing enquiry records retain its reference and event name. Draft preview links require staff login. Event forms save in **Enquiries → Event enquiry**; tournament events use their own sport/team format. Past events stay viewable but do not accept registrations.
+- **Tournaments** in the admin sets the exact players per team for each sport on the general tournament interest form. A tournament event can override this count. Both client and server enforce the configured count, with optimistic concurrency protection on staff edits.
+- **Publish slots** creates dated pricing blocks. An optional weekend block price applies on Saturday and Sunday. Publish separate time windows for peak/off-peak rates, or use **Pricing** to apply a new hourly rate to existing availability by date, weekday, time, sport and area. Only complete matching blocks are updated; past or reserved blocks are skipped. Individual block editing remains in Schedule.
+- Customers select duration: cricket/football minimum 60 minutes; pickleball minimum 30 minutes; extend by 30 minutes up to 8 hours. Server-generated quotes combine contiguous pricing blocks for the same sport/area, prorate partial blocks, add the total, and use the smallest capacity across the selected period. Missing/closed blocks cannot be crossed. Price/version changes invalidate the quote and require reselection.
+- A booking stores its own actual start/end and area, so the shared Turf 2 lock covers the **entire duration**, including partial blocks. Adjacent reservations may use different portions of the same pricing block. Reservation transactions serialize competing bookings across cricket and football. Prices of existing reservations are never changed by repricing.
+- Manual approval and offline payment marking have been removed. Verified captured Razorpay payment is the only automatic booking confirmation path. Admin may cancel or reconcile payment status; a payment review flag still requires staff investigation.
+
+Owner WhatsApp alerts were explicitly deferred pending confirmation of the Business API provider. No automated WhatsApp sending has been enabled. Customer SMTP confirmation also remains pending the separately requested Hostinger mailbox configuration; the existing on-screen verified booking confirmation remains available.
+
+Validation: unit/integration tests cover multi-rate 90/120-minute bookings, partial-block adjacency, shared-turf locks, minimum duration, gaps/capacity/stale prices, weekend/bulk rates, event visibility/concurrency and global/per-event player rules. Local HTTP checks exercise authenticated image upload, draft access, publication, event enquiries and a competing mixed-duration booking race. No public production deployment is included.
+
+
+### Remove or recover an event
+
+In **Admin → Events**, choose **Delete event** and confirm. The event immediately leaves the public listing, its public detail/registration routes return 404, and it moves to **Visibility → Trash**. Enquiries and photos are retained. **Restore as draft** brings it back for staff review without automatically republishing it. Deletion/restoration require staff authentication, same-origin JSON requests and the current event version, and are recorded in the audit log. Deleted URLs remain reserved so restoration does not break existing references.

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const STEPS = [
-  { number: "01", title: "Register your team", text: "Tell us your team name, captain and squad size for the sport you want to play." },
+  { number: "01", title: "Register your team", text: "Tell us your team name and captain, then choose a sport. The team size is set by Club 7." },
   { number: "02", title: "Club 7 confirms your spot", text: "Our team follows up on WhatsApp with dates, format and entry details for the next tournament." },
   { number: "03", title: "Show up and play", text: "Bring your squad down to Sector 89 and settle it on the pitch." },
 ];

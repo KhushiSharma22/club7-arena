@@ -44,15 +44,54 @@ test('shared Turf 2 inventory hides all overlapping football/cricket times, keep
  const base={resource:'Turf 2',from:'2099-02-01',to:'2099-02-01',start:'18:00',end:'20:00',duration:60,pricePaise:50000,maxPeople:14,weekdays:[0,1,2,3,4,5,6]};
  assert.equal(createSlots({...base,sport:'cricket'},admin).created,2);
  assert.equal(createSlots({...base,sport:'football',resource:'TURF-2',start:'17:30',end:'20:30',duration:30},admin).created,6);
- createSlots({...base,sport:'football',resource:'Turf 1'},admin);
- const cricket=availableSlots('cricket','2099-02-01')[0],football=availableSlots('football','2099-02-01').find(s=>s.resource==='TURF-2'&&s.startsAt===cricket.startsAt)!;
- function request(slot:typeof cricket){return {slotId:slot.id,expectedVersion:slot.version,expectedPricePaise:slot.pricePaise,name:'Shared Turf Test',email:'shared@example.com',phone:'9000090000',people:10,notes:'',requestKey:randomUUID(),checkoutToken:randomBytes(32).toString('hex')};}
+ createSlots({...base,sport:'cricket',resource:'Turf 1'},admin);
+ const cricket=availableSlots('cricket','2099-02-01').find(s=>s.resource==='Turf 2')!,football=availableSlots('football','2099-02-01',60).find(s=>s.resource==='TURF-2'&&s.startsAt===cricket.startsAt)!;
+ function request(slot:typeof cricket){return {slotId:slot.id,quoteKey:slot.quoteKey,expectedVersion:slot.version,expectedPricePaise:slot.pricePaise,name:'Shared Turf Test',email:'shared@example.com',phone:'9000090000',people:10,notes:'',requestKey:randomUUID(),checkoutToken:randomBytes(32).toString('hex')};}
  const held=startCheckout(request(cricket));
  const visible=availableSlots('football','2099-02-01');assert.equal(visible.some(s=>s.resource==='TURF-2'&&s.startsAt<cricket.endsAt&&s.endsAt>cricket.startsAt),false);
- assert.ok(visible.some(s=>s.resource==='TURF-2'&&s.endsAt===cricket.startsAt));assert.ok(visible.some(s=>s.resource==='Turf 1'));
+ assert.ok(visible.some(s=>s.resource==='TURF-2'&&s.endsAt===cricket.startsAt));assert.ok(availableSlots('cricket','2099-02-01').some(s=>s.resource==='Turf 1'));
  assert.throws(()=>startCheckout(request(football)),/no longer available/);
  getDb().prepare('UPDATE bookings SET holdExpiresAt=1 WHERE id=?').run(held.id);
- assert.ok(availableSlots('football','2099-02-01').some(s=>s.id===football.id));
+ assert.ok(availableSlots('football','2099-02-01',60).some(s=>s.id===football.id));
  const footballHold=startCheckout(request(football));assert.equal(availableSlots('cricket','2099-02-01').some(s=>s.id===cricket.id),false);
  updateBooking({id:footballHold.id,action:'cancel'},admin);assert.ok(availableSlots('cricket','2099-02-01').some(s=>s.id===cricket.id));
+});
+
+test('inbox queues archive resolved records, retain notes, surface due follow-ups and clamp pagination',()=>{
+ const ids=[0,1,2].map(i=>createEnquiry({type:'birthday',name:`Queue Customer ${i}`,phone:'9999999999',headcount:20,requestKey:randomUUID()}).id);
+ const rows=()=>listEnquiries(new URLSearchParams({q:'Queue Customer'})).enquiries;
+ let [first]=rows().filter(r=>r.id===ids[0]);
+ updateEnquiry({id:first.id,status:'contacted',staffNotes:'Call tomorrow',followUpAt:Date.now()-60000,updatedAt:first.updatedAt},admin);
+ assert.ok(listEnquiries(new URLSearchParams({queue:'overdue',q:'Queue Customer'})).enquiries.some(r=>r.id===first.id));
+ first=rows().find(r=>r.id===first.id)!;
+ updateEnquiry({id:first.id,status:'closed',staffNotes:first.staffNotes,updatedAt:first.updatedAt},admin);
+ assert.equal(listEnquiries(new URLSearchParams({queue:'active',q:'Queue Customer'})).total,2);
+ const archive=listEnquiries(new URLSearchParams({queue:'archive',q:'Queue Customer',page:'999'}));assert.equal(archive.page,1);assert.equal(archive.enquiries[0].staffNotes,'Call tomorrow');
+ assert.equal(listEnquiries(new URLSearchParams({queue:'overdue',q:'Queue Customer'})).total,0);
+ const saved=archive.enquiries[0];updateEnquiry({id:saved.id,status:'in_progress',staffNotes:saved.staffNotes,followUpAt:null,updatedAt:saved.updatedAt},admin);
+ assert.equal(listEnquiries(new URLSearchParams({queue:'active',q:'Queue Customer'})).total,3);
+ assert.equal(rows().find(r=>r.id===saved.id)!.followUpAt,null);
+});
+test('bulk enquiry updates are atomic, version protected, audited and never delete records',()=>{
+ const data=[0,1].map(i=>createEnquiry({type:'academy',name:`Bulk Customer ${i}`,phone:'9999999999',experience:'Just starting out',requestKey:randomUUID()}));
+ const rows=listEnquiries(new URLSearchParams({q:'Bulk Customer'})).enquiries;
+ assert.throws(()=>updateEnquiry({status:'closed',items:[{id:rows[0].id,updatedAt:rows[0].updatedAt},{id:rows[1].id,updatedAt:1}]},admin),/nothing was updated/);
+ assert.equal(listEnquiries(new URLSearchParams({queue:'active',q:'Bulk Customer'})).total,2);
+ updateEnquiry({status:'closed',items:rows.map(({id,updatedAt})=>({id,updatedAt}))},admin);
+ assert.equal(listEnquiries(new URLSearchParams({queue:'archive',q:'Bulk Customer'})).total,2);
+ assert.equal(listEnquiries(new URLSearchParams({q:'Bulk Customer'})).total,data.length);
+ assert.throws(()=>updateEnquiry({status:'closed',items:[null]},admin),/Invalid enquiry selection/);
+ assert.throws(()=>updateEnquiry({status:'closed',items:[{id:rows[0].id,updatedAt:1},{id:rows[0].id,updatedAt:1}]},admin),/selection/);
+ assert.equal((getDb().prepare("SELECT COUNT(*) AS n FROM audit WHERE action='enquiry.bulk.closed'").get() as {n:number}).n,2);
+});
+
+test('venue areas enforce Turf 1 cricket only, Turf 2 shared sports and pickleball',()=>{
+ const data={from:'2099-03-01',to:'2099-03-01',start:'18:00',end:'19:00',duration:60,pricePaise:50000,maxPeople:14,weekdays:[0,1,2,3,4,5,6]};
+ assert.throws(()=>createSlots({...data,sport:'football',resource:'TURF-1'},admin),/cricket only/);
+ assert.throws(()=>createSlots({...data,sport:'pickleball',resource:'Turf 2'},admin),/cricket and football only/);
+ assert.throws(()=>createSlots({...data,sport:'cricket',resource:'Pickleball Court'},admin),/pickleball only/);
+ assert.equal(createSlots({...data,sport:'cricket',resource:'Turf 1'},admin).created,1);
+ assert.equal(createSlots({...data,sport:'cricket',resource:'Turf 2'},admin).created,1);
+ assert.equal(createSlots({...data,sport:'football',resource:'Turf 2'},admin).created,1);
+ assert.equal(createSlots({...data,sport:'pickleball',resource:'Pickleball Court'},admin).created,1);
 });

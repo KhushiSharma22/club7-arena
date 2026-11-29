@@ -2,6 +2,7 @@ import { SubmissionProvider } from "@/components/site/SubmissionFlow";
 import { isClientPreview } from "@/lib/preview-mode";
 import type { Metadata } from "next";
 import { Bebas_Neue, Inter } from "next/font/google";
+import PublicChrome from "@/components/site/PublicChrome";
 import SiteHeader from "@/components/site/SiteHeader";
 import WhatsAppFloat from "@/components/site/WhatsAppFloat";
 import "./globals.css";
@@ -109,10 +110,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
         />
-        <SiteHeader />
+        <PublicChrome><SiteHeader /></PublicChrome>
         <SubmissionProvider enabled={!isClientPreview()}>{children}</SubmissionProvider>
-        <footer className="site-contact-footer"><span>Club 7 · Sector 89, Faridabad</span><a href="tel:+919911046717">Call us: 9911046717</a><a href="https://wa.me/919911046717" target="_blank" rel="noopener noreferrer">WhatsApp: 9911046717 ↗</a></footer>
-        <WhatsAppFloat />
+        <PublicChrome><footer className="site-contact-footer"><span>Club 7 · Sector 89, Faridabad</span><a href="tel:+919911046717">Call us: 9911046717</a><a href="https://wa.me/919911046717" target="_blank" rel="noopener noreferrer">WhatsApp: 9911046717 ↗</a></footer>
+        <WhatsAppFloat /></PublicChrome>
       </body>
     </html>
   );

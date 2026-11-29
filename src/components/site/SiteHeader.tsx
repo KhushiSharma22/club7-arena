@@ -20,6 +20,7 @@ const NAV_LINKS = [
  * page, so the nav link is a menu straight to the three of them rather
  * than a stop-off page that just repeats these same three links. */
 const EVENTS_LINKS = [
+  { label: "All Events", href: "/events" },
   { label: "Birthday Scenes", href: "/events/birthday" },
   { label: "Team Days", href: "/events/corporate" },
   { label: "Tournaments", href: "/events/tournament" },

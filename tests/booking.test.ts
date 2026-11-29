@@ -30,7 +30,7 @@ test("weekly publishing respects weekdays, overlaps and shared resources",()=>{
  assert.throws(()=>createSlots({...template,duration:90},admin));
  assert.throws(()=>createSlots({...template,from:"2099-02-30"},admin));
 });
-test("pending requests hold slots, retries are idempotent, approval preserves hold",()=>{
+test("reservations hold slots, retries are idempotent and manual approval is disabled",()=>{
  const slot=availableSlots("pickleball","2099-01-01").find(s=>s.resource==="Test court")!;
  const data=payload(slot), receipt=reserveSlot(data);
  assert.equal(receipt.status,"pending");assert.equal(reserveSlot(data).id,receipt.id);
@@ -38,9 +38,9 @@ test("pending requests hold slots, retries are idempotent, approval preserves ho
  assert.throws(()=>reserveSlot({...data,name:"Changed"}),/Request changed/);
  assert.equal(availableSlots("pickleball","2099-01-01").some(s=>s.id===slot.id),false);
  assert.throws(()=>updateSlot({id:slot.id,state:"closed",pricePaise:60000,maxPeople:4},admin),/booked/);
- updateBooking({id:receipt.id,action:"approve"},admin);
- const booking=listBookings("2099-01-01","2099-01-01").find(b=>b.id===receipt.id)!;assert.equal(booking.status,"confirmed");assert.equal(booking.paymentStatus,"pending");
- updateBooking({id:receipt.id,action:"mark-paid"},admin);assert.equal(listBookings("2099-01-01","2099-01-01").find(b=>b.id===receipt.id)?.paymentStatus,"paid");
+ assert.throws(()=>updateBooking({id:receipt.id,action:"approve"},admin),/Manual approval/);
+ assert.throws(()=>updateBooking({id:receipt.id,action:"mark-paid"},admin),/Manual approval/);
+ const booking=listBookings("2099-01-01","2099-01-01").find(b=>b.id===receipt.id)!;assert.equal(booking.status,"pending");assert.equal(booking.paymentStatus,"pending");
  updateBooking({id:receipt.id,action:"cancel"},admin);assert.equal(availableSlots("pickleball","2099-01-01").some(s=>s.id===slot.id),true);
  assert.throws(()=>updateBooking({id:receipt.id,action:"approve"},admin));
 });
