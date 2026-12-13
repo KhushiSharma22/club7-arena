@@ -108,3 +108,27 @@
 .booking-receipt>button+button{margin-top:12px;background:transparent;color:#243626;border:1px solid #8a9783}
 .booking-receipt{border-radius:12px;scroll-margin-top:120px}
 @media(max-width:480px){.booking-receipt{padding:22px 18px}.booking-receipt dl div{gap:12px;align-items:flex-start}.booking-receipt dt{flex-shrink:0;max-width:42%;font-size:12px}.booking-receipt dd{font-size:13px}.booking-receipt .receipt-cafe{padding:16px}.booking-receipt .receipt-cafe .cafe-basket-line{font-size:13px}}
+
+/* Keep a long mobile checkout navigable without floating over its fields. */
+.booking-progress { display: none; }
+.booking-page input, .booking-page select { min-height: 48px; }
+.booking-page :is(h2[id], aside[id]) { scroll-margin-top: calc(var(--header-height, 80px) + 20px); }
+.booking-step-title > div { min-width: 0; }
+.booking-pay > span, .cafe-browse > span { flex-shrink: 0; }
+.cafe-items { max-height: min(640px, 65svh); overflow-y: auto; overscroll-behavior-y: contain; scrollbar-gutter: stable; padding: 4px; scroll-padding-block: 8px; }
+.cafe-quantity { flex-shrink: 0; }
+.cafe-basket-top > strong { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 1023px) {
+ .booking-progress { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 24px; }
+ .booking-progress a { display: flex; min-height: 52px; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 1px solid #aebba43d; border-radius: 6px; color: #eeeade; font-size: 13px; }
+ .booking-progress a > span { color: #aebba4; font-size: 10px; letter-spacing: .1em; }
+ .booking-progress a:hover, .booking-progress a:focus-visible { background: #1c3022; }
+ .booking-summary { margin-top: 16px; }
+ .cafe-items { max-height: min(560px, 60svh); }
+}
+@media (max-width: 359px) {
+ .cafe-item { flex-wrap: wrap; align-items: flex-start; }
+ .cafe-quantity { margin-left: auto; }
+ .booking-total { align-items: flex-start; gap: 12px; }
+ .booking-total strong { font-size: 27px; }
+}

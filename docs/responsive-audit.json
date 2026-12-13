@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-14",
+  "method": "Chromium browser viewport emulation, DOM geometry and manual interaction checks; isolated local test database",
+  "widths": [
+    320,
+    360,
+    390,
+    430,
+    600,
+    768,
+    820,
+    1024,
+    1100,
+    1280,
+    1440,
+    1920
+  ],
+  "public_routes": [
+    "/",
+    "/play?sport=cricket",
+    "/play?sport=football",
+    "/play?sport=pickleball",
+    "/academy",
+    "/events",
+    "/events/birthday",
+    "/events/corporate",
+    "/events/tournament",
+    "/location",
+    "/socials",
+    "/events/[slug] (long-title published fixture)"
+  ],
+  "public_layout_checks": 144,
+  "public_horizontal_overflow_failures": 0,
+  "admin_sections": [
+    "Overview",
+    "Bookings & payments",
+    "Enquiries",
+    "Schedule",
+    "Publish slots",
+    "Pricing",
+    "Email delivery",
+    "Cafe",
+    "Events",
+    "Tournaments"
+  ],
+  "admin_layout_checks": 120,
+  "admin_horizontal_overflow_failures": 0,
+  "additional_checks": [
+    "Staff login at 320,390,600,768,1024,1440px",
+    "Header child overlap at eight widths: none",
+    "Expanded mobile navigation at 667x375; scrollable links and fixed actions",
+    "Mobile menu All Events link and Escape dismissal",
+    "Event editor at 320x568,390x844,667x375,768x1024,1440x900; close control visible and no inner overflow",
+    "Cafe add/increment/remove, menu collapse, serving options and combined pricing",
+    "90-minute isolated booking: game 975 + cafe 200 = 1175 INR",
+    "Pending receipt readability at five widths",
+    "New booking visible in admin; cancellation releases hold and customer receipt updates",
+    "Schedule 40 rows paginated in two pages of 20; mobile cards and slot editor",
+    "Booking review anchor clears fixed header",
+    "Mobile form inputs are at least 16px; floating WhatsApp hidden in checkout"
+  ],
+  "regression": {
+    "automated_backend_tests": "40/40 pass",
+    "lint": "pass",
+    "typescript": "pass"
+  },
+  "standards": [
+    "https://www.w3.org/WAI/WCAG22/Understanding/reflow",
+    "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum"
+  ],
+  "limitations": [
+    "Emulated viewports do not replace physical iOS/Safari/Android device testing.",
+    "Native keyboard, OS date pickers and the third-party live Razorpay payment window require device/payment testing.",
+    "SMTP delivery and Razorpay live webhook/account settings remain pending client credentials/access.",
+    "No real charge or refund was performed. Production slots/rates will be added by the client."
+  ]
+}

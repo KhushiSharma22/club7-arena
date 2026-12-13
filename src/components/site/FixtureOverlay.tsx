@@ -14,6 +14,7 @@ const ITEMS = [
   {
     label: "SQUAD PLANS",
     children: [
+      { label: "All Events", href: "/events" },
       { label: "Birthday Scenes", href: "/events/birthday" },
       { label: "Team Days", href: "/events/corporate" },
       { label: "Tournaments", href: "/events/tournament" },

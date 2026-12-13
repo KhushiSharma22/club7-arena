@@ -207,3 +207,15 @@ main figure, main article, main fieldset, .events-hero > *, .academy-hero > *, .
 }
 
 .submission-error {padding:14px;border:1px solid #e9ad9b66;color:#f0c1b2;line-height:1.7;overflow-wrap:anywhere}.events-plan-form button:disabled,.academy-enquiry button:disabled{opacity:.6;cursor:wait}.booking-receipt dd,.whatsapp-draft strong{overflow-wrap:anywhere}.booking-receipt>button{margin:12px 12px 0 0;min-height:48px}.booking-receipt .booking-pay{width:auto;max-width:100%}@media(max-width:599px){.booking-receipt>button,.booking-receipt .booking-pay{width:100%;margin-right:0}}
+
+/* Preserve target size and text/icon alignment at intermediate breakpoints. */
+.site-header svg, .events-button > span, .club-event-button > span { flex-shrink: 0; }
+.site-header .site-nav-link { white-space: nowrap; }
+main button:has(> svg:only-child) { min-width: 44px; min-height: 44px; }
+.site-back-to-top { min-height: 44px; }
+@media (max-width: 899px) {
+ .site-whatsapp[data-booking-page=true] { visibility: hidden; pointer-events: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+ html { scroll-behavior: auto; }
+}

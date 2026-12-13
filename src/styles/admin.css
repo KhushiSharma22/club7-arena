@@ -51,3 +51,41 @@
 
 /* Café service queue and menu tools */
 .cafe-order-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.cafe-order{min-width:0}.cafe-order header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}.cafe-order header h3{font-size:30px;margin:12px 0 4px}.cafe-order header p{margin:6px 0}.cafe-order header>strong{text-align:right;white-space:nowrap}.cafe-order small{display:block;font-size:12px;font-weight:400;line-height:1.5;color:var(--admin-muted,#a5b09f)}.cafe-order h4{margin:22px 0 6px;font-size:20px}.cafe-order ul{list-style:none;padding:0;margin:20px 0}.cafe-order li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #344037;font-size:15px}.cafe-order li span{white-space:nowrap}.cafe-order li strong{overflow-wrap:anywhere}.cafe-order details{margin:20px 0;font-size:13px;overflow-wrap:anywhere}.cafe-order details summary{cursor:pointer;min-height:40px}.cafe-order details p{margin:8px 0}.cafe-order-note{background:#1e2b21;padding:14px;border-left:3px solid #b7c994;overflow-wrap:anywhere}.cafe-order-note p{margin:8px 0}.cafe-order-paused{border-color:#7b5340!important}.cafe-admin-menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.cafe-admin-menu article{display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-width:0}.cafe-admin-menu h4{font-size:18px;margin:10px 0}.cafe-menu-actions{display:flex;flex-wrap:wrap;gap:8px}.cafe-menu-actions button{min-height:40px;font-size:12px}.admin-cafe .cafe-diet{font-size:11px;border:1px solid currentColor;display:inline-block;padding:3px 6px;color:#9bc7a3}.admin-cafe .cafe-diet.egg{color:#d5b678}.admin-cafe .cafe-diet.nonveg{color:#e6a192}@media(max-width:1100px){.cafe-admin-menu{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:760px){.cafe-order-grid,.cafe-admin-menu{grid-template-columns:1fr}.cafe-order header{flex-wrap:wrap}.cafe-order header>strong{text-align:left}.cafe-order li{font-size:14px}.admin-cafe .admin-section-heading{align-items:flex-start}}
+
+/* A compact workspace switcher replaces the ten-row phone navigation. */
+.admin-mobile-navigation { display: none; }
+.admin-page .admin-name-button { min-height: 44px; }
+.admin-dialog > header { position: sticky; top: -28px; z-index: 2; background: #14251a; padding-block: 12px; margin-top: -12px; border-bottom: 1px solid #b7c3a530; }
+.admin-dialog > header button { min-height: 44px; }
+.admin-dialog :is(input, select, textarea) { scroll-margin-block: 90px 24px; }
+.admin-dialog :is(form, fieldset, label, .admin-detail-grid > *) { min-width: 0; }
+@media (max-width: 760px) {
+ .admin-page .admin-tabs { display: none; }
+ .admin-mobile-navigation { display: block; position: sticky; top: 0; z-index: 10; background: #07130c; padding: 12px 0 16px; margin-block: 16px 24px; border-bottom: 1px solid #b7c3a540; }
+ .admin-mobile-navigation label { font-size: 11px; color: #b7c3a5; letter-spacing: .08em; text-transform: uppercase; }
+ .admin-mobile-navigation select { min-height: 50px; margin-top: 8px; font-size: 16px; }
+ .admin-page :is(input, select, textarea), .admin-dialog :is(input, select, textarea) { font-size: 16px; }
+ .admin-page :is(h2, h3, .admin-section-heading) { scroll-margin-top: 120px; }
+ .admin-dialog { width: calc(100% - 20px); max-height: calc(100dvh - 20px); padding: 20px 16px max(20px, env(safe-area-inset-bottom)); }
+ .admin-dialog > header { top: -20px; padding-top: 16px; }
+ .admin-page .admin-account { gap: 10px; }
+ .admin-page .admin-account > span { width: 100%; overflow-wrap: anywhere; }
+}
+@media (max-height: 500px) and (max-width: 1000px) {
+ .admin-dialog { max-height: calc(100dvh - 12px); }
+ .admin-dialog > header h2 { font-size: 18px; }
+}
+
+/* Slot offers remain readable/actionable without sideways scrolling. */
+@media (max-width: 600px) {
+ .admin-page .admin-schedule-table { display: block; min-width: 0; }
+ .admin-schedule-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+ .admin-schedule-table tbody { display: grid; gap: 16px; }
+ .admin-schedule-table tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 18px; border: 1px solid #b7c3a53d; border-radius: 8px; background: #112017; }
+ .admin-page .admin-schedule-table td { display: block; min-width: 0; padding: 0; border: 0; white-space: normal; overflow-wrap: anywhere; }
+ .admin-schedule-table td::before { content: attr(data-label); display: block; margin-bottom: 5px; color: #a9b3a2; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; }
+ .admin-schedule-table td:first-child, .admin-schedule-table td:last-child { grid-column: 1 / -1; }
+ .admin-schedule-table td:last-child button { width: 100%; }
+ .admin-schedule-table td:first-child small { margin-top: 4px; }
+ .admin-schedule-table .admin-badge { white-space: normal; }
+}

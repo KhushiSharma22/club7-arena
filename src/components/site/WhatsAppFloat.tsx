@@ -31,6 +31,7 @@ export default function WhatsAppFloat() {
       rel="noopener noreferrer"
       aria-label="Chat with Club 7 on WhatsApp"
       data-form-visible={formVisible}
+      data-booking-page={pathname === "/play"}
       className="site-whatsapp fixed bottom-24 right-5 z-[30] flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] shadow-[0_6px_20px_-4px_rgba(0,0,0,0.55)] transition-transform duration-200 hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-c7-red md:bottom-7 md:right-7"
     >
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
