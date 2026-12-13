@@ -5,6 +5,8 @@ import { PLAY_SPORTS, type PlaySportId } from "@/lib/play-data";
 import { addDays, fromISODate, fullDateLabel, getTodayInKolkata, shortDateLabel, shortDayLabel, toISODate } from "@/lib/date-utils";
 import { rupees, slotTime, type Slot } from "@/lib/booking-types";
 
+import CafeAddOn from "./CafeAddOn";
+import type {CafeItem,CafeSelection} from "@/lib/cafe-types";
 import PaymentReceipt, {type CheckoutReceipt as Receipt} from "./PaymentReceipt";
 export default function BookingFlow({ activeId, onSelect }: { activeId: PlaySportId; onSelect: (id: PlaySportId) => void }) {
   const [today, setToday] = useState("");
@@ -19,6 +21,7 @@ export default function BookingFlow({ activeId, onSelect }: { activeId: PlaySpor
   const [receipt, setReceipt] = useState<Receipt | null>(null);
   const [refresh, setRefresh] = useState(0);
   const [retry, setRetry] = useState<{ payload: Record<string, unknown>; slot: Slot } | null>(null);
+  const [menu,setMenu]=useState<CafeItem[]>([]),[cart,setCart]=useState<CafeSelection[]>([]),[menuLoading,setMenuLoading]=useState(true),[menuError,setMenuError]=useState(""),[menuReload,setMenuReload]=useState(0),[cafeTime,setCafeTime]=useState(0),[cafeNotes,setCafeNotes]=useState("");
   const posting = useRef(false);
   const selectedDate = date || today;
   const key = `${activeId}:${selectedDate}:${duration}`;
@@ -26,6 +29,11 @@ export default function BookingFlow({ activeId, onSelect }: { activeId: PlaySpor
   const slots = loading ? [] : inventory.slots;
   const selected = slots.find(s => s.id === selection?.id && s.version === selection.version && s.quoteKey===selection.quoteKey) || null;
   const sport = PLAY_SPORTS.find(s => s.id === activeId)!;
+  const cafeServeAt=selected?(cafeTime>=selected.startsAt&&cafeTime<=selected.endsAt?cafeTime:selected.startsAt):0;
+  const cafeTotal=cart.reduce((sum,c)=>sum+(menu.find(i=>i.id===c.itemId)?.pricePaise||0)*c.quantity,0);
+  const cafeInvalid=cart.some(c=>!menu.some(i=>i.id===c.itemId&&i.version===c.version));
+  useEffect(()=>{const controller=new AbortController();fetch('/api/cafe/menu',{cache:'no-store',signal:controller.signal}).then(async r=>{const data=await r.json();if(!r.ok)throw new Error(data.error||'Could not load the café menu.');if(controller.signal.aborted)return;setMenu(data.items);if(menuReload){setCart(current=>current.flatMap(c=>{const item=(data.items as CafeItem[]).find(i=>i.id===c.itemId);return item?[{...c,version:item.version}]:[];}));setNotice('Café menu refreshed. Please review the basket and updated prices before continuing.');}setMenuError('');}).catch(e=>{if(!controller.signal.aborted)setMenuError(e.message);}).finally(()=>{if(!controller.signal.aborted)setMenuLoading(false);});return()=>controller.abort();},[menuReload]);
+
 
   useEffect(()=>{const timer=setTimeout(()=>{try{const saved=JSON.parse(sessionStorage.getItem("club7_checkout")||"null");if(saved?.id&&saved?.token&&saved?.slot?.id&&saved.status==="pending")setReceipt(saved);}catch{}},0);return()=>clearTimeout(timer);},[]);
   useEffect(() => {
@@ -67,7 +75,7 @@ export default function BookingFlow({ activeId, onSelect }: { activeId: PlaySpor
     event.preventDefault();
     if (!selected || error) return;
     const values = Object.fromEntries(new FormData(event.currentTarget));
-    const payload = {...values, people:Number(values.people), slotId:selected.id, quoteKey:selected.quoteKey, expectedVersion:selected.version, expectedPricePaise:selected.pricePaise, requestKey:crypto.randomUUID(), checkoutToken:Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,"0")).join("")};
+    const payload = {...values, people:Number(values.people), slotId:selected.id, quoteKey:selected.quoteKey, expectedVersion:selected.version, expectedPricePaise:selected.pricePaise, cafeItems:cart,cafeServeAt,cafeNotes, requestKey:crypto.randomUUID(), checkoutToken:Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,"0")).join("")};
     setRetry({payload, slot:selected});
     await sendRequest(payload, selected);
   }
@@ -76,7 +84,7 @@ export default function BookingFlow({ activeId, onSelect }: { activeId: PlaySpor
     <main className="booking-page" id="book-enquiry">
       <header className="booking-heading"><p>CLUB 7 / BOOK A SLOT</p><h1>Make time for your game.</h1><span>Choose a slot, add your details and complete secure checkout.</span></header>
       <div className="booking-preview-note"><strong>Venue-managed slots</strong><span>Prices are set by Club 7. Your slot is held for 15 minutes during secure checkout. Booking is confirmed after payment verification.</span></div>
-      {receipt ? <PaymentReceipt initial={receipt} onUpdate={next=>{setReceipt(next);try{sessionStorage.setItem("club7_checkout",JSON.stringify(next));}catch{}}} onDone={()=>{setReceipt(null);setNotice("");setRefresh(v=>v+1);try{sessionStorage.removeItem("club7_checkout");}catch{}}}/> :
+      {receipt ? <PaymentReceipt initial={receipt} onUpdate={next=>{setReceipt(next);try{sessionStorage.setItem("club7_checkout",JSON.stringify(next));}catch{}}} onDone={()=>{setReceipt(null);setCart([]);setCafeNotes("");setNotice("");setRefresh(v=>v+1);try{sessionStorage.removeItem("club7_checkout");}catch{}}}/> :
       <form className="booking-layout" onSubmit={submit}>
         <div className="booking-fields">
           <section className="booking-step" aria-labelledby="slot-title">
@@ -90,8 +98,9 @@ export default function BookingFlow({ activeId, onSelect }: { activeId: PlaySpor
             {selection && !selected && !loading && !error && <p className="booking-slot-warning" role="alert">Your selected slot changed or is no longer available. Please select an available slot.</p>}
           </section>
           <section className="booking-step" aria-labelledby="details-title"><div className="booking-step-title"><span>02</span><div><h2 id="details-title">Who&apos;s playing?</h2><p>We&apos;ll use these details to follow up on your request.</p></div></div><div className="booking-contact-grid"><label>Full name<input name="name" autoComplete="name" required maxLength={100} pattern=".*\S.*" placeholder="Your full name" /></label><label>Phone number<input name="phone" type="tel" autoComplete="tel" required pattern="[+]?[0-9 ]{8,20}" placeholder="+91 98765 43210" /></label><label>Email address<input name="email" type="email" autoComplete="email" required maxLength={254} placeholder="you@example.com" /></label><label>Number of people<input name="people" type="number" min="1" max={selected?.maxPeople || 100} step="1" required placeholder={selected ? `Up to ${selected.maxPeople}` : "Group size"} /></label></div><label className="booking-notes">Anything we should know? <span>(optional)</span><textarea name="notes" rows={2} maxLength={500} placeholder="Equipment questions or anything about your group." /></label></section>
+          <CafeAddOn items={menu} loading={menuLoading} error={menuError} onReload={()=>{setMenuLoading(true);setMenuReload(v=>v+1);}} cart={cart} onChange={setCart} serveAt={cafeServeAt} onServeAt={setCafeTime} notes={cafeNotes} onNotes={setCafeNotes} slot={selected} disabled={busy||!!retry}/>
         </div>
-        <aside className="booking-summary"><div className="booking-summary-heading"><span>YOUR REQUEST</span><span>CLUB<span className="booking-brand-seven">7</span></span></div><h2>{sport.shortName}</h2><p className="booking-venue">Sector 89, Faridabad</p><dl className="booking-slot-details"><div><dt>Date</dt><dd>{selectedDate ? fullDateLabel(fromISODate(selectedDate)) : "Choose a date"}</dd></div><div><dt>Time</dt><dd>{selected ? `${slotTime(selected.startsAt)} – ${slotTime(selected.endsAt)}` : "Choose a slot"}</dd></div><div><dt>Court / turf</dt><dd>{selected?.resource || "—"}</dd></div><div><dt>Duration</dt><dd>{selected ? `${(selected.endsAt-selected.startsAt)/60000} minutes` : "—"}</dd></div></dl><div className="booking-price-heading"><h3>Price breakdown</h3><span>Venue rate</span></div><dl className="booking-prices"><div><dt>Selected duration</dt><dd>{selected ? rupees(selected.pricePaise) : "—"}</dd></div><div><dt>Added online fees</dt><dd>₹0</dd></div></dl><div className="booking-total" aria-live="polite"><div><span>Total</span><small>Secure Razorpay checkout</small></div><strong>{selected ? rupees(selected.pricePaise) : "—"}</strong></div><button className="booking-pay" type="submit" disabled={!selected || busy || !!error || !!retry}>{busy ? "Holding your slot…" : "Continue to payment"}<span aria-hidden="true">↗</span></button><p className="booking-payment-note">Payment opens in secure Razorpay checkout.<br />A verified payment confirms your booking.</p>{notice && <p className="booking-payment-message" role="alert">{notice}</p>}{retry && !busy && <button className="booking-pay" type="button" onClick={() => {if(retry) void sendRequest(retry.payload, retry.slot);}}>Retry this request</button>}<div className="booking-summary-foot">The slot is held for 15 minutes during checkout. Prices and availability are checked again when you submit.</div></aside>
+        <aside className="booking-summary"><div className="booking-summary-heading"><span>YOUR REQUEST</span><span>CLUB<span className="booking-brand-seven">7</span></span></div><h2>{sport.shortName}</h2><p className="booking-venue">Sector 89, Faridabad</p><dl className="booking-slot-details"><div><dt>Date</dt><dd>{selectedDate ? fullDateLabel(fromISODate(selectedDate)) : "Choose a date"}</dd></div><div><dt>Time</dt><dd>{selected ? `${slotTime(selected.startsAt)} – ${slotTime(selected.endsAt)}` : "Choose a slot"}</dd></div><div><dt>Court / turf</dt><dd>{selected?.resource || "—"}</dd></div><div><dt>Duration</dt><dd>{selected ? `${(selected.endsAt-selected.startsAt)/60000} minutes` : "—"}</dd></div></dl><div className="booking-price-heading"><h3>Price breakdown</h3><span>Venue rate</span></div><dl className="booking-prices"><div><dt>Selected duration</dt><dd>{selected ? rupees(selected.pricePaise) : "—"}</dd></div><div><dt>Café pre-order{cart.length?` (${cart.reduce((sum,c)=>sum+c.quantity,0)} items)`:""}</dt><dd>{cafeTotal?rupees(cafeTotal):"Not added"}</dd></div><div><dt>Added online fees</dt><dd>₹0</dd></div></dl><div className="booking-total" aria-live="polite"><div><span>Total</span><small>Secure Razorpay checkout</small></div><strong>{selected ? rupees(selected.pricePaise+cafeTotal) : "—"}</strong></div>{cafeInvalid&&<p role="alert">Café menu changed. Reload the menu and review your basket.</p>}<button className="booking-pay" type="submit" disabled={!selected || busy || !!error || !!retry || cafeInvalid}>{busy ? "Holding your slot…" : "Continue to payment"}<span aria-hidden="true">↗</span></button><p className="booking-payment-note">Payment opens in secure Razorpay checkout.<br />Your game and café order are paid together.</p>{notice && <p className="booking-payment-message" role="alert">{notice}</p>}{retry && !busy && <button className="booking-pay" type="button" onClick={() => {if(retry) void sendRequest(retry.payload, retry.slot);}}>Retry this request</button>}<div className="booking-summary-foot">The slot is held for 15 minutes during checkout. Prices and availability are checked again when you submit.</div></aside>
       </form>}
     </main>
   );

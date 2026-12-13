@@ -1,0 +1,76 @@
+services:
+  app:
+    image: club7-arena:production
+    build:
+      context: ..
+      args:
+        APP_ORIGIN: ${APP_ORIGIN:?Set APP_ORIGIN in the private environment}
+    env_file: ${CLUB7_ENV_FILE:-../.data/production.env}
+    environment:
+      NODE_ENV: production
+      CLUB7_DB_PATH: /app/.data/club7.sqlite
+    volumes:
+      - venue_data:/app/.data
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 30s
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      start_period: 30s
+      retries: 3
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: '3'}
+  email-worker:
+    image: club7-arena:production
+    command: [node, --import, tsx, scripts/email-worker.ts]
+    env_file: ${CLUB7_ENV_FILE:-../.data/production.env}
+    environment:
+      NODE_ENV: production
+      CLUB7_DB_PATH: /app/.data/club7.sqlite
+    volumes:
+      - venue_data:/app/.data
+    depends_on:
+      app: {condition: service_healthy}
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 70s
+    profiles: [email]
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: '3'}
+  backup-worker:
+    image: club7-arena:production
+    command: [node, --import, tsx, scripts/backup-worker.ts]
+    environment:
+      NODE_ENV: production
+      CLUB7_DB_PATH: /app/.data/club7.sqlite
+      CLUB7_BACKUP_DIR: /app/.data/backups
+    volumes:
+      - venue_data:/app/.data
+    depends_on:
+      app: {condition: service_healthy}
+    restart: unless-stopped
+    init: true
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: '3'}
+  caddy:
+    image: caddy:2
+    ports: ['80:80', '443:443', '443:443/udp']
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      app: {condition: service_healthy}
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: '3'}
+volumes:
+  venue_data:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,17 @@
+www.club7.org.in {
+    encode zstd gzip
+    request_body {
+        max_size 10MB
+    }
+    header {
+        X-Content-Type-Options nosniff
+        Referrer-Policy strict-origin-when-cross-origin
+        Permissions-Policy "camera=(), microphone=(), geolocation=()"
+        X-Frame-Options SAMEORIGIN
+        -Server
+    }
+    reverse_proxy app:3000
+}
+club7.org.in {
+    redir https://www.club7.org.in{uri} permanent
+}

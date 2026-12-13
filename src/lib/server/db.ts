@@ -80,6 +80,19 @@ export function getDb() {
     CREATE INDEX IF NOT EXISTS events_public ON events(status,startsAt);
     CREATE TABLE IF NOT EXISTS eventMedia(id TEXT PRIMARY KEY,mime TEXT NOT NULL,bytes BLOB NOT NULL,createdAt INTEGER NOT NULL);
   `);
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS cafeMenu(id TEXT PRIMARY KEY,name TEXT NOT NULL,category TEXT NOT NULL,description TEXT NOT NULL DEFAULT '',diet TEXT NOT NULL,pricePaise INTEGER NOT NULL CHECK(pricePaise>0),available INTEGER NOT NULL DEFAULT 1,version INTEGER NOT NULL DEFAULT 1,sortOrder INTEGER NOT NULL DEFAULT 0,deletedAt INTEGER);
+    CREATE TABLE IF NOT EXISTS cafeOrders(bookingId TEXT PRIMARY KEY REFERENCES bookings(id),lines TEXT NOT NULL,totalPaise INTEGER NOT NULL,serveAt INTEGER NOT NULL,notes TEXT NOT NULL DEFAULT '',kitchenStatus TEXT NOT NULL DEFAULT 'queued',version INTEGER NOT NULL DEFAULT 1,createdAt INTEGER NOT NULL);
+    CREATE INDEX IF NOT EXISTS cafe_service ON cafeOrders(serveAt,kitchenStatus);
+  `);
+  db.exec(`CREATE TABLE IF NOT EXISTS emailJobs(
+    id TEXT PRIMARY KEY,eventKey TEXT NOT NULL UNIQUE,kind TEXT NOT NULL,reference TEXT NOT NULL,audience TEXT NOT NULL,
+    recipient TEXT NOT NULL,subject TEXT NOT NULL,textBody TEXT NOT NULL,htmlBody TEXT NOT NULL,
+    state TEXT NOT NULL DEFAULT 'pending',attempts INTEGER NOT NULL DEFAULT 0,nextAttemptAt INTEGER NOT NULL,
+    leaseToken TEXT,leaseUntil INTEGER,lastError TEXT NOT NULL DEFAULT '',messageId TEXT,sentAt INTEGER,createdAt INTEGER NOT NULL);
+    CREATE INDEX IF NOT EXISTS email_due ON emailJobs(state,nextAttemptAt,leaseUntil);
+    CREATE TABLE IF NOT EXISTS workerHeartbeats(name TEXT PRIMARY KEY,updatedAt INTEGER NOT NULL);
+  `);
   const eventColumns = new Set((db.pragma("table_info(events)") as {name:string}[]).map(c=>c.name));
   if(!eventColumns.has("deletedAt"))db.exec("ALTER TABLE events ADD COLUMN deletedAt INTEGER");
   const enquiryColumns = new Set((db.pragma("table_info(enquiries)") as {name:string}[]).map(c => c.name));

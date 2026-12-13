@@ -1,3 +1,4 @@
+import { queueEnquiryEmail } from "./email";
 import {tournamentSettings} from "./settings";
 import {eventById,eventHasEnded} from "./events";
 import {randomUUID} from "node:crypto";
@@ -51,7 +52,7 @@ export function createEnquiry(data:Record<string,unknown>){
  return db.transaction(()=>{
   const old=db.prepare("SELECT id,requestHash FROM enquiries WHERE requestKey=?").get(requestKey) as {id:string;requestHash:string}|undefined;
   if(old){if(old.requestHash!==requestHash)throw new ApiError(409,"This request changed. Please retry with a new reference.");return {id:old.id};}
-  const id=randomUUID(),now=Date.now();db.prepare("INSERT INTO enquiries(id,type,name,phone,email,preferredDate,details,requestKey,requestHash,createdAt,updatedAt) VALUES(?,?,?,?,?,?,?,?,?,?,?)").run(id,type,name,phone,email,preferredDate,JSON.stringify(details),requestKey,requestHash,now,now);return {id};
+  const id=randomUUID(),now=Date.now();db.prepare("INSERT INTO enquiries(id,type,name,phone,email,preferredDate,details,requestKey,requestHash,createdAt,updatedAt) VALUES(?,?,?,?,?,?,?,?,?,?,?)").run(id,type,name,phone,email,preferredDate,JSON.stringify(details),requestKey,requestHash,now,now);queueEnquiryEmail(id);return {id};
  }).immediate();
 }
 export function listEnquiries(params:URLSearchParams){

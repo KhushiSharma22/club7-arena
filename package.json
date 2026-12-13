@@ -11,15 +11,17 @@
     "test": "node --import tsx --test tests/*.test.ts",
     "db:backup": "node --env-file-if-exists=.env.local --import tsx scripts/backup-db.ts",
     "test:seed": "node --env-file-if-exists=.env.local --import tsx scripts/seed-test-slots.ts",
-    "test:backend": "node --env-file-if-exists=.env.local --import tsx scripts/backend-smoke.ts"
+    "test:backend": "node --env-file-if-exists=.env.local --import tsx scripts/backend-smoke.ts",
+    "email:worker": "node --env-file-if-exists=.env.local --import tsx scripts/email-worker.ts",
+    "launch:check": "node --env-file-if-exists=.env.local --import tsx scripts/launch-check.ts"
   },
   "dependencies": {
     "better-sqlite3": "^12.11.1",
     "gsap": "^3.15.0",
-    "next": "16.3.4",
-    "nodemailer": "^10.6.0",
-    "react": "19.2.8",
-    "react-dom": "19.2.8",
+    "next": "^16.5.1",
+    "nodemailer": "^10.6.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "sharp": "^0.35.5"
   },
   "devDependencies": {
@@ -30,9 +32,12 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.3.4",
+    "eslint-config-next": "^16.5.1",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
     "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=22.13.0"
   }
 }

@@ -1,10 +1,10 @@
 # Club 7 Arena
 
-Next.js website with venue-managed slot inventory, Razorpay checkout and a staff enquiry inbox. Changes made on 18 November 2026 are local only; the public Vercel presentation has not been deployed or switched over.
+Next.js website with venue-managed slot inventory, Razorpay checkout and a staff enquiry inbox. Production preparation includes café ordering, durable email delivery and a persistent VPS deployment package. Check deploy/README.md for current launch requirements; deployment success is verified separately from source/build checks.
 
 ## Local backend
 
-Use Node 22 or newer. Install with `npm ci`, copy `.env.example` to `.env.local`, and supply the server-side Razorpay test key ID, API secret and a separate webhook secret. Keep `RAZORPAY_ALLOW_LIVE=false`. Never prefix a secret with `NEXT_PUBLIC_`.
+Use Node 24 LTS for production. Install with `npm ci`, copy `.env.example` to `.env.local`, and supply the server-side Razorpay test key ID, API secret and a separate webhook secret. Keep `RAZORPAY_ALLOW_LIVE=false`. Never prefix a secret with `NEXT_PUBLIC_`.
 
 Set `APP_ORIGIN` to the exact origin visitors use, including port for localhost. Run:
 
@@ -45,7 +45,7 @@ Any active booking or checkout hold blocks **every overlapping offer on that are
 
 The browser can resume a pending checkout in the same tab session. **Check payment status** and the staff **Check Razorpay status** action recover interrupted callbacks. Failed payments may retry the same provider order while the hold is valid. An uncertain order-creation response deliberately does not create a second order: staff can inspect Razorpay, then link the existing order using its verified booking receipt and amount.
 
-Refund amounts are recorded and flagged for review. Cancelling a booking releases the slot but does not initiate a refund. Process refunds in Razorpay and reconcile the payment. Existing legacy manual requests can still be approved and marked paid offline; online bookings cannot be manually marked paid or approved around verification.
+Refund amounts are recorded and flagged for review. Cancelling a booking releases the slot but does not initiate a refund. Process refunds in Razorpay and reconcile the payment. Manual approvals/offline payment marking are disabled. All bookings require verified captured online payment; staff may cancel or reconcile.
 
 ## Webhooks — activate only on the future backend host
 
@@ -83,7 +83,7 @@ npm test
 npm run build -- --webpack
 ```
 
-17 tests cover authentication, repeating schedules, shared-resource time overlaps, duplicate/stale/capacity rejection, checkout holds/expiry, payment signatures/amounts, order retry recovery, webhook replay/out-of-order events, late captures/refunds, and structured form validation/idempotency/staff edits.
+40 tests cover authentication, repeating schedules, shared-resource time overlaps, duplicate/stale/capacity rejection, checkout holds/expiry, payment signatures/amounts, order retry recovery, webhook replay/out-of-order events, late captures/refunds, and structured form validation/idempotency/staff edits.
 
 For the isolated local test setup only:
 
@@ -124,3 +124,21 @@ Validation: unit/integration tests cover multi-rate 90/120-minute bookings, part
 ### Remove or recover an event
 
 In **Admin → Events**, choose **Delete event** and confirm. The event immediately leaves the public listing, its public detail/registration routes return 404, and it moves to **Visibility → Trash**. Enquiries and photos are retained. **Restore as draft** brings it back for staff review without automatically republishing it. Deletion/restoration require staff authentication, same-origin JSON requests and the current event version, and are recorded in the audit log. Deleted URLs remain reserved so restoration does not break existing references.
+
+### Café pre-orders
+
+The online booking flow supports an optional Sip & Bite basket. The venue-supplied menu seeds once (43 entries, including separate hot/cold coffee variants). Admin → Café → Manage menu can add/edit items, set final prices, dietary labels, descriptions and display order, mark items sold out, and remove them from future orders. Removal is soft; historical order snapshots remain intact. The seed does not overwrite staff changes on restart. Prices are treated as final checkout amounts; confirm the venue's tax-inclusive menu before launch.
+
+Customers choose quantities, a requested collection time in 15-minute steps between game start/end, and optional café notes. The server revalidates availability and menu versions, snapshots item names/quantities/prices, and adds the café subtotal to the same Razorpay order as the game. No separate payment is collected. Café is available in online checkout, not the legacy WhatsApp request flow.
+
+Admin → Café → Orders defaults to active paid orders for today, with service-date range, upcoming-week, customer/phone/reference search, status queues and pagination. Only confirmed bookings with verified captured payments and no payment-review flag may progress Queued → Preparing → Ready → Served. Checkout attempts stay in “All, including unpaid”; cancelled/payment-review orders are separated and cannot progress. Cancellations/refunds remain governed by booking/payment review; the café screen does not issue refunds or send automatic messages. Each update checks a version to avoid conflicting staff changes. Orders retain contact info, turf/sport/game times, collection time, requests and a combined payment breakdown. Keep the persistent database and its café tables in the regular backup/restore process.
+
+## December production preparation and email delivery
+
+The current implementation now has a persistent SMTP outbox. New verified booking confirmations queue separate customer/owner emails atomically with payment state; repeated callbacks/webhooks do not create additional confirmation jobs. New enquiries queue owner alerts and customer acknowledgements when a customer email was provided. Birthday/corporate/coaching forms now offer optional email. Paid booking cancellation queues cancellation notices; refunds/late captures flag review and suppress unsent stale confirmations. No emails claim an automatic refund. Customer and owner are never combined in one recipient list.
+
+Run `npm run email:worker` alongside the web process using the same database. Set `EMAIL_ENABLED=true`, `SMTP_HOST`, `SMTP_PORT` (465 TLS or 587 STARTTLS), `SMTP_USER`, `SMTP_FROM` (plain email address), `SMTP_PASSWORD` and `OWNER_NOTIFICATION_EMAIL`. Gmail requires an eligible App Password, not its ordinary account password. Owner recipient is configured as `club7academy@gmail.com`. No SMTP credentials have been supplied, so actual delivery remains pending. Keep all secrets in private environment files. Do not enable the worker against a database full of test recipients.
+
+Jobs use transactional claims, 3-minute leases, up to eight attempts with exponential backoff, stable Message-ID, and SMTP timeouts. Failed jobs can be retried in Admin → Email delivery. SMTP acceptance is not proof of inbox delivery; a crash after acceptance before acknowledgement can still cause a duplicate retry. Confirmed bookings stay confirmed if SMTP is down. Worker heartbeat and pending/sent/failed/suppressed queues are visible only to signed-in staff. Email messages contain a price snapshot, café items/collection time when present, playing area, IST times and booking reference. No automated WhatsApp messages are enabled.
+
+Deployment package: `deploy/compose.yaml`, `deploy/Caddyfile`, `deploy/README.md`, Dockerfile (Node 24), `/api/health` and `npm run launch:check`. Private `.data/production.env` is ignored and excluded from container context; local `.env.local` keeps test keys. The launch checker prints pass/blockers without credentials. A successful build/test does not mean VPS provisioning, public DNS/TLS, webhook registration or external delivery is complete. No production cutover is implied by these source changes.

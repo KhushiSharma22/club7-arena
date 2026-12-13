@@ -1,3 +1,5 @@
+import { queueBookingEmail } from "./email";
+import { cafeForBooking } from "./cafe";
 import { getDb } from "./db";
 import { hash, consumeRateLimit } from "./auth";
 import { ApiError } from "./http";
@@ -24,12 +26,14 @@ export function startCheckout(data:Record<string,unknown>) {
     if(b.bookingMode!=="checkout")throw new ApiError(409,"This request belongs to the manual booking flow.");
     if(b.checkoutTokenHash&&b.checkoutTokenHash!==hash(token))throw new ApiError(403,"Checkout access does not match this request.");
     if(!b.checkoutTokenHash)getDb().prepare("UPDATE bookings SET checkoutTokenHash=? WHERE id=?").run(hash(token),b.id);
-    return {...receipt,token,holdExpiresAt:b.holdExpiresAt,testMode:config.testMode};
+    const cafe=cafeForBooking(b.id);
+    return {...receipt,token,holdExpiresAt:b.holdExpiresAt,testMode:config.testMode,cafe,bookingAmountPaise:b.totalPaise-(cafe?.totalPaise||0)};
   }).immediate();
 }
 export function bookingReceipt(id:string) {
   expireHolds();const b=bookingById(id);if(!b)throw new ApiError(404,"Booking not found.");
-  return {id:b.id,status:b.status,paymentStatus:b.paymentStatus,totalPaise:b.totalPaise,holdExpiresAt:b.holdExpiresAt,paymentReview:!!b.paymentReview,cancelledReason:b.cancelledReason};
+  const cafe=cafeForBooking(id);
+  return {cafe,bookingAmountPaise:b.totalPaise-(cafe?.totalPaise||0),id:b.id,status:b.status,paymentStatus:b.paymentStatus,totalPaise:b.totalPaise,holdExpiresAt:b.holdExpiresAt,paymentReview:!!b.paymentReview,cancelledReason:b.cancelledReason};
 }
 export async function createPaymentOrder(data:Record<string,unknown>) {
   expireHolds();const b=ownedBooking(data);const db=getDb();const config=paymentConfig();
@@ -69,9 +73,11 @@ export function applyProviderPayment(payment:ProviderPayment) {
     const b=bookingById(order.bookingId)!;
     if(payment.status==="captured"||payment.status==="refunded"){
       const others=db.prepare("SELECT id FROM payments WHERE bookingId=? AND id<>? AND status IN ('captured','refunded')").get(b.id,payment.id);
-      const review=b.status==="cancelled"||refund>0||!!others;
+      const review=b.status==="cancelled"||refund>0||payment.status==="refunded"||!!others;
       db.prepare("UPDATE bookings SET paymentStatus='paid',status=CASE WHEN status='pending' AND ?=0 THEN 'confirmed' ELSE status END,paymentReview=MAX(paymentReview,?) WHERE id=?").run(Number(review),Number(review),b.id);
       db.prepare("UPDATE paymentOrders SET state='paid' WHERE bookingId=?").run(b.id);
+      if(review)queueBookingEmail(b.id,"payment-review",`${payment.id}:${refund}`);
+      else queueBookingEmail(b.id,"booking-confirmed");
     }
     return bookingReceipt(b.id);
   }).immediate();

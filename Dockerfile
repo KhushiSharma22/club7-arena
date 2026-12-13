@@ -1,12 +1,16 @@
-FROM node:22-bookworm-slim AS build
+FROM node:24-bookworm-slim AS build
 WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ && rm -rf /var/lib/apt/lists/*
 COPY package*.json ./
 RUN npm ci
 COPY . .
+ARG APP_ORIGIN=https://www.club7.org.in
+ENV APP_ORIGIN=$APP_ORIGIN
+ENV CLUB7_PREVIEW_MODE=0
+ENV CLUB7_BOOKING_MODE=online
 RUN npm run build -- --webpack
 
-FROM node:22-bookworm-slim
+FROM node:24-bookworm-slim
 WORKDIR /app
 ENV NODE_ENV=production
 ENV CLUB7_DB_PATH=/app/.data/club7.sqlite

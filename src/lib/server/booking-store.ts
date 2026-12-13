@@ -1,3 +1,5 @@
+import { queueBookingEmail } from "./email";
+import { cafeSelection, quoteCafe, saveCafeOrder } from "./cafe";
 import { VENUE_AREAS } from "../venue-resources";
 import { resourceKey } from "./resources";
 import { randomUUID } from "node:crypto";
@@ -101,7 +103,8 @@ export function reserveSlot(data: Record<string, unknown>, checkout = false) {
   if (typeof data.notes !== "string" || data.notes.length > 500) throw new ApiError(400, "Notes must be at most 500 characters.");
   const notes = data.notes.trim(), requestKey = text(data.requestKey, "request reference", 80);
   if (!/^[a-f0-9-]{36}$/.test(requestKey)) throw new ApiError(400, "Invalid request reference.");
-  const requestHash = hash(JSON.stringify({ slotId:optionId, name, email, phone, people, notes, expectedVersion, expectedPrice,quoteKey:data.quoteKey }));
+  const items = cafeSelection(data.cafeItems);
+  const requestHash = hash(JSON.stringify({ slotId:optionId, name, email, phone, people, notes, expectedVersion, expectedPrice,quoteKey:data.quoteKey,...(items.length?{cafeItems:items,cafeServeAt:data.cafeServeAt,cafeNotes:data.cafeNotes??""}:{}) }));
   const db = getDb();
   return db.transaction(() => {
     const existing = db.prepare("SELECT id, totalPaise, status, requestHash FROM bookings WHERE requestKey = ?").get(requestKey) as {id: string; totalPaise: number; status: string; requestHash: string} | undefined;
@@ -118,18 +121,22 @@ export function reserveSlot(data: Record<string, unknown>, checkout = false) {
     if (!slot || slot.state !== "open" || slot.startsAt <= Date.now() || db.prepare("SELECT b.id FROM bookings b JOIN slots occupied ON occupied.id=b.slotId WHERE b.resourceKey=? AND b.startsAt<? AND b.endsAt>? AND b.status IN ('pending','confirmed')").get(resourceKey(slot.resource),slot.endsAt,slot.startsAt)) throw new ApiError(409, "This slot is no longer available. Please choose another.");
     if (slot.pricePaise !== expectedPrice || slot.version !== expectedVersion) throw new ApiError(409, "The venue updated this slot. Review the latest details and select it again.");
     if (people > slot.maxPeople) throw new ApiError(400, `This slot allows up to ${slot.maxPeople} people.`);
+    if(items.length&&!checkout)throw new ApiError(400,"Café orders require online checkout.");
+    const cafe=quoteCafe(data,slot.startsAt,slot.endsAt);
+    const totalPaise=slot.pricePaise+(cafe?.totalPaise||0);
     const id = randomUUID();
     if (checkout && slot.pricePaise < 100) throw new ApiError(400, "Online payment requires a slot price of at least ₹1. Please contact the venue.");
-    db.prepare("INSERT INTO bookings(id,slotId,name,email,phone,people,notes,totalPaise,requestKey,requestHash,createdAt,startsAt,endsAt,resourceKey) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)").run(id, slotId, name, email, phone, people, notes, slot.pricePaise, requestKey, requestHash, Date.now(),slot.startsAt,slot.endsAt,resourceKey(slot.resource));
+    db.prepare("INSERT INTO bookings(id,slotId,name,email,phone,people,notes,totalPaise,requestKey,requestHash,createdAt,startsAt,endsAt,resourceKey) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)").run(id, slotId, name, email, phone, people, notes, totalPaise, requestKey, requestHash, Date.now(),slot.startsAt,slot.endsAt,resourceKey(slot.resource));
+    if(cafe)saveCafeOrder(id,cafe);
     if (checkout) db.prepare("UPDATE bookings SET bookingMode = 'checkout', holdExpiresAt = ? WHERE id = ?").run(Date.now() + 15 * 60000, id);
-    return { id, totalPaise: slot.pricePaise, status: "pending" };
+    return { id, totalPaise, status: "pending" };
   }).immediate();
 }
 export function listBookings(from: unknown, to: unknown) {
   expireHolds();
   const start = Date.parse(`${dateValue(from)}T00:00:00+05:30`), end = Date.parse(`${dateValue(to)}T00:00:00+05:30`) + 86400000;
   if (end < start || end - start > 91 * 86400000) throw new ApiError(400, "Choose a range of up to 90 days.");
-  return getDb().prepare(`SELECT b.id,b.slotId,b.name,b.email,b.phone,b.people,b.notes,b.totalPaise,b.status,b.paymentStatus,b.createdAt,b.bookingMode,b.holdExpiresAt,b.cancelledReason,b.paymentReview,
+  return getDb().prepare(`SELECT (SELECT totalPaise FROM cafeOrders WHERE bookingId=b.id) cafeTotalPaise,b.id,b.slotId,b.name,b.email,b.phone,b.people,b.notes,b.totalPaise,b.status,b.paymentStatus,b.createdAt,b.bookingMode,b.holdExpiresAt,b.cancelledReason,b.paymentReview,
     (SELECT orderId FROM paymentOrders WHERE bookingId=b.id) as orderId,
     (SELECT state FROM paymentOrders WHERE bookingId=b.id) as orderState,
     (SELECT id FROM payments WHERE bookingId=b.id ORDER BY updatedAt DESC LIMIT 1) as paymentId,
@@ -144,6 +151,7 @@ export function updateBooking(data: Record<string, unknown>, adminId: string) {
     if (!booking) throw new ApiError(404, "Booking not found.");
     if(data.action!=="cancel")throw new ApiError(409,"Bookings are confirmed automatically after verified online payment. Manual approval and offline payment actions are disabled.");
     db.prepare("UPDATE bookings SET status = 'cancelled' WHERE id = ?").run(id);
+    if(booking.status!=="cancelled"&&booking.paymentStatus==="paid")queueBookingEmail(id,"booking-cancelled");
     audit(adminId, `booking.${data.action}`, id);
     return { ok: true };
   }).immediate();

@@ -22,7 +22,7 @@ const inter = Inter({
   display: "swap",
 });
 
-const SITE_URL = "https://club7-arena.vercel.app";
+const SITE_URL = process.env.APP_ORIGIN || "https://www.club7.org.in";
 const SITE_NAME = "Club 7 Arena";
 const SITE_DESCRIPTION =
   "Box cricket, 7-a-side football, pickleball, cricket academy and cafe. Open 24 hours in Sector 89, Faridabad.";

@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 
 import { useRevealOnView } from "@/lib/useRevealOnView";
 
@@ -20,10 +21,10 @@ export default function WallSection() {
         </div>
         <nav className="gather-occasions" aria-label="Group occasions">
           {occasions.map((occasion) => (
-            <a key={occasion.href} href={occasion.href}>
+            <Link key={occasion.href} href={occasion.href}>
               <div><h3>{occasion.title}</h3><p>{occasion.description}</p></div>
               <span aria-hidden="true">↗</span>
-            </a>
+            </Link>
           ))}
         </nav>
       </div>

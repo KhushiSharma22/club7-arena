@@ -7,7 +7,7 @@ import { useRevealOnView } from "@/lib/useRevealOnView";
 import { WHATSAPP_HREF, whatsappHref } from "@/lib/constants";
 import { getTodayInKolkata, toISODate } from "@/lib/date-utils";
 
-type Errors = Partial<Record<"name" | "phone" | "headcount", string>>;
+type Errors = Partial<Record<"name" | "phone" | "headcount" | "email", string>>;
 
 function FormRow({
   id,
@@ -62,6 +62,7 @@ export default function EnquiryForm({
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [email,setEmail]=useState("");
   const [headcount, setHeadcount] = useState("");
   const [date, setDate] = useState("");
   const [notes, setNotes] = useState("");
@@ -75,6 +76,7 @@ export default function EnquiryForm({
       next.phone = "Add a valid phone number.";
     }
     if (!/^\d+$/.test(headcount.trim()) || Number(headcount) < 1) next.headcount = "Enter the number of people (1 or more).";
+    if(email.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))next.email="Enter a valid email address.";
     return next;
   }
 
@@ -98,7 +100,7 @@ export default function EnquiryForm({
     ].filter(Boolean);
 
     const href = whatsappHref(lines.join("\n"));
-    await submission.submit({type:occasion === "Birthday" ? "birthday" : "corporate",name,phone,headcount,preferredDate:date,notes}, href);
+    await submission.submit({type:occasion === "Birthday" ? "birthday" : "corporate",name,phone,email,headcount,preferredDate:date,notes}, href);
   }
 
   return (
@@ -145,6 +147,7 @@ export default function EnquiryForm({
             </div>
 
             <div className="grid grid-cols-1 gap-x-8 gap-y-9 sm:grid-cols-2">
+              <FormRow id="plan-email" label="Email (optional, for acknowledgement)" type="email" autoComplete="email" maxLength={254} value={email} onChange={(e: ChangeEvent<HTMLInputElement>)=>setEmail(e.target.value)} error={errors.email}/>
               <FormRow
                 id="plan-headcount"
                 label={headcountLabel}
