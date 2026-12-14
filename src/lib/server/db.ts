@@ -75,6 +75,8 @@ export function getDb() {
   db.exec(`UPDATE bookings SET startsAt=(SELECT startsAt FROM slots WHERE id=slotId),endsAt=(SELECT endsAt FROM slots WHERE id=slotId),resourceKey=(SELECT resourceKey FROM slots WHERE id=slotId) WHERE startsAt IS NULL;
     DROP INDEX IF EXISTS one_booking_per_slot;
     CREATE INDEX IF NOT EXISTS booking_occupancy ON bookings(resourceKey,startsAt,endsAt,status);
+    CREATE INDEX IF NOT EXISTS bookings_history ON bookings(startsAt,id);
+    CREATE INDEX IF NOT EXISTS bookings_status_end ON bookings(status,endsAt);
     CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY,value TEXT NOT NULL,updatedAt INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS events(id TEXT PRIMARY KEY,slug TEXT NOT NULL UNIQUE,name TEXT NOT NULL,category TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'draft',summary TEXT NOT NULL,description TEXT NOT NULL,startsAt INTEGER,endsAt INTEGER,location TEXT NOT NULL,cover TEXT NOT NULL,gallery TEXT NOT NULL DEFAULT '[]',sport TEXT NOT NULL DEFAULT '',playersPerTeam INTEGER,entryInfo TEXT NOT NULL DEFAULT '',version INTEGER NOT NULL DEFAULT 1,createdAt INTEGER NOT NULL,updatedAt INTEGER NOT NULL);
     CREATE INDEX IF NOT EXISTS events_public ON events(status,startsAt);

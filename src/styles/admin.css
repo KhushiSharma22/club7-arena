@@ -60,7 +60,7 @@
 .admin-dialog :is(input, select, textarea) { scroll-margin-block: 90px 24px; }
 .admin-dialog :is(form, fieldset, label, .admin-detail-grid > *) { min-width: 0; }
 @media (max-width: 760px) {
- .admin-page .admin-tabs { display: none; }
+ .admin-page > .admin-tabs { display: none; }
  .admin-mobile-navigation { display: block; position: sticky; top: 0; z-index: 10; background: #07130c; padding: 12px 0 16px; margin-block: 16px 24px; border-bottom: 1px solid #b7c3a540; }
  .admin-mobile-navigation label { font-size: 11px; color: #b7c3a5; letter-spacing: .08em; text-transform: uppercase; }
  .admin-mobile-navigation select { min-height: 50px; margin-top: 8px; font-size: 16px; }
@@ -88,4 +88,23 @@
  .admin-schedule-table td:last-child button { width: 100%; }
  .admin-schedule-table td:first-child small { margin-top: 4px; }
  .admin-schedule-table .admin-badge { white-space: normal; }
+}
+
+.admin-history-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-block: 12px 22px; }
+.admin-history-tools p { flex-basis: 100%; font-size: 12px; color: #a9b3a2; }
+.admin-history-callout { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-block: 24px; padding: 20px; border: 1px solid #b7c3a550; background: #14251a; border-radius: 8px; }
+.admin-history-callout h2 { font-size: 19px; margin-bottom: 6px; }
+.admin-history-callout p { font-size: 13px; line-height: 1.7; color: #b9c4af; }
+.admin-cafe .admin-tabs { display: flex; gap: 20px; }
+.admin-queue-tabs { flex-wrap: wrap; }
+@media (max-width: 600px) {
+ .admin-history-callout { padding: 18px; }
+ .admin-history-callout .admin-inline-actions { display: grid; grid-template-columns: minmax(0,1fr); width: 100%; }
+ .admin-history-callout button { width: 100%; text-align: left; }
+ .admin-history-tools { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+ .admin-history-tools p { grid-column: 1/-1; }
+ .admin-page .admin-queue-tabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+ .admin-page .admin-queue-tabs button { white-space: normal; min-width: 0; min-height: 48px; }
+ .admin-page .admin-queue-tabs button span { flex-shrink: 0; }
+ .admin-pagination { flex-wrap: wrap; }
 }

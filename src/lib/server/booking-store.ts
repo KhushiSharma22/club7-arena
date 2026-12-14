@@ -132,16 +132,17 @@ export function reserveSlot(data: Record<string, unknown>, checkout = false) {
     return { id, totalPaise, status: "pending" };
   }).immediate();
 }
-export function listBookings(from: unknown, to: unknown) {
-  expireHolds();
-  const start = Date.parse(`${dateValue(from)}T00:00:00+05:30`), end = Date.parse(`${dateValue(to)}T00:00:00+05:30`) + 86400000;
-  if (end < start || end - start > 91 * 86400000) throw new ApiError(400, "Choose a range of up to 90 days.");
-  return getDb().prepare(`SELECT (SELECT totalPaise FROM cafeOrders WHERE bookingId=b.id) cafeTotalPaise,b.id,b.slotId,b.name,b.email,b.phone,b.people,b.notes,b.totalPaise,b.status,b.paymentStatus,b.createdAt,b.bookingMode,b.holdExpiresAt,b.cancelledReason,b.paymentReview,
+const BOOKING_SELECT = `SELECT (SELECT totalPaise FROM cafeOrders WHERE bookingId=b.id) cafeTotalPaise,b.id,b.slotId,b.name,b.email,b.phone,b.people,b.notes,b.totalPaise,b.status,b.paymentStatus,b.createdAt,b.bookingMode,b.holdExpiresAt,b.cancelledReason,b.paymentReview,
     (SELECT orderId FROM paymentOrders WHERE bookingId=b.id) as orderId,
     (SELECT state FROM paymentOrders WHERE bookingId=b.id) as orderState,
     (SELECT id FROM payments WHERE bookingId=b.id ORDER BY updatedAt DESC LIMIT 1) as paymentId,
     COALESCE((SELECT SUM(amountPaise) FROM payments WHERE bookingId=b.id AND status IN ('captured','refunded')),CASE WHEN b.paymentStatus='paid' THEN b.totalPaise ELSE 0 END) as paidAmountPaise,
-    COALESCE((SELECT SUM(refundedPaise) FROM payments WHERE bookingId=b.id),0) as refundedPaise,s.sport,s.resource,b.startsAt,b.endsAt FROM bookings b JOIN slots s ON s.id = b.slotId WHERE b.startsAt >= ? AND b.startsAt < ? ORDER BY b.createdAt DESC`).all(start, end) as Booking[];
+    COALESCE((SELECT SUM(refundedPaise) FROM payments WHERE bookingId=b.id),0) as refundedPaise,s.sport,s.resource,b.startsAt,b.endsAt FROM bookings b JOIN slots s ON s.id = b.slotId`;
+export function listBookings(from: unknown, to: unknown) {
+  expireHolds();
+  const start = Date.parse(`${dateValue(from)}T00:00:00+05:30`), end = Date.parse(`${dateValue(to)}T00:00:00+05:30`) + 86400000;
+  if (end < start || end - start > 91 * 86400000) throw new ApiError(400, "Choose a range of up to 90 days.");
+  return getDb().prepare(`${BOOKING_SELECT} WHERE b.startsAt >= ? AND b.startsAt < ? ORDER BY b.createdAt DESC`).all(start, end) as Booking[];
 }
 export function updateBooking(data: Record<string, unknown>, adminId: string) {
   expireHolds();
@@ -181,4 +182,33 @@ export function repriceSlots(data:Record<string,unknown>,adminId:string){
  const sport=sportValue(data.sport),resource=text(data.resource,'playing area',60),from=dateValue(data.from),to=dateValue(data.to),start=minutes(data.start),end=minutes(data.end,true),hourly=integer(data.hourlyPricePaise,'hourly rate',100,10000000);
  if(end<=start||Date.parse(to)<Date.parse(from)||(Date.parse(to)-Date.parse(from))/86400000>89||!Array.isArray(data.weekdays)||!data.weekdays.length||data.weekdays.some(d=>!Number.isInteger(d)||d<0||d>6))throw new ApiError(400,'Choose a valid date range, time window and weekdays.');
  const db=getDb();expireHolds();return db.transaction(()=>{const rows=adminSlots(from,to).filter(s=>s.sport===sport&&resourceKey(s.resource)===resourceKey(resource));let updated=0,skipped=0;for(const slot of rows){const date=new Date(slot.startsAt+19800000),m=date.getUTCHours()*60+date.getUTCMinutes(),finish=m+(slot.endsAt-slot.startsAt)/60000;if(!(data.weekdays as number[]).includes(date.getUTCDay())||m<start||finish>end)continue;if(slot.booked||slot.startsAt<=Date.now()){skipped++;continue;}db.prepare('UPDATE slots SET pricePaise=?,version=version+1 WHERE id=?').run(Math.round(hourly*(slot.endsAt-slot.startsAt)/3600000),slot.id);updated++;}audit(adminId,'slots.reprice',JSON.stringify({sport,resource,from,to,updated,skipped}));return {updated,skipped};}).immediate();
+}
+
+/** Staff history searches all retained bookings; only one page is returned. */
+export function bookingHistory(params: URLSearchParams) {
+ expireHolds();const db=getDb(),now=Date.now();const view=params.get('view')||'upcoming';
+ const views:Record<string,{sql:string;args:number[]}>= {
+  upcoming:{sql:"b.status<>'cancelled' AND b.endsAt>?",args:[now]},
+  completed:{sql:"b.status='confirmed' AND b.endsAt<=?",args:[now]},
+  cancelled:{sql:"b.status='cancelled'",args:[]},all:{sql:'1=1',args:[]}
+ };
+ if(!views[view])throw new ApiError(400,'Choose a valid booking view.');
+ const where=['1=1'],args:(string|number)[]=[];
+ const from=params.get('from'),to=params.get('to');
+ if(from){where.push('b.startsAt>=?');args.push(Date.parse(`${dateValue(from)}T00:00:00+05:30`));}
+ if(to){where.push('b.startsAt<?');args.push(Date.parse(`${dateValue(to)}T00:00:00+05:30`)+86400000);}
+ if(from&&to&&to<from)throw new ApiError(400,'The end date must be after the start date.');
+ const sport=params.get('sport')||'all';if(sport!=='all'){where.push('s.sport=?');args.push(sportValue(sport));}
+ const payment=params.get('payment')||'all';
+ if(payment==='review')where.push("(b.paymentReview=1 OR (b.status='cancelled' AND b.paymentStatus='paid'))");
+ else if(['paid','pending'].includes(payment)){where.push('b.paymentStatus=?');args.push(payment);}
+ else if(payment!=='all')throw new ApiError(400,'Choose a valid payment filter.');
+ const q=(params.get('q')||'').trim().toLowerCase();if(q.length>100)throw new ApiError(400,'Search must be under 100 characters.');
+ if(q){where.push("instr(lower(b.name||' '||b.phone||' '||b.email||' '||b.id||' '||s.resource||' '||coalesce((SELECT orderId FROM paymentOrders WHERE bookingId=b.id),'')),?)>0");args.push(q);}
+ const joins='FROM bookings b JOIN slots s ON s.id=b.slotId';const base=where.join(' AND '),counts:Record<string,number>={};
+ for(const [name,filter] of Object.entries(views))counts[name]=(db.prepare(`SELECT COUNT(*) n ${joins} WHERE ${base} AND (${filter.sql})`).get(...args,...filter.args) as {n:number}).n;
+ const total=counts[view],pages=Math.max(1,Math.ceil(total/20)),requested=Number(params.get('page')||1);
+ if(!Number.isSafeInteger(requested)||requested<1)throw new ApiError(400,'Choose a valid page.');const page=Math.min(requested,pages);
+ const bookings=db.prepare(`${BOOKING_SELECT} WHERE ${base} AND (${views[view].sql}) ORDER BY b.startsAt ${view==='upcoming'?'ASC':'DESC'},b.id LIMIT 20 OFFSET ?`).all(...args,...views[view].args,(page-1)*20) as Booking[];
+ return {bookings,counts,total,page,pages};
 }

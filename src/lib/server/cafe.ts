@@ -32,11 +32,14 @@ export function quoteCafe(data:Record<string,unknown>,startsAt:number,endsAt:num
 export function saveCafeOrder(bookingId:string,quote:CafeSummary){getDb().prepare('INSERT INTO cafeOrders(bookingId,lines,totalPaise,serveAt,notes,createdAt) VALUES(?,?,?,?,?,?)').run(bookingId,JSON.stringify(quote.lines),quote.totalPaise,quote.serveAt,quote.notes,Date.now());}
 export function cafeForBooking(id:string):CafeSummary|null{const row=getDb().prepare('SELECT lines,totalPaise,serveAt,notes,kitchenStatus FROM cafeOrders WHERE bookingId=?').get(id) as (Omit<CafeSummary,'lines'>&{lines:string})|undefined;return row?{...row,lines:JSON.parse(row.lines)}:null;}
 export function listCafeOrders(query:URLSearchParams){
- const from=query.get('from')??'',to=query.get('to')??from;
- if(!/^\d{4}-\d{2}-\d{2}$/.test(from)||!/^\d{4}-\d{2}-\d{2}$/.test(to))throw new ApiError(400,'Choose valid café service dates.');
- const start=Date.parse(`${from}T00:00:00+05:30`),end=Date.parse(`${to}T00:00:00+05:30`)+86400000;
- if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start||end-start>91*86400000)throw new ApiError(400,'Choose a service range of up to 90 days.');
- const where=['c.serveAt>=?','c.serveAt<?'];const args:(string|number)[]=[start,end];const state=query.get('state')||'active';
+ const allDates=query.get('allDates')==='1';const from=query.get('from')??'',to=query.get('to')||from;
+ const where=['1=1'];const args:(string|number)[]=[];const state=query.get('state')||'active';
+ if(!allDates){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(from)||!/^\d{4}-\d{2}-\d{2}$/.test(to))throw new ApiError(400,'Choose valid café service dates or select All dates.');
+  const start=Date.parse(`${from}T00:00:00+05:30`),end=Date.parse(`${to}T00:00:00+05:30`)+86400000;
+  if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start)throw new ApiError(400,'Choose a valid café service range.');
+  where.push('c.serveAt>=?','c.serveAt<?');args.push(start,end);
+ }
  const payable="b.status='confirmed' AND b.paymentStatus='paid' AND b.paymentReview=0";
  if(state==='active')where.push(`(${payable}) AND c.kitchenStatus<>'served'`);
  else if(state==='review')where.push("(b.status='cancelled' OR b.paymentReview=1)");
@@ -45,7 +48,7 @@ export function listCafeOrders(query:URLSearchParams){
  const joins='FROM cafeOrders c JOIN bookings b ON b.id=c.bookingId JOIN slots s ON s.id=b.slotId';const filter=where.join(' AND ');
  const total=(getDb().prepare(`SELECT COUNT(*) n ${joins} WHERE ${filter}`).get(...args) as {n:number}).n;
  const pages=Math.max(1,Math.ceil(total/20));const page=Math.min(Math.max(1,Number(query.get('page'))||1),pages);if(!Number.isInteger(page))throw new ApiError(400,'Invalid page.');
- const rows=getDb().prepare(`SELECT c.*,b.name,b.phone,b.email,b.people,b.status bookingStatus,b.paymentStatus,b.paymentReview,b.totalPaise bookingTotalPaise,b.startsAt,b.endsAt,s.resource,s.sport,COALESCE((SELECT SUM(refundedPaise) FROM payments WHERE bookingId=b.id),0) refundedPaise ${joins} WHERE ${filter} ORDER BY c.serveAt,c.createdAt LIMIT 20 OFFSET ?`).all(...args,(page-1)*20) as (Omit<CafeOrder,'lines'>&{lines:string})[];
+ const rows=getDb().prepare(`SELECT c.*,b.name,b.phone,b.email,b.people,b.status bookingStatus,b.paymentStatus,b.paymentReview,b.totalPaise bookingTotalPaise,b.startsAt,b.endsAt,s.resource,s.sport,COALESCE((SELECT SUM(refundedPaise) FROM payments WHERE bookingId=b.id),0) refundedPaise ${joins} WHERE ${filter} ORDER BY c.serveAt ${['served','review','all'].includes(state)?'DESC':'ASC'},c.createdAt,c.bookingId LIMIT 20 OFFSET ?`).all(...args,(page-1)*20) as (Omit<CafeOrder,'lines'>&{lines:string})[];
  return {orders:rows.map(r=>({...r,lines:JSON.parse(r.lines)})),total,page,pages};
 }
 export function updateCafeOrder(data:Record<string,unknown>,admin:string){const id=string(data.bookingId,'booking reference',80);if(!(CAFE_STATES as readonly unknown[]).includes(data.kitchenStatus))throw new ApiError(400,'Invalid kitchen status.');return getDb().transaction(()=>{
