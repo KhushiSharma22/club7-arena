@@ -35,6 +35,26 @@ export function bookingReceipt(id:string) {
   const cafe=cafeForBooking(id);
   return {cafe,bookingAmountPaise:b.totalPaise-(cafe?.totalPaise||0),id:b.id,status:b.status,paymentStatus:b.paymentStatus,totalPaise:b.totalPaise,holdExpiresAt:b.holdExpiresAt,paymentReview:!!b.paymentReview,cancelledReason:b.cancelledReason};
 }
+export async function cancelCheckout(data:Record<string,unknown>) {
+  const booking=ownedBooking(data),db=getDb();
+  if(booking.status==="cancelled")return bookingReceipt(booking.id);
+  if(booking.status!=="pending"||booking.paymentStatus!=="pending")throw new ApiError(409,"This booking can no longer be cancelled here. Check payment status or contact Club 7.");
+  // Reconcile first so an already-authorised/captured payment can never be silently
+  // released as an unpaid slot. Provider callbacks remain safe if they arrive later.
+  const order=db.prepare("SELECT orderId FROM paymentOrders WHERE bookingId=?").get(booking.id) as {orderId:string|null}|undefined;
+  if(order?.orderId)await reconcileBooking(booking.id);
+  return db.transaction(()=>{
+    const current=bookingById(booking.id);
+    if(!current)throw new ApiError(404,"Booking not found.");
+    if(current.status==="cancelled")return bookingReceipt(booking.id);
+    if(current.status!=="pending"||current.paymentStatus!=="pending")throw new ApiError(409,"A payment has been received or this checkout is no longer active. Check payment status before booking again.");
+    const payment=db.prepare("SELECT status FROM payments WHERE bookingId=? AND status IN ('authorized','captured','refunded') LIMIT 1").get(booking.id);
+    if(payment)throw new ApiError(409,"A payment is in progress or has been received. Check payment status before booking again.");
+    db.prepare("UPDATE bookings SET status='cancelled',cancelledReason='Customer cancelled checkout' WHERE id=? AND status='pending' AND paymentStatus='pending'").run(booking.id);
+    db.prepare("UPDATE paymentOrders SET state='cancelled' WHERE bookingId=? AND state<>'paid'").run(booking.id);
+    return bookingReceipt(booking.id);
+  }).immediate();
+}
 export async function createPaymentOrder(data:Record<string,unknown>) {
   expireHolds();const b=ownedBooking(data);const db=getDb();const config=paymentConfig();
   if(b.status!=="pending"||!b.holdExpiresAt||b.holdExpiresAt<=Date.now())throw new ApiError(409,"This checkout is no longer active. Check its status before selecting another slot.");

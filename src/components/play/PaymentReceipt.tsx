@@ -40,6 +40,12 @@ export default function PaymentReceipt({initial,onUpdate,onDone}:{initial:Checko
    });checkout.on("payment.failed",()=>{setMessage("Payment was not completed. You can retry within the hold period; contact Club 7 if money was debited.");});checkout.open();
   }catch(e){pending.current=false;setBusy(false);setMessage(e instanceof Error?e.message:"Could not open checkout.");}
  }
+ async function cancel(){
+  if(pending.current)return;pending.current=true;setBusy(true);setMessage("");
+  try{await post("/api/payments/cancel",{bookingId:initial.id,token:initial.token});onDone();}
+  catch(e){setMessage(e instanceof Error?e.message:"Could not cancel this checkout. Check payment status or contact Club 7.");}
+  finally{pending.current=false;setBusy(false);}
+ }
  const paid=initial.paymentStatus==="paid",confirmed=initial.status==="confirmed"&&paid&&!initial.paymentReview;
  useEffect(()=>{
   if(!confirmed)return;
@@ -53,6 +59,7 @@ export default function PaymentReceipt({initial,onUpdate,onDone}:{initial:Checko
  <dl><div><dt>Booking reference</dt><dd className="booking-reference">{initial.id}</dd></div><div><dt>Game / area</dt><dd>{initial.slot.resource}</dd></div><div><dt>When</dt><dd>{slotDate(initial.slot.startsAt)} · {slotTime(initial.slot.startsAt)}–{slotTime(initial.slot.endsAt)} IST</dd></div><div><dt>Total</dt><dd>{rupees(initial.totalPaise)}</dd></div><div><dt>Payment</dt><dd>{paid?"Received": "Not paid yet"}</dd></div>{!confirmed&&initial.holdExpiresAt&&<div><dt>Complete payment by</dt><dd>{slotTime(initial.holdExpiresAt)} IST</dd></div>}</dl>
  {initial.cafe&&<div className="cafe-basket receipt-cafe"><h3>Your café order</h3><p>Ready-time request: {slotTime(initial.cafe.serveAt)} · Collect from the café</p>{initial.cafe.lines.map(line=><div className="cafe-basket-line" key={line.itemId}><span>{line.quantity} × {line.name}</span><strong>{rupees(line.totalPaise)}</strong></div>)}<div className="cafe-basket-line"><span>Game booking</span><strong>{rupees(initial.bookingAmountPaise??initial.totalPaise-initial.cafe.totalPaise)}</strong></div><div className="cafe-basket-line"><span>Café subtotal</span><strong>{rupees(initial.cafe.totalPaise)}</strong></div>{initial.cafe.notes&&<p>{initial.cafe.notes}</p>}<p>{confirmed?'Paid with your booking. Your pre-order is with the café team.':initial.status==='cancelled'?'This booking is cancelled. Contact Club 7 about any payment or refund.':initial.paymentReview?'Café preparation is paused until payment review is resolved.':'Your food is included in the total. We’ll send the order to the café once payment is confirmed.'}</p></div>}
  {!paid&&!expired&&<button className="booking-pay" type="button" disabled={busy} onClick={()=>void pay()}>{busy?"Processing…":"Pay securely with Razorpay ↗"}</button>}
+ {initial.status==="pending"&&!paid&&!initial.paymentReview&&<button type="button" disabled={busy} onClick={()=>void cancel()}>{busy?"Cancelling…":"Cancel checkout & choose another slot"}</button>}
  {!confirmed&&<button type="button" disabled={busy} onClick={()=>void check()}>Check payment status</button>}
  {(confirmed||expired)&&<button type="button" disabled={busy} onClick={onDone}>Choose another slot</button>}
  {testMode&&<p className="booking-payment-note">Razorpay test checkout · No real money is collected in test mode.</p>}{message&&<p role="alert">{message}</p>}<p><a href="tel:+919911046717">Need help? Call 9911046717</a></p></section>;
