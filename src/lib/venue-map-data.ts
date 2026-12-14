@@ -32,7 +32,7 @@ export const HOTSPOTS: Hotspot[] = [
     x: 46,
     y: 52,
     box: { left: 30, top: 38, width: 34, height: 30 },
-    fact: "Two turfs, shared with football on the same ground.",
+    fact: "Turf 1 for cricket. Turf 2 for cricket or football.",
     image: { src: "/venue/turf-top-down-night-clean.webp", alt: "Top-down view of Club 7's floodlit cricket turf at night", position: "65% 50%" },
     playHref: "/play?sport=cricket",
   },

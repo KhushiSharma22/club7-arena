@@ -8,13 +8,13 @@ import PeopleMoment from "@/components/events/PeopleMoment";
 import EnquiryForm from "@/components/events/EnquiryForm";
 import EventsClosing from "@/components/events/EventsClosing";
 
-export const metadata = pageMetadata({"title": "Corporate Team Outings in Faridabad", "description": "Bring colleagues together at Club 7 Arena, Sector 89, Faridabad, for cricket, football or pickleball. Enquire about your team outing and café plans.", "path": "/events/corporate", "image": "/corporate/team-day-original.jpg"});
+export const metadata = pageMetadata({"title": "Corporate Sports Events & Team Outings in Faridabad", "description": "Bring colleagues together at Club 7 Arena, Sector 89, Faridabad, for cricket, football or pickleball. Enquire about your team outing and café plans.", "path": "/events/corporate", "image": "/corporate/team-day-original.jpg"});
 
 export default function CorporatePage() {
   return (
     <main className="events-page corporate-page">
       <EventsHero
-        eyebrow="Corporate & Team Days"
+        eyebrow="Corporate sports events / Faridabad"
         lines={["Team outings.", "Into the game."]}
         intro="Trade the meeting room for a match. Bring your colleagues together for cricket, football or pickleball—and keep the conversation going at the café."
         primary={{ label: "Plan the team day", href: "#plan" }}
@@ -33,7 +33,7 @@ export default function CorporatePage() {
         occasion="Team Day"
         eyebrow="Let's make it happen"
         heading="Plan the team day."
-        sub="Share your date and headcount. We’ll discuss games, food and the details that make it your team’s day."
+        sub="Share your preferred date, headcount and sports. Add your company name, food requirements and any tournament plans in the notes so the team can discuss a suitable event."
         headcountLabel="How Many People?"
         headcountPlaceholder="e.g. 25"
       />

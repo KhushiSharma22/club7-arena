@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-14T12:18:34.955Z",
+  "rows": [
+    {
+      "url": "https://hudle.in/venues/club-7-sector-89/893039",
+      "status": 200,
+      "finalUrl": "https://hudle.in/venues/club-7-sector-89/893039",
+      "title": "Club 7 | Sector 89",
+      "initialHtmlBytes": 36039,
+      "schemaTypes": [],
+      "officialClub7Links": [],
+      "note": "Public source inspection; schema types are string detections, not a full graph or quality validation. No booking submitted; no backlink authority tool available."
+    },
+    {
+      "url": "https://www.district.in/play/club-7-arena-sector-89-sector-84-faridabad-slots-booking",
+      "status": 200,
+      "finalUrl": "https://www.district.in/play/club-7-arena-sector-89-sector-84-faridabad-slots-booking",
+      "title": "Book Slots at Club 7 | Sector 89 | District.in",
+      "initialHtmlBytes": 214710,
+      "schemaTypes": [
+        "SportsActivityLocation",
+        "PostalAddress",
+        "GeoCoordinates",
+        "LocationFeatureSpecification",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "Organization"
+      ],
+      "canonical": "https://www.district.in/play/club-7-arena-sector-89-sector-84-faridabad-slots-booking",
+      "officialClub7Links": [],
+      "note": "Public source inspection; schema types are string detections, not a full graph or quality validation. No booking submitted; no backlink authority tool available."
+    },
+    {
+      "url": "https://www.tapturf.in/faridabad/pickleball",
+      "status": 200,
+      "finalUrl": "https://www.tapturf.in/faridabad/pickleball",
+      "title": "6 Pickleball Courts in Faridabad: Timings, Photos & Ratings",
+      "initialHtmlBytes": 144270,
+      "schemaTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "ItemList",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "canonical": "https://www.tapturf.in/faridabad/pickleball",
+      "officialClub7Links": [],
+      "note": "Public source inspection; schema types are string detections, not a full graph or quality validation. No booking submitted; no backlink authority tool available."
+    },
+    {
+      "url": "https://kredam.in/sports/pickleball",
+      "status": 200,
+      "finalUrl": "https://kredam.in/sports/pickleball",
+      "title": "Pickleball in Faridabad — Book Courts Online | Kredam",
+      "initialHtmlBytes": 86379,
+      "schemaTypes": [
+        "SoftwareApplication",
+        "Offer",
+        "Audience",
+        "Country",
+        "SportsActivityLocation",
+        "PostalAddress",
+        "GeoCoordinates",
+        "OpeningHoursSpecification",
+        "ReserveAction",
+        "EntryPoint",
+        "Reservation",
+        "WebSite",
+        "SearchAction",
+        "Organization",
+        "ContactPoint",
+        "ItemList",
+        "ListItem",
+        "SiteNavigationElement",
+        "BreadcrumbList",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "canonical": "https://kredam.in/sports/pickleball",
+      "officialClub7Links": [],
+      "note": "Public source inspection; schema types are string detections, not a full graph or quality validation. No booking submitted; no backlink authority tool available."
+    },
+    {
+      "url": "https://playall.in",
+      "status": 200,
+      "finalUrl": "https://www.playall.in/",
+      "title": "PlayAll — Book Courts, Academy, Tournaments & Events",
+      "initialHtmlBytes": 273373,
+      "schemaTypes": [
+        "Organization",
+        "PostalAddress",
+        "WebSite",
+        "ImageObject",
+        "SearchAction",
+        "EntryPoint",
+        "SiteNavigationElement"
+      ],
+      "canonical": "https://www.playall.in",
+      "officialClub7Links": [],
+      "note": "Public source inspection; schema types are string detections, not a full graph or quality validation. No booking submitted; no backlink authority tool available."
+    },
+    {
+      "url": "https://www.instagram.com/club7arena/",
+      "status": 200,
+      "finalUrl": "https://www.instagram.com/club7arena/",
+      "title": "Club7 Arena • Book Your Turf (&#064;club7arena) • Instagram photos and videos",
+      "initialHtmlBytes": 727901,
+      "schemaTypes": [],
+      "canonical": "https://www.instagram.com/club7arena/",
+      "officialClub7Links": [],
+      "note": "Public source inspection; schema types are string detections, not a full graph or quality validation. No booking submitted; no backlink authority tool available."
+    }
+  ]
+}

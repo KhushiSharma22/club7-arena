@@ -1,6 +1,7 @@
 "use client";
 import {createContext,useContext,useRef,useState} from "react";
 import WhatsAppDraft from "./WhatsAppDraft";
+import {trackConversion} from "@/lib/analytics";
 const BackendContext=createContext(false);
 export function SubmissionProvider({enabled,children}:{enabled:boolean;children:React.ReactNode}){return <BackendContext.Provider value={enabled}>{children}</BackendContext.Provider>;}
 export function useEnquirySubmission(){
@@ -11,7 +12,7 @@ export function useEnquirySubmission(){
   if(!enabled){window.open(href,"_blank","noopener,noreferrer");setResult({href});return;}
   pending.current=true;setBusy(true);setError("");
   const fingerprint=JSON.stringify(payload);if(attempt.current?.fingerprint!==fingerprint)attempt.current={fingerprint,requestKey:crypto.randomUUID()};
-  try{const r=await fetch("/api/enquiries",{method:"POST",headers:{"Content-Type":"application/json"},signal:AbortSignal.timeout(15000),body:JSON.stringify({...payload,requestKey:attempt.current.requestKey})});const data=await r.json();if(!r.ok)throw new Error(data.error||"Could not save your enquiry.");setResult({id:data.id});attempt.current=null;}
+  try{const r=await fetch("/api/enquiries",{method:"POST",headers:{"Content-Type":"application/json"},signal:AbortSignal.timeout(15000),body:JSON.stringify({...payload,requestKey:attempt.current.requestKey})});const data=await r.json();if(!r.ok)throw new Error(data.error||"Could not save your enquiry.");setResult({id:data.id});trackConversion("enquiry_submitted",{form_type:String(payload.type)});attempt.current=null;}
   catch(e){setError(e instanceof Error?e.message:"Connection interrupted. Retry to check whether your enquiry was saved.");}
   finally{pending.current=false;setBusy(false);}
  }

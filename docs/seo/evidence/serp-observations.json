@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-14",
+  "method": "Available public web search tool, not authenticated/localised Google Search Console or a fixed-position rank tracker",
+  "queries": [
+    {
+      "q": "site:club7.org.in",
+      "officialSiteObserved": false,
+      "observed": "No results returned"
+    },
+    {
+      "q": "\"club7.org.in\"",
+      "officialSiteObserved": false,
+      "observed": "Registry documents only in returned sample"
+    },
+    {
+      "q": "\"Club 7 Faridabad\"",
+      "officialSiteObserved": false,
+      "observed": "District and CricHeroes references"
+    },
+    {
+      "q": "\"Club 7 Sector 89\"",
+      "officialSiteObserved": false,
+      "observed": "District and Hudle venue pages"
+    },
+    {
+      "q": "\"Club 7 Greater Faridabad\"",
+      "officialSiteObserved": false,
+      "observed": "Unrelated broad directory sample"
+    }
+  ],
+  "positions": "Unavailable",
+  "indexingVerdict": "Unavailable until Search Console inspection",
+  "searchVolumes": "Unavailable"
+}

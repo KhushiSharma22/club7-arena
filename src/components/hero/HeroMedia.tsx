@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 
 /** Real drone footage, framed in landscape and softly blended into the hero. */
 type HeroMediaProps = {
@@ -26,8 +27,11 @@ export default function HeroMedia({
     if (!video || !container) return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let inView = false;
+    let ready = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const saveData = (navigator as Navigator & {connection?:{saveData?:boolean}}).connection?.saveData;
     const syncPlayback = () => {
-      if (!reducedMotion.matches && !document.hidden && inView) video.play().catch(() => {});
+      if (ready && !saveData && !reducedMotion.matches && !document.hidden && inView) video.play().catch(() => {});
       else video.pause();
     };
     const observer = new IntersectionObserver(([entry]) => {
@@ -35,10 +39,16 @@ export default function HeroMedia({
       syncPlayback();
     });
     observer.observe(container);
+    // Keep the poster/text network path clear before starting decorative video.
+    const enablePlayback = () => { timer = setTimeout(() => { ready = true; syncPlayback(); }, 1000); };
+    if (document.readyState === "complete") enablePlayback();
+    else window.addEventListener("load", enablePlayback, {once:true});
     document.addEventListener("visibilitychange", syncPlayback);
     reducedMotion.addEventListener("change", syncPlayback);
     return () => {
       observer.disconnect();
+      clearTimeout(timer);
+      window.removeEventListener("load", enablePlayback);
       document.removeEventListener("visibilitychange", syncPlayback);
       reducedMotion.removeEventListener("change", syncPlayback);
       video.pause();
@@ -76,11 +86,11 @@ export default function HeroMedia({
 
   return (
     <div ref={containerRef} className="home-hero-media absolute inset-0 overflow-hidden bg-c7-bg-1">
+      <Image src={imageSrc} alt={imageAlt} fill preload sizes="100vw" quality={75} className="absolute inset-0 h-full w-full object-cover object-[65%_center] md:object-center" />
       <video
         ref={videoRef}
         src={videoSrc}
-        poster={imageSrc}
-        aria-label={imageAlt}
+        aria-hidden="true"
         muted
         loop
         playsInline

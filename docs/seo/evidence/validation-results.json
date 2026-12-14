@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-14",
+  "lint": "passed",
+  "types": "passed",
+  "unitIntegrationTests": {
+    "passed": 52,
+    "failed": 0
+  },
+  "productionBuild": "passed",
+  "isolatedBackendSmoke": {
+    "passed": true,
+    "database": "isolated temporary copy; source/production not mutated",
+    "checks": [
+      "staff authentication",
+      "private admin access",
+      "CSRF rejection",
+      "all five enquiry forms saved and visible in staff inbox",
+      "staff notes and stale edit guard",
+      "booking visible in staff dashboard",
+      "concurrent shared-turf booking exclusion",
+      "cancellation restores availability"
+    ]
+  },
+  "responsiveEvidence": "responsive-validation.json",
+  "localCrawlEvidence": "local-validation.json",
+  "realPayment": "not charged; not certified by SEO checks",
+  "notifications": "no external email/WhatsApp sent",
+  "analytics": "prepared, disabled; actual GA4/consent delivery acceptance requires client configuration",
+  "externalAccess": {
+    "searchConsole": "unavailable",
+    "businessProfileManagement": "unavailable",
+    "publicBusinessProfile": "observed"
+  },
+  "deployment": "pending final production verification"
+}

@@ -1,0 +1,1522 @@
+{
+  "date": "2026-12-14T12:05:50.511Z",
+  "origin": "https://www.club7.org.in",
+  "dns": {
+    "club7.org.in": {
+      "A": [
+        "191.215.50.19"
+      ],
+      "AAAA": "ENODATA"
+    },
+    "www.club7.org.in": {
+      "A": [
+        "191.215.50.19"
+      ],
+      "AAAA": []
+    }
+  },
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "ms": 206,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "s-maxage=31536000",
+        "x-robots-tag": null,
+        "location": null,
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"
+      },
+      "title": "Box Cricket &amp; Football Turf in Faridabad | Club 7 Arena",
+      "h1": [
+        " Play Late.  Stay Later. "
+      ],
+      "description": "Explore box cricket, football and pickleball at Club 7 Arena, Sector 89, Faridabad. Find cricket coaching for kids, birthdays, team outings and a café.",
+      "canonical": "https://www.club7.org.in",
+      "robots": "index, follow",
+      "initialHtmlBytes": 58233,
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.club7.org.in/#website",
+              "url": "https://www.club7.org.in/",
+              "name": "Club 7 Arena",
+              "inLanguage": "en-IN",
+              "publisher": {
+                "@id": "https://www.club7.org.in/#venue"
+              }
+            },
+            {
+              "@type": "SportsActivityLocation",
+              "@id": "https://www.club7.org.in/#venue",
+              "name": "Club 7 Arena",
+              "url": "https://www.club7.org.in/",
+              "description": "Box cricket, football and pickleball with kids’ cricket coaching, group events and a café in Sector 89, Faridabad.",
+              "telephone": "+919911046717",
+              "image": "https://www.club7.org.in/venue/night-aerial-clean.webp",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Plot 7, Kheri Kala, near Power House, Sector 89",
+                "addressLocality": "Faridabad",
+                "addressRegion": "Haryana",
+                "addressCountry": "IN"
+              },
+              "openingHoursSpecification": {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday",
+                  "Sunday"
+                ],
+                "opens": "00:00",
+                "closes": "23:59"
+              },
+              "hasMap": "https://www.google.com/maps/search/?api=1&query=Club%207%2C%20Sector%2089%2C%20Faridabad",
+              "amenityFeature": {
+                "@type": "LocationFeatureSpecification",
+                "name": "On-site café",
+                "value": true
+              }
+            }
+          ]
+        }
+      ],
+      "stagingReferences": []
+    },
+    {
+      "path": "/play",
+      "status": 200,
+      "ms": 49,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "x-robots-tag": null,
+        "location": null,
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"
+      },
+      "title": "Book Cricket, Football &amp; Pickleball in Faridabad | Club 7 Arena",
+      "h1": [
+        "Book your game in Faridabad."
+      ],
+      "description": "Check Club 7 Arena’s published slots for cricket, football and pickleball in Sector 89, Faridabad. Choose your duration and add an optional café pre-order.",
+      "canonical": "https://www.club7.org.in/play",
+      "robots": "index, follow",
+      "initialHtmlBytes": 33637,
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.club7.org.in/#website",
+              "url": "https://www.club7.org.in/",
+              "name": "Club 7 Arena",
+              "inLanguage": "en-IN",
+              "publisher": {
+                "@id": "https://www.club7.org.in/#venue"
+              }
+            },
+            {
+              "@type": "SportsActivityLocation",
+              "@id": "https://www.club7.org.in/#venue",
+              "name": "Club 7 Arena",
+              "url": "https://www.club7.org.in/",
+              "description": "Box cricket, football and pickleball with kids’ cricket coaching, group events and a café in Sector 89, Faridabad.",
+              "telephone": "+919911046717",
+              "image": "https://www.club7.org.in/venue/night-aerial-clean.webp",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Plot 7, Kheri Kala, near Power House, Sector 89",
+                "addressLocality": "Faridabad",
+                "addressRegion": "Haryana",
+                "addressCountry": "IN"
+              },
+              "openingHoursSpecification": {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday",
+                  "Sunday"
+                ],
+                "opens": "00:00",
+                "closes": "23:59"
+              },
+              "hasMap": "https://www.google.com/maps/search/?api=1&query=Club%207%2C%20Sector%2089%2C%20Faridabad",
+              "amenityFeature": {
+                "@type": "LocationFeatureSpecification",
+                "name": "On-site café",
+                "value": true
+              }
+            }
+          ]
+        }
+      ],
+      "stagingReferences": []
+    },
+    {
+      "path": "/academy",
+      "status": 200,
+      "ms": 41,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "s-maxage=31536000",
+        "x-robots-tag": null,
+        "location": null,
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"
+      },
+      "title": "Cricket Coaching for Kids in Faridabad | Club 7 Arena",
+      "h1": [
+        "Cricket coaching.  Big innings. "
+      ],
+      "description": "Explore coach-led cricket for kids at Club 7 Arena, Sector 89, Faridabad. Enquire about current batches, session timings and joining details.",
+      "canonical": "https://www.club7.org.in/academy",
+      "robots": "index, follow",
+      "initialHtmlBytes": 47901,
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.club7.org.in/#website",
+              "url": "https://www.club7.org.in/",
+              "name": "Club 7 Arena",
+              "inLanguage": "en-IN",
+              "publisher": {
+                "@id": "https://www.club7.org.in/#venue"
+              }
+            },
+            {
+              "@type": "SportsActivityLocation",
+              "@id": "https://www.club7.org.in/#venue",
+              "name": "Club 7 Arena",
+              "url": "https://www.club7.org.in/",
+              "description": "Box cricket, football and pickleball with kids’ cricket coaching, group events and a café in Sector 89, Faridabad.",
+              "telephone": "+919911046717",
+              "image": "https://www.club7.org.in/venue/night-aerial-clean.webp",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Plot 7, Kheri Kala, near Power House, Sector 89",
+                "addressLocality": "Faridabad",
+                "addressRegion": "Haryana",
+                "addressCountry": "IN"
+              },
+              "openingHoursSpecification": {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday",
+                  "Sunday"
+                ],
+                "opens": "00:00",
+                "closes": "23:59"
+              },
+              "hasMap": "https://www.google.com/maps/search/?api=1&query=Club%207%2C%20Sector%2089%2C%20Faridabad",
+              "amenityFeature": {
+                "@type": "LocationFeatureSpecification",
+                "name": "On-site café",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.club7.org.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Cricket coaching in Sector 89, Faridabad",
+              "item": "https://www.club7.org.in/academy"
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "@id": "https://www.club7.org.in/academy#service",
+          "name": "Cricket coaching in Sector 89, Faridabad",
+          "description": "Children can learn cricket with a coach at Club 7 Arena. Explore the programme, then share your child’s details with the academy team to discuss a suitable current batch.",
+          "url": "https://www.club7.org.in/academy",
+          "provider": {
+            "@id": "https://www.club7.org.in/#venue"
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Faridabad"
+          }
+        }
+      ],
+      "stagingReferences": []
+    },
+    {
+      "path": "/events",
+      "status": 200,
+      "ms": 45,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "x-robots-tag": null,
+        "location": null,
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"
+      },
+      "title": "Sports Events &amp; Celebrations in Faridabad | Club 7 Arena",
+      "h1": [
+        "Events in  Faridabad. "
+      ],
+      "description": "Explore upcoming events, cricket and football tournaments, birthday parties and corporate team days at Club 7 Arena in Sector 89, Faridabad.",
+      "canonical": "https://www.club7.org.in/events",
+      "robots": "index, follow",
+      "initialHtmlBytes": 31225,
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.club7.org.in/#website",
+              "url": "https://www.club7.org.in/",
+              "name": "Club 7 Arena",
+              "inLanguage": "en-IN",
+              "publisher": {
+                "@id": "https://www.club7.org.in/#venue"
+              }
+            },
+            {
+              "@type": "SportsActivityLocation",
+              "@id": "https://www.club7.org.in/#venue",
+              "name": "Club 7 Arena",
+              "url": "https://www.club7.org.in/",
+              "description": "Box cricket, football and pickleball with kids’ cricket coaching, group events and a café in Sector 89, Faridabad.",
+              "telephone": "+919911046717",
+              "image": "https://www.club7.org.in/venue/night-aerial-clean.webp",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Plot 7, Kheri Kala, near Power House, Sector 89",
+                "addressLocality": "Faridabad",
+                "addressRegion": "Haryana",
+                "addressCountry": "IN"
+              },
+              "openingHoursSpecification": {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday",
+                  "Sunday"
+                ],
+                "opens": "00:00",
+                "closes": "23:59"
+              },
+              "hasMap": "https://www.google.com/maps/search/?api=1&query=Club%207%2C%20Sector%2089%2C%20Faridabad",
+              "amenityFeature": {
+                "@type": "LocationFeatureSpecification",
+                "name": "On-site café",
+                "value": true
+              }
+            }
+          ]
+        }
+      ],
+      "stagingReferences": []
+    },
+    {
+      "path": "/events/birthday",
+      "status": 200,
+      "ms": 43,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "s-maxage=31536000",
+        "x-robots-tag": null,
+        "location": null,
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"
+      },
+      "title": "Sports Birthday Parties in Faridabad | Club 7 Arena",
+      "h1": [
+        "Birthday parties.  Made for play. "
+      ],
+      "description": "Plan a sports birthday at Club 7 Arena, Sector 89, Faridabad. Explore cricket, football, pickleball, cake-cutting and café arrangements for your group.",
+      "canonical": "https://www.club7.org.in/events/birthday",
+      "robots": "index, follow",
+      "initialHtmlBytes": 57840,
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.club7.org.in/#website",
+              "url": "https://www.club7.org.in/",
+              "name": "Club 7 Arena",
+              "inLanguage": "en-IN",
+              "publisher": {
+                "@id": "https://www.club7.org.in/#venue"
+              }
+            },
+            {
+              "@type": "SportsActivityLocation",
+              "@id": "https://www.club7.org.in/#venue",
+              "name": "Club 7 Arena",
+              "url": "https://www.club7.org.in/",
+              "description": "Box cricket, football and pickleball with kids’ cricket coaching, group events and a café in Sector 89, Faridabad.",
+              "telephone": "+919911046717",
+              "image": "https://www.club7.org.in/venue/night-aerial-clean.webp",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Plot 7, Kheri Kala, near Power House, Sector 89",
+                "addressLocality": "Faridabad",
+                "addressRegion": "Haryana",
+                "addressCountry": "IN"
+              },
+              "openingHoursSpecification": {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday",
+                  "Sunday"
+                ],
+                "opens": "00:00",
+                "closes": "23:59"
+              },
+              "hasMap": "https://www.google.com/maps/search/?api=1&query=Club%207%2C%20Sector%2089%2C%20Faridabad",
+              "amenityFeature": {
+                "@type": "LocationFeatureSpecification",
+                "name": "On-site café",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.club7.org.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "A sports birthday at Club 7",
+              "item": "https://www.club7.org.in/events/birthday"
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "@id": "https://www.club7.org.in/events/birthday#service",
+          "name": "A sports birthday at Club 7",
+          "description": "Bring the birthday group to Sector 89, Faridabad for games, celebration and food at Club 7 Arena. Tell the team the age group, number of guests and preferred date so they can help plan the day.",
+          "url": "https://www.club7.org.in/events/birthday",
+          "provider": {
+            "@id": "https://www.club7.org.in/#venue"
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Faridabad"
+          }
+        }
+      ],
+      "stagingReferences": []
+    },
+    {
+      "path": "/events/corporate",
+      "status": 200,
+      "ms": 39,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "s-maxage=31536000",
+        "x-robots-tag": null,
+        "location": null,
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"
+      },
+      "title": "Corporate Team Outings in Faridabad | Club 7 Arena",
+      "h1": [
+        "Team outings.  Into the game. "
+      ],
+      "description": "Bring colleagues together at Club 7 Arena, Sector 89, Faridabad, for cricket, football or pickleball. Enquire about your team outing and café plans.",
+      "canonical": "https://www.club7.org.in/events/corporate",
+      "robots": "index, follow",
+      "initialHtmlBytes": 57519,
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.club7.org.in/#website",
+              "url": "https://www.club7.org.in/",
+              "name": "Club 7 Arena",
+              "inLanguage": "en-IN",
+              "publisher": {
+                "@id": "https://www.club7.org.in/#venue"
+              }
+            },
+            {
+              "@type": "SportsActivityLocation",
+              "@id": "https://www.club7.org.in/#venue",
+              "name": "Club 7 Arena",
+              "url": "https://www.club7.org.in/",
+              "description": "Box cricket, football and pickleball with kids’ cricket coaching, group events and a café in Sector 89, Faridabad.",
+              "telephone": "+919911046717",
+              "image": "https://www.club7.org.in/venue/night-aerial-clean.webp",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Plot 7, Kheri Kala, near Power House, Sector 89",
+                "addressLocality": "Faridabad",
+                "addressRegion": "Haryana",
+                "addressCountry": "IN"
+              },
+              "openingHoursSpecification": {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday",
+                  "Sunday"
+                ],
+                "opens": "00:00",
+                "closes": "23:59"
+              },
+              "hasMap": "https://www.google.com/maps/search/?api=1&query=Club%207%2C%20Sector%2089%2C%20Faridabad",
+              "amenityFeature": {
+                "@type": "LocationFeatureSpecification",
+                "name": "On-site café",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.club7.org.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Corporate sports outings in Faridabad",
+              "item": "https://www.club7.org.in/events/corporate"
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "@id": "https://www.club7.org.in/events/corporate#service",
+          "name": "Corporate sports outings in Faridabad",
+          "description": "Plan time together beyond the office with a sports outing at Club 7 Arena, Sector 89. Share your team size, preferred date and games so the venue can discuss a suitable plan.",
+          "url": "https://www.club7.org.in/events/corporate",
+          "provider": {
+            "@id": "https://www.club7.org.in/#venue"
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Faridabad"
+          }
+        }
+      ],
+      "stagingReferences": []
+    },
+    {
+      "path": "/events/tournament",
+      "status": 200,
+      "ms": 39,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "s-maxage=31536000",
+        "x-robots-tag": null,
+        "location": null,
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"
+      },
+      "title": "Cricket &amp; Football Tournaments in Faridabad | Club 7 Arena",
+      "h1": [
+        "Sports tournaments.  Bring your squad. "
+      ],
+      "description": "Enquire about cricket, football and pickleball tournaments at Club 7 Arena, Sector 89, Faridabad. Share your team details for upcoming event information.",
+      "canonical": "https://www.club7.org.in/events/tournament",
+      "robots": "index, follow",
+      "initialHtmlBytes": 51726,
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.club7.org.in/#website",
+              "url": "https://www.club7.org.in/",
+              "name": "Club 7 Arena",
+              "inLanguage": "en-IN",
+              "publisher": {
+                "@id": "https://www.club7.org.in/#venue"
+              }
+            },
+            {
+              "@type": "SportsActivityLocation",
+              "@id": "https://www.club7.org.in/#venue",
+              "name": "Club 7 Arena",
+              "url": "https://www.club7.org.in/",
+              "description": "Box cricket, football and pickleball with kids’ cricket coaching, group events and a café in Sector 89, Faridabad.",
+              "telephone": "+919911046717",
+              "image": "https://www.club7.org.in/venue/night-aerial-clean.webp",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Plot 7, Kheri Kala, near Power House, Sector 89",
+                "addressLocality": "Faridabad",
+                "addressRegion": "Haryana",
+                "addressCountry": "IN"
+              },
+              "openingHoursSpecification": {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday",
+                  "Sunday"
+                ],
+                "opens": "00:00",
+                "closes": "23:59"
+              },
+              "hasMap": "https://www.google.com/maps/search/?api=1&query=Club%207%2C%20Sector%2089%2C%20Faridabad",
+              "amenityFeature": {
+                "@type": "LocationFeatureSpecification",
+                "name": "On-site café",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.club7.org.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Organise a tournament at Club 7",
+              "item": "https://www.club7.org.in/events/tournament"
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "@id": "https://www.club7.org.in/events/tournament#service",
+          "name": "Organise a tournament at Club 7",
+          "description": "Bring your cricket or football group to Club 7 Arena in Sector 89, Faridabad. Share the sport, preferred date and team requirements when enquiring about a competition.",
+          "url": "https://www.club7.org.in/events/tournament",
+          "provider": {
+            "@id": "https://www.club7.org.in/#venue"
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Faridabad"
+          }
+        }
+      ],
+      "stagingReferences": []
+    },
+    {
+      "path": "/location",
+      "status": 200,
+      "ms": 38,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "s-maxage=31536000",
+        "x-robots-tag": null,
+        "location": null,
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"
+      },
+      "title": "Contact &amp; Directions | Sector 89, Faridabad | Club 7 Arena",
+      "h1": [
+        "Your next stop.  Club 7. "
+      ],
+      "description": "Find Club 7 Arena at Plot 7, Kheri Kala, near Power House, Sector 89, Faridabad. Get directions or call 9911046717 for sports and group enquiries.",
+      "canonical": "https://www.club7.org.in/location",
+      "robots": "index, follow",
+      "initialHtmlBytes": 30068,
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.club7.org.in/#website",
+              "url": "https://www.club7.org.in/",
+              "name": "Club 7 Arena",
+              "inLanguage": "en-IN",
+              "publisher": {
+                "@id": "https://www.club7.org.in/#venue"
+              }
+            },
+            {
+              "@type": "SportsActivityLocation",
+              "@id": "https://www.club7.org.in/#venue",
+              "name": "Club 7 Arena",
+              "url": "https://www.club7.org.in/",
+              "description": "Box cricket, football and pickleball with kids’ cricket coaching, group events and a café in Sector 89, Faridabad.",
+              "telephone": "+919911046717",
+              "image": "https://www.club7.org.in/venue/night-aerial-clean.webp",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Plot 7, Kheri Kala, near Power House, Sector 89",
+                "addressLocality": "Faridabad",
+                "addressRegion": "Haryana",
+                "addressCountry": "IN"
+              },
+              "openingHoursSpecification": {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday",
+                  "Sunday"
+                ],
+                "opens": "00:00",
+                "closes": "23:59"
+              },
+              "hasMap": "https://www.google.com/maps/search/?api=1&query=Club%207%2C%20Sector%2089%2C%20Faridabad",
+              "amenityFeature": {
+                "@type": "LocationFeatureSpecification",
+                "name": "On-site café",
+                "value": true
+              }
+            }
+          ]
+        }
+      ],
+      "stagingReferences": []
+    },
+    {
+      "path": "/socials",
+      "status": 200,
+      "ms": 40,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "s-maxage=31536000",
+        "x-robots-tag": null,
+        "location": null,
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"
+      },
+      "title": "Photos, Reels &amp; Sports Moments in Faridabad | Club 7 Arena",
+      "h1": [
+        "Less scrolling.  More living. "
+      ],
+      "description": "See real Club 7 Arena sports and celebration moments in Sector 89, Faridabad. Explore Instagram reels and plan your next visit to the ground.",
+      "canonical": "https://www.club7.org.in/socials",
+      "robots": "index, follow",
+      "initialHtmlBytes": 30514,
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.club7.org.in/#website",
+              "url": "https://www.club7.org.in/",
+              "name": "Club 7 Arena",
+              "inLanguage": "en-IN",
+              "publisher": {
+                "@id": "https://www.club7.org.in/#venue"
+              }
+            },
+            {
+              "@type": "SportsActivityLocation",
+              "@id": "https://www.club7.org.in/#venue",
+              "name": "Club 7 Arena",
+              "url": "https://www.club7.org.in/",
+              "description": "Box cricket, football and pickleball with kids’ cricket coaching, group events and a café in Sector 89, Faridabad.",
+              "telephone": "+919911046717",
+              "image": "https://www.club7.org.in/venue/night-aerial-clean.webp",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Plot 7, Kheri Kala, near Power House, Sector 89",
+                "addressLocality": "Faridabad",
+                "addressRegion": "Haryana",
+                "addressCountry": "IN"
+              },
+              "openingHoursSpecification": {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday",
+                  "Sunday"
+                ],
+                "opens": "00:00",
+                "closes": "23:59"
+              },
+              "hasMap": "https://www.google.com/maps/search/?api=1&query=Club%207%2C%20Sector%2089%2C%20Faridabad",
+              "amenityFeature": {
+                "@type": "LocationFeatureSpecification",
+                "name": "On-site café",
+                "value": true
+              }
+            }
+          ]
+        }
+      ],
+      "stagingReferences": []
+    },
+    {
+      "path": "/sports/box-cricket",
+      "status": 200,
+      "ms": 39,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "s-maxage=31536000",
+        "x-robots-tag": null,
+        "location": null,
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"
+      },
+      "title": "Box Cricket in Faridabad | Club 7 Arena",
+      "h1": [
+        "Box Cricket  in Faridabad"
+      ],
+      "description": "Book box cricket in Sector 89, Faridabad at Club 7 Arena. Explore Turf 1 and Turf 2, available timings, flexible durations and café pre-orders.",
+      "canonical": "https://www.club7.org.in/sports/box-cricket",
+      "robots": "index, follow",
+      "initialHtmlBytes": 37192,
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.club7.org.in/#website",
+              "url": "https://www.club7.org.in/",
+              "name": "Club 7 Arena",
+              "inLanguage": "en-IN",
+              "publisher": {
+                "@id": "https://www.club7.org.in/#venue"
+              }
+            },
+            {
+              "@type": "SportsActivityLocation",
+              "@id": "https://www.club7.org.in/#venue",
+              "name": "Club 7 Arena",
+              "url": "https://www.club7.org.in/",
+              "description": "Box cricket, football and pickleball with kids’ cricket coaching, group events and a café in Sector 89, Faridabad.",
+              "telephone": "+919911046717",
+              "image": "https://www.club7.org.in/venue/night-aerial-clean.webp",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Plot 7, Kheri Kala, near Power House, Sector 89",
+                "addressLocality": "Faridabad",
+                "addressRegion": "Haryana",
+                "addressCountry": "IN"
+              },
+              "openingHoursSpecification": {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday",
+                  "Sunday"
+                ],
+                "opens": "00:00",
+                "closes": "23:59"
+              },
+              "hasMap": "https://www.google.com/maps/search/?api=1&query=Club%207%2C%20Sector%2089%2C%20Faridabad",
+              "amenityFeature": {
+                "@type": "LocationFeatureSpecification",
+                "name": "On-site café",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.club7.org.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Box Cricket",
+              "item": "https://www.club7.org.in/sports/box-cricket"
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "@id": "https://www.club7.org.in/sports/box-cricket#service",
+          "name": "Box Cricket booking in Faridabad",
+          "description": "Turf 1 is dedicated to cricket. Turf 2 can host cricket or football, so a confirmed booking for either sport blocks the same time on that shared turf.",
+          "url": "https://www.club7.org.in/sports/box-cricket",
+          "provider": {
+            "@id": "https://www.club7.org.in/#venue"
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Faridabad"
+          }
+        }
+      ],
+      "stagingReferences": []
+    },
+    {
+      "path": "/sports/football",
+      "status": 200,
+      "ms": 38,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "s-maxage=31536000",
+        "x-robots-tag": null,
+        "location": null,
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"
+      },
+      "title": "Football in Faridabad | Club 7 Arena",
+      "h1": [
+        "Football  in Faridabad"
+      ],
+      "description": "Find football turf bookings at Club 7 Arena, Sector 89, Faridabad. Check Turf 2 availability, choose your session duration and plan food with your game.",
+      "canonical": "https://www.club7.org.in/sports/football",
+      "robots": "index, follow",
+      "initialHtmlBytes": 37186,
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.club7.org.in/#website",
+              "url": "https://www.club7.org.in/",
+              "name": "Club 7 Arena",
+              "inLanguage": "en-IN",
+              "publisher": {
+                "@id": "https://www.club7.org.in/#venue"
+              }
+            },
+            {
+              "@type": "SportsActivityLocation",
+              "@id": "https://www.club7.org.in/#venue",
+              "name": "Club 7 Arena",
+              "url": "https://www.club7.org.in/",
+              "description": "Box cricket, football and pickleball with kids’ cricket coaching, group events and a café in Sector 89, Faridabad.",
+              "telephone": "+919911046717",
+              "image": "https://www.club7.org.in/venue/night-aerial-clean.webp",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Plot 7, Kheri Kala, near Power House, Sector 89",
+                "addressLocality": "Faridabad",
+                "addressRegion": "Haryana",
+                "addressCountry": "IN"
+              },
+              "openingHoursSpecification": {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday",
+                  "Sunday"
+                ],
+                "opens": "00:00",
+                "closes": "23:59"
+              },
+              "hasMap": "https://www.google.com/maps/search/?api=1&query=Club%207%2C%20Sector%2089%2C%20Faridabad",
+              "amenityFeature": {
+                "@type": "LocationFeatureSpecification",
+                "name": "On-site café",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.club7.org.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Football",
+              "item": "https://www.club7.org.in/sports/football"
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "@id": "https://www.club7.org.in/sports/football#service",
+          "name": "Football booking in Faridabad",
+          "description": "Football is played on Turf 2, which is shared with cricket. A confirmed cricket booking makes that time unavailable for football, and a football booking does the same for cricket.",
+          "url": "https://www.club7.org.in/sports/football",
+          "provider": {
+            "@id": "https://www.club7.org.in/#venue"
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Faridabad"
+          }
+        }
+      ],
+      "stagingReferences": []
+    },
+    {
+      "path": "/sports/pickleball",
+      "status": 200,
+      "ms": 42,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "s-maxage=31536000",
+        "x-robots-tag": null,
+        "location": null,
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"
+      },
+      "title": "Pickleball in Faridabad | Club 7 Arena",
+      "h1": [
+        "Pickleball  in Faridabad"
+      ],
+      "description": "Book a pickleball court at Club 7 Arena in Sector 89, Faridabad. See available sessions, current court prices, directions and on-site café options.",
+      "canonical": "https://www.club7.org.in/sports/pickleball",
+      "robots": "index, follow",
+      "initialHtmlBytes": 36621,
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.club7.org.in/#website",
+              "url": "https://www.club7.org.in/",
+              "name": "Club 7 Arena",
+              "inLanguage": "en-IN",
+              "publisher": {
+                "@id": "https://www.club7.org.in/#venue"
+              }
+            },
+            {
+              "@type": "SportsActivityLocation",
+              "@id": "https://www.club7.org.in/#venue",
+              "name": "Club 7 Arena",
+              "url": "https://www.club7.org.in/",
+              "description": "Box cricket, football and pickleball with kids’ cricket coaching, group events and a café in Sector 89, Faridabad.",
+              "telephone": "+919911046717",
+              "image": "https://www.club7.org.in/venue/night-aerial-clean.webp",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Plot 7, Kheri Kala, near Power House, Sector 89",
+                "addressLocality": "Faridabad",
+                "addressRegion": "Haryana",
+                "addressCountry": "IN"
+              },
+              "openingHoursSpecification": {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday",
+                  "Sunday"
+                ],
+                "opens": "00:00",
+                "closes": "23:59"
+              },
+              "hasMap": "https://www.google.com/maps/search/?api=1&query=Club%207%2C%20Sector%2089%2C%20Faridabad",
+              "amenityFeature": {
+                "@type": "LocationFeatureSpecification",
+                "name": "On-site café",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.club7.org.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Pickleball",
+              "item": "https://www.club7.org.in/sports/pickleball"
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "@id": "https://www.club7.org.in/sports/pickleball#service",
+          "name": "Pickleball booking in Faridabad",
+          "description": "Pickleball has its own court option in the booking flow. Select pickleball first so the available sessions and prices match the sport you want to play.",
+          "url": "https://www.club7.org.in/sports/pickleball",
+          "provider": {
+            "@id": "https://www.club7.org.in/#venue"
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Faridabad"
+          }
+        }
+      ],
+      "stagingReferences": []
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "ms": 39,
+      "headers": {
+        "content-type": "text/plain",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "x-robots-tag": null,
+        "location": null,
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"
+      },
+      "h1": [],
+      "initialHtmlBytes": 128,
+      "schema": [],
+      "stagingReferences": [],
+      "body": "User-Agent: *\nAllow: /\nAllow: /api/event-media/\nDisallow: /admin\nDisallow: /api/\n\nSitemap: https://www.club7.org.in/sitemap.xml\n"
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "ms": 37,
+      "headers": {
+        "content-type": "application/xml",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "x-robots-tag": null,
+        "location": null,
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"
+      },
+      "h1": [],
+      "initialHtmlBytes": 840,
+      "schema": [],
+      "stagingReferences": [],
+      "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n<url>\n<loc>https://www.club7.org.in/</loc>\n</url>\n<url>\n<loc>https://www.club7.org.in/play</loc>\n</url>\n<url>\n<loc>https://www.club7.org.in/academy</loc>\n</url>\n<url>\n<loc>https://www.club7.org.in/events</loc>\n</url>\n<url>\n<loc>https://www.club7.org.in/events/birthday</loc>\n</url>\n<url>\n<loc>https://www.club7.org.in/events/corporate</loc>\n</url>\n<url>\n<loc>https://www.club7.org.in/events/tournament</loc>\n</url>\n<url>\n<loc>https://www.club7.org.in/location</loc>\n</url>\n<url>\n<loc>https://www.club7.org.in/socials</loc>\n</url>\n<url>\n<loc>https://www.club7.org.in/sports/box-cricket</loc>\n</url>\n<url>\n<loc>https://www.club7.org.in/sports/football</loc>\n</url>\n<url>\n<loc>https://www.club7.org.in/sports/pickleball</loc>\n</url>\n</urlset>\n"
+    },
+    {
+      "path": "/sitemap_index.xml",
+      "status": 404,
+      "ms": 43,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "x-robots-tag": null,
+        "location": null,
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"
+      },
+      "title": "404: This page could not be found.",
+      "h1": [
+        "404"
+      ],
+      "description": "Explore box cricket, football and pickleball at Club 7 Arena, Sector 89, Faridabad. Find cricket coaching for kids, birthdays, team outings and a café.",
+      "canonical": "https://www.club7.org.in",
+      "robots": "noindex",
+      "initialHtmlBytes": 27600,
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.club7.org.in/#website",
+              "url": "https://www.club7.org.in/",
+              "name": "Club 7 Arena",
+              "inLanguage": "en-IN",
+              "publisher": {
+                "@id": "https://www.club7.org.in/#venue"
+              }
+            },
+            {
+              "@type": "SportsActivityLocation",
+              "@id": "https://www.club7.org.in/#venue",
+              "name": "Club 7 Arena",
+              "url": "https://www.club7.org.in/",
+              "description": "Box cricket, football and pickleball with kids’ cricket coaching, group events and a café in Sector 89, Faridabad.",
+              "telephone": "+919911046717",
+              "image": "https://www.club7.org.in/venue/night-aerial-clean.webp",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Plot 7, Kheri Kala, near Power House, Sector 89",
+                "addressLocality": "Faridabad",
+                "addressRegion": "Haryana",
+                "addressCountry": "IN"
+              },
+              "openingHoursSpecification": {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday",
+                  "Sunday"
+                ],
+                "opens": "00:00",
+                "closes": "23:59"
+              },
+              "hasMap": "https://www.google.com/maps/search/?api=1&query=Club%207%2C%20Sector%2089%2C%20Faridabad",
+              "amenityFeature": {
+                "@type": "LocationFeatureSpecification",
+                "name": "On-site café",
+                "value": true
+              }
+            }
+          ]
+        }
+      ],
+      "stagingReferences": [],
+      "body": "<!DOCTYPE html><html lang=\"en\" class=\"__variable_e75d01 __variable_7c7bf3 h-full antialiased\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" href=\"/_next/static/media/586e57b3d60ee73a-s.p.woff2\" as=\"font\" crossorigin=\"\" type=\"font/woff2\"/><link rel=\"preload\" href=\"/_next/static/media/6c25f6e897d845a3-s.p.woff2\" as=\"font\" crossorigin=\"\" type=\"font/woff2\"/><link rel=\"stylesheet\" href=\"/_next/static/css/fe7662b66ff40994.css\" data-precedence=\"next\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/webpack-61b38233a8d4ed00.js\"/><script src=\"/_next/static/chunks/4bd1b696-f3ceef515be44922.js\" async=\"\"></script><script src=\"/_next/static/chunks/3794-a138cecc9f3d5263.js\" async=\"\"></script><script src=\"/_next/static/chunks/main-app-dba6475819267cd9.js\" async=\"\"></script><script src=\"/_next/static/chunks/8500-9c4c5e05eb282513.js\" async=\"\"></script><script src=\"/_next/static/chunks/app/layout-1c9b8c87baf54872.js\" async=\"\"></script><script src=\"/_next/static/chunks/8437-9f1543d3f7ece119.js\" async=\"\"></script><script src=\"/_next/static/chunks/app/page-05a277da02119809.js\" async=\"\"></script><meta name=\"robots\" content=\"noindex\"/><meta name=\"next-size-adjust\" content=\"\"/><title>404: This page could not be found.</title><title>Box Cricket &amp; Football Turf in Faridabad | Club 7 Arena</title><meta name=\"description\" content=\"Explore box cricket, football and pickleball at Club 7 Arena, Sector 89, Faridabad. Find cricket coaching for kids, birthdays, team outings and a café.\"/><meta name=\"application-name\" content=\"Club 7 Arena\"/><meta name=\"robots\" content=\"index, follow\"/><meta name=\"googlebot\" content=\"index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1\"/><link rel=\"canonical\" href=\"https://www.club7.org.in\"/><meta property=\"og:title\" content=\"Box Cricket &amp; Football Turf in Faridabad | Club 7 Arena\"/><meta property=\"og:description\" content=\"Explore box cricket, football and pickleball at Club 7 Arena, Sector 89, Faridabad. Find cricket coaching for kids, birthdays, team outings and a café.\"/><meta property=\"og:url\" content=\"https://www.club7.org.in\"/><meta property=\"og:site_name\" content=\"Club 7 Arena\"/><meta property=\"og:locale\" content=\"en_IN\"/><meta property=\"og:image\" content=\"https://www.club7.org.in/venue/night-aerial-clean.webp\"/><meta property=\"og:image:alt\" content=\"Box Cricket &amp; Football Turf in Faridabad\"/><meta property=\"og:type\" content=\"website\"/><meta name=\"twitter:card\" content=\"summary_large_image\"/><meta name=\"twitter:title\" content=\"Box Cricket &amp; Football Turf in Faridabad | Club 7 Arena\"/><meta name=\"twitter:description\" content=\"Explore box cricket, football and pickleball at Club 7 Arena, Sector 89, Faridabad. Find cricket coaching for kids, birthdays, team outings and a café.\"/><meta name=\"twitter:image\" content=\"https://www.club7.org.in/venue/night-aerial-clean.webp\"/><link rel=\"icon\" href=\"/favicon.ico?603d046c9a6fdfbb\" type=\"image/x-icon\" sizes=\"16x16\"/><script src=\"/_next/static/chunks/polyfills-42372ed130431b0a.js\" noModule=\"\"></script></head><body class=\"min-h-full flex flex-col bg-c7-bg-1 text-c7-ink font-body\"><div hidden=\"\"><!--$--><!--/$--></div><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebSite\",\"@id\":\"https://www.club7.org.in/#website\",\"url\":\"https://www.club7.org.in/\",\"name\":\"Club 7 Arena\",\"inLanguage\":\"en-IN\",\"publisher\":{\"@id\":\"https://www.club7.org.in/#venue\"}},{\"@type\":\"SportsActivityLocation\",\"@id\":\"https://www.club7.org.in/#venue\",\"name\":\"Club 7 Arena\",\"url\":\"https://www.club7.org.in/\",\"description\":\"Box cricket, football and pickleball with kids’ cricket coaching, group events and a café in Sector 89, Faridabad.\",\"telephone\":\"+919911046717\",\"image\":\"https://www.club7.org.in/venue/night-aerial-clean.webp\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Plot 7, Kheri Kala, near Power House, Sector 89\",\"addressLocality\":\"Faridabad\",\"addressRegion\":\"Haryana\",\"addressCountry\":\"IN\"},\"openingHoursSpecification\":{\"@type\":\"OpeningHoursSpecification\",\"dayOfWeek\":[\"Monday\",\"Tuesday\",\"Wednesday\",\"Thursday\",\"Friday\",\"Saturday\",\"Sunday\"],\"opens\":\"00:00\",\"closes\":\"23:59\"},\"hasMap\":\"https://www.google.com/maps/search/?api=1&query=Club%207%2C%20Sector%2089%2C%20Faridabad\",\"amenityFeature\":{\"@type\":\"LocationFeatureSpecification\",\"name\":\"On-site café\",\"value\":true}}]}</script><div class=\"pointer-events-none fixed inset-x-0 top-0 z-40 backdrop-blur-sm\" style=\"height:var(--header-height, 90px);background:color-mix(in srgb, var(--color-c7-bg-1) 88%, transparent)\" aria-hidden=\"true\"></div><header class=\"site-header fixed inset-x-0 top-0 z-50 mx-auto flex w-full max-w-[1600px] items-center justify-between px-edge py-5 md:py-7\"><div class=\"flex items-baseline gap-3\"><a class=\"font-display text-3xl md:text-4xl uppercase tracking-tight text-c7-ink leading-none\" href=\"/\">Club<span class=\"text-c7-red\">7</span></a><span class=\"hidden min-[1400px]:inline font-body text-tag tracking-[0.24em] uppercase text-c7-ink-dim\">Sector 89 / FBD</span></div><nav aria-label=\"Main navigation\" class=\"hidden items-center gap-4 min-[1100px]:flex lg:gap-5\"><a class=\"site-nav-link flex items-center gap-1.5 font-body text-body-sm font-medium uppercase tracking-[0.08em] text-c7-ink-dim hover:text-c7-ink\" href=\"/\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><path d=\"m3 10 9-7 9 7v11h-6v-7H9v7H3Z\"></path></svg>Home</a><a href=\"/play\" class=\"site-nav-link font-body text-body-sm font-medium uppercase tracking-[0.08em] text-c7-ink-dim transition-colors hover:text-c7-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-c7-red\">Game On</a><div class=\"relative\"><button type=\"button\" aria-haspopup=\"menu\" aria-controls=\"group-events-menu\" aria-expanded=\"false\" class=\"site-nav-link flex items-center gap-1.5 font-body text-body-sm font-medium uppercase tracking-[0.08em] text-c7-ink-dim transition-colors hover:text-c7-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-c7-red\">Squad Plans<span aria-hidden=\"true\" class=\"text-[9px] transition-transform duration-200 \">▾</span></button><div id=\"group-events-menu\" role=\"menu\" inert=\"\" class=\"absolute left-0 top-full mt-3 w-56 border border-c7-line/15 bg-c7-bg-1 py-2 shadow-[0_18px_40px_-16px_rgba(0,0,0,0.6)] transition-[opacity,transform] duration-150 pointer-events-none -translate-y-1 opacity-0\"><a href=\"/events\" role=\"menuitem\" class=\"block px-4 py-2.5 font-body text-body-sm text-c7-ink-dim transition-colors hover:bg-c7-bg-3 hover:text-c7-ink\">All Events</a><a href=\"/events/birthday\" role=\"menuitem\" class=\"block px-4 py-2.5 font-body text-body-sm text-c7-ink-dim transition-colors hover:bg-c7-bg-3 hover:text-c7-ink\">Birthday Scenes</a><a href=\"/events/corporate\" role=\"menuitem\" class=\"block px-4 py-2.5 font-body text-body-sm text-c7-ink-dim transition-colors hover:bg-c7-bg-3 hover:text-c7-ink\">Team Days</a><a href=\"/events/tournament\" role=\"menuitem\" class=\"block px-4 py-2.5 font-body text-body-sm text-c7-ink-dim transition-colors hover:bg-c7-bg-3 hover:text-c7-ink\">Tournaments</a></div></div><a href=\"/academy\" class=\"site-nav-link font-body text-body-sm font-medium uppercase tracking-[0.08em] text-c7-ink-dim transition-colors hover:text-c7-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-c7-red\">Coaching</a><a href=\"/location\" class=\"site-nav-link font-body text-body-sm font-medium uppercase tracking-[0.08em] text-c7-ink-dim transition-colors hover:text-c7-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-c7-red\">Find Us</a><a href=\"/socials\" aria-label=\"Club 7 Instagram and socials\" class=\"site-nav-link flex items-center gap-2 font-body text-body-sm font-medium uppercase tracking-[0.08em] text-c7-ink-dim transition-colors hover:text-c7-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-c7-red\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><rect x=\"2.5\" y=\"2.5\" width=\"19\" height=\"19\" rx=\"5\" stroke=\"currentColor\" stroke-width=\"1.8\"></rect><circle cx=\"12\" cy=\"12\" r=\"4.6\" stroke=\"currentColor\" stroke-width=\"1.8\"></circle><circle cx=\"17.4\" cy=\"6.6\" r=\"1.15\" fill=\"currentColor\"></circle></svg><span>Insta Vibes</span></a></nav><div class=\"flex items-center gap-3 md:gap-6\"><a href=\"/play#book-enquiry\" class=\"hidden items-center gap-1.5 border border-c7-line/40 px-4 py-2 font-body text-body-sm font-medium uppercase tracking-[0.08em] text-c7-ink transition-colors hover:border-c7-red hover:text-c7-red min-[1100px]:inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-c7-red\">Find a Slot <span aria-hidden=\"true\">↗</span></a><a href=\"/play#book-enquiry\" class=\"min-[1100px]:hidden inline-flex items-center font-body text-body-sm font-medium uppercase tracking-[0.06em] text-c7-ink-dim\">Find a Slot</a><button type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"fixture-overlay\" aria-label=\"Open menu\" class=\"min-[1100px]:hidden flex h-11 w-11 flex-col items-center justify-center gap-1.5 border border-c7-line/30\"><span class=\"block h-px w-4 bg-c7-ink\"></span><span class=\"block h-px w-2.5 self-start ml-[11px] bg-c7-ink\"></span></button></div></header><div id=\"fixture-overlay\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Site menu\" class=\"site-menu-panel c7-overlay-panel fixed inset-0 z-[80] bg-c7-bg-1 transition-[clip-path] duration-300 ease-out pointer-events-none [clip-path:inset(0_0_100%_0)]\" aria-hidden=\"true\" inert=\"\"><div class=\"site-menu-shell\"><div class=\"site-menu-top\"><p class=\"font-body text-tag tracking-[0.24em] uppercase text-c7-ink-dim\">Match Programme</p><button type=\"button\" tabindex=\"-1\" class=\"font-body text-tag tracking-[0.24em] uppercase text-c7-ink transition-colors hover:text-c7-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-c7-red\">Close ✕</button></div><nav aria-label=\"Mobile navigation\" class=\"site-menu-links\"><a href=\"/\" tabindex=\"-1\" class=\"group flex items-baseline gap-4 py-2 md:py-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-c7-red\"><span class=\"font-body text-body-sm text-c7-ink-dim w-8 shrink-0\">01</span><span class=\"font-display text-[clamp(1.65rem,5dvh,3.5rem)] uppercase text-c7-ink transition-transform duration-200 group-hover:translate-x-3 group-hover:text-c7-red\">HOME</span></a><a href=\"/play\" tabindex=\"-1\" class=\"group flex items-baseline gap-4 py-2 md:py-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-c7-red\"><span class=\"font-body text-body-sm text-c7-ink-dim w-8 shrink-0\">02</span><span class=\"font-display text-[clamp(1.65rem,5dvh,3.5rem)] uppercase text-c7-ink transition-transform duration-200 group-hover:translate-x-3 group-hover:text-c7-red\">GAME ON</span></a><div><button type=\"button\" tabindex=\"-1\" aria-expanded=\"false\" class=\"group flex w-full items-baseline gap-4 py-2 text-left md:py-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-c7-red\"><span class=\"font-body text-body-sm text-c7-ink-dim w-8 shrink-0\">03</span><span class=\"font-display text-[clamp(1.65rem,5dvh,3.5rem)] uppercase text-c7-ink transition-transform duration-200 group-hover:translate-x-3 group-hover:text-c7-red\">SQUAD PLANS</span><span aria-hidden=\"true\" class=\"ml-auto text-lg text-c7-ink-dim transition-transform duration-200 \">▾</span></button></div><a href=\"/academy\" tabindex=\"-1\" class=\"group flex items-baseline gap-4 py-2 md:py-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-c7-red\"><span class=\"font-body text-body-sm text-c7-ink-dim w-8 shrink-0\">04</span><span class=\"font-display text-[clamp(1.65rem,5dvh,3.5rem)] uppercase text-c7-ink transition-transform duration-200 group-hover:translate-x-3 group-hover:text-c7-red\">COACHING</span></a><a href=\"/location\" tabindex=\"-1\" class=\"group flex items-baseline gap-4 py-2 md:py-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-c7-red\"><span class=\"font-body text-body-sm text-c7-ink-dim w-8 shrink-0\">05</span><span class=\"font-display text-[clamp(1.65rem,5dvh,3.5rem)] uppercase text-c7-ink transition-transform duration-200 group-hover:translate-x-3 group-hover:text-c7-red\">FIND US</span></a><a href=\"/socials\" tabindex=\"-1\" class=\"group flex items-baseline gap-4 py-2 md:py-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-c7-red\"><span class=\"font-body text-body-sm text-c7-ink-dim w-8 shrink-0\">06</span><span class=\"font-display text-[clamp(1.65rem,5dvh,3.5rem)] uppercase text-c7-ink transition-transform duration-200 group-hover:translate-x-3 group-hover:text-c7-red\">INSTA VIBES</span></a></nav><div class=\"site-menu-actions\"><a href=\"/play#book-enquiry\" tabindex=\"-1\" class=\"inline-flex items-center justify-center gap-2 bg-c7-red px-6 py-3.5 font-body text-body-sm font-medium uppercase tracking-[0.08em] text-c7-ink transition-colors hover:bg-c7-red-dim focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-c7-ink\">Find a Slot <span aria-hidden=\"true\">↗</span></a><a href=\"https://wa.me/919911046717?text=Hi%20Club%207%2C%20I&#x27;d%20like%20to%20book%20a%20slot.\" target=\"_blank\" rel=\"noopener noreferrer\" tabindex=\"-1\" class=\"inline-flex items-center justify-center gap-2 border border-c7-line/40 px-6 py-3.5 font-body text-body-sm font-medium uppercase tracking-[0.08em] text-c7-ink transition-colors hover:bg-c7-bg-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-c7-red\">WhatsApp Club 7</a></div></div></div><div style=\"font-family:system-ui,&quot;Segoe UI&quot;,Roboto,Helvetica,Arial,sans-serif,&quot;Apple Color Emoji&quot;,&quot;Segoe UI Emoji&quot;;height:100vh;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center\"><div><style>body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}</style><h1 class=\"next-error-h1\" style=\"display:inline-block;margin:0 20px 0 0;padding:0 23px 0 0;font-size:24px;font-weight:500;vertical-align:top;line-height:49px\">404</h1><div style=\"display:inline-block\"><h2 style=\"font-size:14px;font-weight:400;line-height:49px;margin:0\">This page could not be found.</h2></div></div></div><!--$--><!--/$--><footer class=\"site-contact-footer\"><div class=\"site-footer-address\"><strong>Club 7 Arena</strong><address>Plot 7, Kheri Kala, near Power House<br/>Sector 89, Faridabad, Haryana</address></div><nav class=\"site-footer-links\" aria-label=\"Explore the venue\"><a href=\"/sports/box-cricket\">Box cricket</a><a href=\"/sports/football\">Football</a><a href=\"/sports/pickleball\">Pickleball</a><a href=\"/academy\">Cricket coaching</a><a href=\"/events\">Events</a><a href=\"/location\">Directions &amp; contact</a></nav><a href=\"tel:+919911046717\">Call us: 9911046717</a><a href=\"https://wa.me/919911046717\" target=\"_blank\" rel=\"noopener noreferrer\">WhatsApp: 9911046717 ↗</a></footer><a href=\"https://wa.me/919911046717?text=Hi%20Club%207%2C%20I&#x27;d%20like%20to%20book%20a%20slot.\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Chat with Club 7 on WhatsApp\" data-form-visible=\"false\" data-booking-page=\"false\" class=\"site-whatsapp fixed bottom-24 right-5 z-[30] flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] shadow-[0_6px_20px_-4px_rgba(0,0,0,0.55)] transition-transform duration-200 hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-c7-red md:bottom-7 md:right-7\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.42 1.26 4.86L2 22l5.32-1.28a9.9 9.9 0 0 0 4.72 1.2h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2Z\" fill=\"#25D366\"></path><path d=\"M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.42 1.26 4.86L2 22l5.32-1.28a9.9 9.9 0 0 0 4.72 1.2h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2Z\" stroke=\"#128C4A\" stroke-width=\"0.4\"></path><path d=\"M8.9 6.98c-.22-.5-.46-.51-.67-.52h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1-1.04 2.46s1.06 2.86 1.21 3.06c.15.2 2.04 3.27 5.04 4.46 2.5.99 3-.08 3.55-.2.55-.11 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.24-.46-2.36-1.46-.87-.78-1.46-1.74-1.63-2.04-.17-.3-.02-.46.13-.61.13-.13.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.63-1.57-.9-2.14Z\" fill=\"#fff\"></path></svg></a><script src=\"/_next/static/chunks/webpack-61b38233a8d4ed00.js\" id=\"_R_\" async=\"\"></script><script>(self.__next_f=self.__next_f||[]).push([0])</script><script>self.__next_f.push([1,\"1:\\\"$Sreact.fragment\\\"\\n3:\\\"static/chunks/8500-9c4c5e05eb282513.js\\\"\\n4:\\\"static/chunks/app/layout-1c9b8c87baf54872.js\\\"\\n5:I[4451,[\\\"8500\\\",\\\"$3\\\",\\\"7177\\\",\\\"$4\\\"],\\\"default\\\"]\\n6:I[9547,[\\\"8500\\\",\\\"$3\\\",\\\"7177\\\",\\\"$4\\\"],\\\"default\\\"]\\n7:\\\"SubmissionProvider\\\"\\n8:I[6564,[\\\"8500\\\",\\\"$3\\\",\\\"7177\\\",\\\"$4\\\"],\\\"$7\\\"]\\n9:I[7121,[],\\\"\\\"]\\na:I[4581,[],\\\"\\\"]\\nb:\\\"static/chunks/8437-9f1543d3f7ece119.js\\\"\\nc:\\\"static/chunks/app/page-05a277da02119809.js\\\"\\nd:I[8500,[\\\"8500\\\",\\\"$3\\\",\\\"8437\\\",\\\"$b\\\",\\\"8974\\\",\\\"$c\\\"],\\\"\\\"]\\ne:I[670,[\\\"8500\\\",\\\"$3\\\",\\\"7177\\\",\\\"$4\\\"],\\\"default\\\"]\\n14:\\\"ViewportBoundary\\\"\\n15:I[484,[],\\\"$14\\\"]\\n17:\\\"MetadataBoundary\\\"\\n18:I[484,[],\\\"$17\\\"]\\n19:\\\"$Sreact.suspense\\\"\\n1b:I[7123,[],\\\"default\\\",1]\\n:HL[\\\"/_next/static/media/586e57b3d60ee73a-s.p.woff2\\\",\\\"font\\\",{\\\"crossOrigin\\\":\\\"\\\",\\\"type\\\":\\\"font/woff2\\\"}]\\n:HL[\\\"/_next/static/media/6c25f6e897d845a3-s.p.woff2\\\",\\\"font\\\",{\\\"crossOrigin\\\":\\\"\\\",\\\"type\\\":\\\"font/woff2\\\"}]\\n:HL[\\\"/_next/static/css/fe7662b66ff40994.css\\\",\\\"style\\\"]\\n2:T481,{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@graph\\\":[{\\\"@type\\\":\\\"WebSite\\\",\\\"@id\\\":\\\"https://www.club7.org.in/#website\\\",\\\"url\\\":\\\"https://www.club7.org.in/\\\",\\\"name\\\":\\\"Club 7 Arena\\\",\\\"inLanguage\\\":\\\"en-IN\\\",\\\"publisher\\\":{\\\"@id\\\":\\\"https://www.club7.org.in/#venue\\\"}},{\\\"@type\\\":\\\"SportsActivityLocation\\\",\\\"@id\\\":\\\"https://www.club7.org.in/#venue\\\",\\\"name\\\":\\\"Club 7 Arena\\\",\\\"url\\\":\\\"https://www.club7.org.in/\\\",\\\"description\\\":\\\"Box cricket, football and pickleball with kids’ cricket coaching, group events and a café in Sector 89, Faridabad.\\\",\\\"telephone\\\":\\\"+919911046717\\\",\\\"image\\\":\\\"https://www.club7.org.in/venue/night-aerial-clean.webp\\\",\\\"address\\\":{\\\"@type\\\":\\\"PostalAddress\\\",\\\"streetAddress\\\":\\\"Plot 7, Kheri Kala, near Power House, Sector 89\\\",\\\"addressLocality\\\":\\\"Faridabad\\\",\\\"addressRegion\\\":\\\"Haryana\\\",\\\"addressCountry\\\":\\\"IN\\\"},\\\"openingHoursSpecification\\\":{\\\"@type\\\":\\\"OpeningHoursSpecification\\\",\\\"dayOfWeek\\\":[\\\"Monday\\\",\\\"Tuesday\\\",\\\"Wednesday\\\",\\\"Thursday\\\",\\\"Friday\\\",\\\"Saturday\\\",\\\"Sunday\\\"],\\\"opens\\\":\\\"00:00\\\",\\\"closes\\\":\\\"23:59\\\"},\\\"hasMap\\\":\\\"https://www.google.com/maps/search/?api=1\\u0026query=Club%207%2C%20Sector%2089%2C%20Faridabad\\\",\\\"amenityFeature\\\":{\\\"@type\\\":\\\"LocationFeatureSpecification\\\",\\\"name\\\":\\\"On-site café\\\",\\\"value\\\":true}}]}10:X\\n11:[[\\\"children\\\",{\\\"s\\\":\\\"__PAGE__\\\",\\\"h\\\":512,\\\"d\\\":{\\\"r\\\":[\\\"$\\\",\\\"$1\\\",\\\"c\\\",{\\\"children\\\":[[[\\\"$\\\",\\\"title\\\",null,{\\\"children\\\":\\\"404: This page could not be found.\\\"}],[\\\"$\\\",\\\"div\\\",null,{\\\"style\\\":{\\\"fontFamily\\\":\\\"system-ui,\\\\\\\"Segoe UI\\\\\\\",Roboto,Helvetica,Arial,sans-serif,\\\\\\\"Apple Color Emoji\\\\\\\",\\\\\\\"Segoe UI Emo"
+    },
+    {
+      "path": "/missing-seo-check",
+      "status": 404,
+      "ms": 37,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "x-robots-tag": null,
+        "location": null,
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"
+      },
+      "title": "404: This page could not be found.",
+      "h1": [
+        "404"
+      ],
+      "description": "Explore box cricket, football and pickleball at Club 7 Arena, Sector 89, Faridabad. Find cricket coaching for kids, birthdays, team outings and a café.",
+      "canonical": "https://www.club7.org.in",
+      "robots": "noindex",
+      "initialHtmlBytes": 27600,
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.club7.org.in/#website",
+              "url": "https://www.club7.org.in/",
+              "name": "Club 7 Arena",
+              "inLanguage": "en-IN",
+              "publisher": {
+                "@id": "https://www.club7.org.in/#venue"
+              }
+            },
+            {
+              "@type": "SportsActivityLocation",
+              "@id": "https://www.club7.org.in/#venue",
+              "name": "Club 7 Arena",
+              "url": "https://www.club7.org.in/",
+              "description": "Box cricket, football and pickleball with kids’ cricket coaching, group events and a café in Sector 89, Faridabad.",
+              "telephone": "+919911046717",
+              "image": "https://www.club7.org.in/venue/night-aerial-clean.webp",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Plot 7, Kheri Kala, near Power House, Sector 89",
+                "addressLocality": "Faridabad",
+                "addressRegion": "Haryana",
+                "addressCountry": "IN"
+              },
+              "openingHoursSpecification": {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday",
+                  "Sunday"
+                ],
+                "opens": "00:00",
+                "closes": "23:59"
+              },
+              "hasMap": "https://www.google.com/maps/search/?api=1&query=Club%207%2C%20Sector%2089%2C%20Faridabad",
+              "amenityFeature": {
+                "@type": "LocationFeatureSpecification",
+                "name": "On-site café",
+                "value": true
+              }
+            }
+          ]
+        }
+      ],
+      "stagingReferences": []
+    },
+    {
+      "path": "/sports/missing-seo-check",
+      "status": 404,
+      "ms": 52,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "s-maxage=31536000",
+        "x-robots-tag": null,
+        "location": null,
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"
+      },
+      "title": "Box Cricket &amp; Football Turf in Faridabad | Club 7 Arena",
+      "h1": [],
+      "description": "Explore box cricket, football and pickleball at Club 7 Arena, Sector 89, Faridabad. Find cricket coaching for kids, birthdays, team outings and a café.",
+      "canonical": "https://www.club7.org.in",
+      "robots": "noindex",
+      "initialHtmlBytes": 13204,
+      "schema": [],
+      "stagingReferences": []
+    },
+    {
+      "path": "/events/missing-seo-check",
+      "status": 404,
+      "ms": 44,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "x-robots-tag": null,
+        "location": null,
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"
+      },
+      "title": "Box Cricket &amp; Football Turf in Faridabad | Club 7 Arena",
+      "h1": [],
+      "description": "Explore box cricket, football and pickleball at Club 7 Arena, Sector 89, Faridabad. Find cricket coaching for kids, birthdays, team outings and a café.",
+      "canonical": "https://www.club7.org.in",
+      "robots": "noindex",
+      "initialHtmlBytes": 13432,
+      "schema": [],
+      "stagingReferences": []
+    },
+    {
+      "path": "/admin/login",
+      "status": 200,
+      "ms": 43,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "x-robots-tag": null,
+        "location": null,
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"
+      },
+      "title": "Team sign in",
+      "h1": [
+        "Behind every great game."
+      ],
+      "description": "Explore box cricket, football and pickleball at Club 7 Arena, Sector 89, Faridabad. Find cricket coaching for kids, birthdays, team outings and a café.",
+      "canonical": "https://www.club7.org.in",
+      "robots": "noindex, nofollow",
+      "initialHtmlBytes": 15783,
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.club7.org.in/#website",
+              "url": "https://www.club7.org.in/",
+              "name": "Club 7 Arena",
+              "inLanguage": "en-IN",
+              "publisher": {
+                "@id": "https://www.club7.org.in/#venue"
+              }
+            },
+            {
+              "@type": "SportsActivityLocation",
+              "@id": "https://www.club7.org.in/#venue",
+              "name": "Club 7 Arena",
+              "url": "https://www.club7.org.in/",
+              "description": "Box cricket, football and pickleball with kids’ cricket coaching, group events and a café in Sector 89, Faridabad.",
+              "telephone": "+919911046717",
+              "image": "https://www.club7.org.in/venue/night-aerial-clean.webp",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Plot 7, Kheri Kala, near Power House, Sector 89",
+                "addressLocality": "Faridabad",
+                "addressRegion": "Haryana",
+                "addressCountry": "IN"
+              },
+              "openingHoursSpecification": {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday",
+                  "Sunday"
+                ],
+                "opens": "00:00",
+                "closes": "23:59"
+              },
+              "hasMap": "https://www.google.com/maps/search/?api=1&query=Club%207%2C%20Sector%2089%2C%20Faridabad",
+              "amenityFeature": {
+                "@type": "LocationFeatureSpecification",
+                "name": "On-site café",
+                "value": true
+              }
+            }
+          ]
+        }
+      ],
+      "stagingReferences": []
+    },
+    {
+      "path": "/api/admin/bookings",
+      "status": 401,
+      "ms": 37,
+      "headers": {
+        "content-type": "application/json",
+        "cache-control": "no-store",
+        "x-robots-tag": null,
+        "location": null,
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"
+      },
+      "h1": [],
+      "initialHtmlBytes": 33,
+      "schema": [],
+      "stagingReferences": []
+    }
+  ],
+  "redirects": [
+    [
+      {
+        "url": "http://club7.org.in/",
+        "status": 308,
+        "location": "https://club7.org.in/"
+      },
+      {
+        "url": "https://club7.org.in/",
+        "status": 301,
+        "location": "https://www.club7.org.in/"
+      },
+      {
+        "url": "https://www.club7.org.in/",
+        "status": 200,
+        "location": null
+      }
+    ],
+    [
+      {
+        "url": "http://www.club7.org.in/play?sport=football",
+        "status": 308,
+        "location": "https://www.club7.org.in/play?sport=football"
+      },
+      {
+        "url": "https://www.club7.org.in/play?sport=football",
+        "status": 200,
+        "location": null
+      }
+    ],
+    [
+      {
+        "url": "https://club7.org.in/play?sport=football",
+        "status": 301,
+        "location": "https://www.club7.org.in/play?sport=football"
+      },
+      {
+        "url": "https://www.club7.org.in/play?sport=football",
+        "status": 200,
+        "location": null
+      }
+    ],
+    [
+      {
+        "url": "https://www.club7.org.in/academy/",
+        "status": 308,
+        "location": "/academy"
+      },
+      {
+        "url": "https://www.club7.org.in/academy",
+        "status": 200,
+        "location": null
+      }
+    ]
+  ],
+  "preview": {
+    "/": {
+      "status": 200,
+      "robots": "noindex, nofollow",
+      "canonical": "https://www.club7.org.in"
+    },
+    "/robots.txt": {
+      "status": 200,
+      "body": "User-Agent: *\nAllow: /\nAllow: /api/event-media/\nDisallow: /admin\nDisallow: /api/\n\n"
+    }
+  },
+  "googlebotUserAgentProbe": {
+    "status": 200,
+    "note": "A user-agent probe is not a verified Google IP crawl and cannot prove Googlebot access."
+  }
+}

@@ -1,6 +1,7 @@
 "use client";
 import {useCallback,useEffect,useRef,useState} from "react";
 import {rupees,slotDate,slotTime,type Slot} from "@/lib/booking-types";
+import {trackConversion} from "@/lib/analytics";
 import type {CafeSummary} from "@/lib/cafe-types";
 export type CheckoutReceipt={cafe?:CafeSummary|null;bookingAmountPaise?:number;id:string;token:string;totalPaise:number;status:string;paymentStatus?:string;holdExpiresAt?:number|null;paymentReview?:boolean;cancelledReason?:string|null;slot:Slot;testMode?:boolean};
 type PaymentResult={razorpay_payment_id:string;razorpay_order_id:string;razorpay_signature:string};
@@ -40,6 +41,12 @@ export default function PaymentReceipt({initial,onUpdate,onDone}:{initial:Checko
   }catch(e){pending.current=false;setBusy(false);setMessage(e instanceof Error?e.message:"Could not open checkout.");}
  }
  const paid=initial.paymentStatus==="paid",confirmed=initial.status==="confirmed"&&paid&&!initial.paymentReview;
+ useEffect(()=>{
+  if(!confirmed)return;
+  // Browser dedupe only; the payment database remains the booking-count source of truth.
+  const key=`club7_analytics_confirmed_${initial.id}`;
+  try{if(sessionStorage.getItem(key))return;trackConversion('booking_confirmed');sessionStorage.setItem(key,'1');}catch{trackConversion('booking_confirmed');}
+ },[confirmed,initial.id]);
  const expired=initial.status==="cancelled"||(now>0&&!!initial.holdExpiresAt&&now>=initial.holdExpiresAt);
  return <section ref={receiptRef} className="booking-receipt" role="status" aria-label="Booking receipt" tabIndex={-1}><p className="booking-receipt-label">{confirmed?"BOOKING CONFIRMED":initial.paymentReview?"PAYMENT RECEIVED / STAFF REVIEW":expired?"CHECKOUT EXPIRED OR CANCELLED":"SLOT HELD / COMPLETE PAYMENT"}</p><h2>{confirmed?"You’re booked in.":initial.paymentReview?"Our team is reviewing your payment.":expired?"This checkout is no longer active.":"Review your booking"}</h2>
  <p>{confirmed?"Your payment has been verified and your slot is confirmed.":initial.paymentReview?"Payment was recorded, but the booking needs staff review. Do not pay again. Contact Club 7 with this reference.":expired?"This slot is not reserved by this request. Check payment status before making another booking if you attempted payment.":"Your slot is reserved for 15 minutes while you pay. Complete payment to confirm your booking."}</p>

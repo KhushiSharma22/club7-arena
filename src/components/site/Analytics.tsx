@@ -1,0 +1,45 @@
+'use client';
+import Script from 'next/script';
+import {useEffect,useRef,useState,useSyncExternalStore} from 'react';
+import {usePathname} from 'next/navigation';
+import {publicAnalyticsPath,safeConversion} from '@/lib/analytics';
+
+type Consent='granted'|'denied'|null;
+let memory:Consent|undefined;
+function readConsent():Consent {if(memory!==undefined)return memory;try{const value=localStorage.getItem('club7_analytics_consent');return value==='granted'||value==='denied'?value:null;}catch{return null;}}
+function subscribe(listener:()=>void){const change=()=>{memory=undefined;listener();};window.addEventListener('storage',change);window.addEventListener('club7:analytics-consent',listener);return()=>{window.removeEventListener('storage',change);window.removeEventListener('club7:analytics-consent',listener);};}
+function saveConsent(value:Consent){memory=value;try{if(value)localStorage.setItem('club7_analytics_consent',value);else localStorage.removeItem('club7_analytics_consent');}catch{}window.dispatchEvent(new Event('club7:analytics-consent'));}
+const serverConsent=():Consent=>null;
+declare global {interface Window{dataLayer?:unknown[];}}
+function send(...args:unknown[]){window.dataLayer=window.dataLayer||[];window.dataLayer.push(args);}
+
+/** Off until the client supplies a GA4 ID and explicitly enables this consent-first integration. */
+export default function Analytics({id,enabled}:{id?:string;enabled:boolean}){
+  const pathname=usePathname(),consent=useSyncExternalStore(subscribe,readConsent,serverConsent);
+  const [ready,setReady]=useState(false),initialised=useRef(false);
+  const valid=enabled&&!!id&&/^G-[A-Z0-9]+$/.test(id)&&!!publicAnalyticsPath(pathname);
+  useEffect(()=>{
+    if(!valid||!ready||!id)return;
+    const flags=window as unknown as Record<string,unknown>;
+    flags[`ga-disable-${id}`]=consent!=='granted';
+    if(consent!=='granted'){send('consent','update',{analytics_storage:'denied'});return;}
+    if(!initialised.current){send('js',new Date());initialised.current=true;}
+    send('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    const page=publicAnalyticsPath(pathname)!;
+    let referrer='';try{referrer=document.referrer?new URL(document.referrer).origin:'';}catch{}
+    send('config',id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+page,page_referrer:referrer});
+    send('event','page_view',{page_location:location.origin+page,page_path:page,page_referrer:referrer});
+    const conversion=(e:Event)=>{const detail=(e as CustomEvent).detail;const event=safeConversion(detail?.name,detail?.params);if(event)send('event',event.name,{...event.params,page_path:page,page_location:location.origin+page});};
+    const click=(e:MouseEvent)=>{const link=e.target instanceof Element?e.target.closest('a'):null;if(!link)return;let url:URL;try{url=new URL(link.href,location.origin);}catch{return;}let name:string|undefined;
+      if(url.protocol==='tel:')name='phone_click';
+      else if(['wa.me','api.whatsapp.com'].includes(url.hostname))name='whatsapp_click';
+      else if(['www.google.com','maps.google.com','maps.app.goo.gl'].includes(url.hostname)&&(url.pathname.startsWith('/maps')||url.hostname==='maps.app.goo.gl'))name='directions_click';
+      else if(url.origin===location.origin&&url.pathname==='/play')name='booking_click';
+      if(name)send('event',name,{page_path:page,page_location:location.origin+page});
+    };
+    window.addEventListener('club7:conversion',conversion);document.addEventListener('click',click,true);
+    return()=>{window.removeEventListener('club7:conversion',conversion);document.removeEventListener('click',click,true);};
+  },[valid,ready,id,consent,pathname]);
+  if(!valid)return null;
+  return <>{consent==='granted'&&<Script id="club7-analytics" src={`https://www.googletagmanager.com/gtag/js?id=${id}`} strategy="afterInteractive" onLoad={()=>setReady(true)} onReady={()=>setReady(true)}/>}{consent===null?<aside className="analytics-consent" aria-label="Optional website analytics"><p>May we use optional analytics to understand visits and booking interactions? We do not send your form details.</p><div><button onClick={()=>saveConsent('granted')}>Allow analytics</button><button onClick={()=>saveConsent('denied')}>Continue without analytics</button></div></aside>:<button className="analytics-settings" onClick={()=>saveConsent(null)}>Analytics preferences</button>}</>;
+}

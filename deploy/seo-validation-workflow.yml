@@ -1,0 +1,36 @@
+name: SEO deployment validation
+on:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      APP_ORIGIN: http://127.0.0.1:3007
+      CLUB7_DB_PATH: /tmp/club7-seo-ci.sqlite
+      EMAIL_ENABLED: 'false'
+      RAZORPAY_ALLOW_LIVE: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run lint && npx tsc --noEmit && npm test
+      - run: npm run build -- --webpack
+      - name: Check rendered production build
+        run: |
+          npm run start -- --hostname 127.0.0.1 --port 3007 > /tmp/club7-next.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3007/api/health > /dev/null; then break; fi
+            sleep 1
+          done
+          npm run seo:check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-validation
+          path: |
+            /tmp/club7-seo-audit.json
+            /tmp/club7-next.log

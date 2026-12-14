@@ -1,0 +1,15 @@
+{
+  "observedAt": "2026-12-14",
+  "method": "Public Google Maps browser accessibility view and rendered DOM; limited Maps view, not authenticated owner settings",
+  "url": "https://www.google.com/maps/search/Club+7+Sector+89+Faridabad/",
+  "name": "Club 7",
+  "category": "Sports complex",
+  "phone": "099110 46717",
+  "hours": "Open 24 hours",
+  "address": "Kheri Kala, Sector 89 Rd, opposite KDR Banquets, near POWER HOUSE, Piyush Heights, Sector 89, Faridabad, Haryana 121014",
+  "placeId": "ChIJFwpZlX7dDDkR8h-G9Z3kIV8",
+  "websiteObservation": "Accessibility view offered Add website; no club7.org.in link in rendered DOM; hudle.in booking button visible. Owner settings required to confirm and add preferred official website.",
+  "reviewObservation": "Existing Kamini Kakar birthday review matches client-supplied testimonial; no ratings added to website schema.",
+  "changedExternally": false,
+  "postalConflict": "District public listing reports 121002; Maps reports 121014. Owner must confirm before website publishes postal code."
+}

@@ -15,3 +15,8 @@ www.club7.org.in {
 club7.org.in {
     redir https://www.club7.org.in{uri} permanent
 }
+
+# Send HTTP apex traffic directly to the canonical HTTPS host (one hop).
+http://club7.org.in {
+    redir https://www.club7.org.in{uri} permanent
+}

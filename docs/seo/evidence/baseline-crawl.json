@@ -1,0 +1,565 @@
+{
+  "date": "2026-12-14T12:13:07.108Z",
+  "origin": "https://www.club7.org.in",
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "title": "Box Cricket & Football Turf in Faridabad | Club 7 Arena",
+      "description": "Explore box cricket, football and pickleball at Club 7 Arena, Sector 89, Faridabad. Find cricket coaching for kids, birthdays, team outings and a café.",
+      "canonical": "https://www.club7.org.in",
+      "h1": [
+        "Play Late. Stay Later."
+      ],
+      "schemas": 1,
+      "initialHtmlBytes": 58233,
+      "responseMs": 79
+    },
+    {
+      "path": "/play",
+      "status": 200,
+      "title": "Book Cricket, Football & Pickleball in Faridabad | Club 7 Arena",
+      "description": "Check Club 7 Arena’s published slots for cricket, football and pickleball in Sector 89, Faridabad. Choose your duration and add an optional café pre-order.",
+      "canonical": "https://www.club7.org.in/play",
+      "h1": [
+        "Book your game in Faridabad."
+      ],
+      "schemas": 1,
+      "initialHtmlBytes": 33637,
+      "responseMs": 51
+    },
+    {
+      "path": "/academy",
+      "status": 200,
+      "title": "Cricket Coaching for Kids in Faridabad | Club 7 Arena",
+      "description": "Explore coach-led cricket for kids at Club 7 Arena, Sector 89, Faridabad. Enquire about current batches, session timings and joining details.",
+      "canonical": "https://www.club7.org.in/academy",
+      "h1": [
+        "Cricket coaching. Big innings."
+      ],
+      "schemas": 3,
+      "initialHtmlBytes": 47901,
+      "responseMs": 40
+    },
+    {
+      "path": "/events",
+      "status": 200,
+      "title": "Sports Events & Celebrations in Faridabad | Club 7 Arena",
+      "description": "Explore upcoming events, cricket and football tournaments, birthday parties and corporate team days at Club 7 Arena in Sector 89, Faridabad.",
+      "canonical": "https://www.club7.org.in/events",
+      "h1": [
+        "Events in Faridabad."
+      ],
+      "schemas": 1,
+      "initialHtmlBytes": 31225,
+      "responseMs": 44
+    },
+    {
+      "path": "/events/birthday",
+      "status": 200,
+      "title": "Sports Birthday Parties in Faridabad | Club 7 Arena",
+      "description": "Plan a sports birthday at Club 7 Arena, Sector 89, Faridabad. Explore cricket, football, pickleball, cake-cutting and café arrangements for your group.",
+      "canonical": "https://www.club7.org.in/events/birthday",
+      "h1": [
+        "Birthday parties. Made for play."
+      ],
+      "schemas": 3,
+      "initialHtmlBytes": 57840,
+      "responseMs": 40
+    },
+    {
+      "path": "/events/corporate",
+      "status": 200,
+      "title": "Corporate Team Outings in Faridabad | Club 7 Arena",
+      "description": "Bring colleagues together at Club 7 Arena, Sector 89, Faridabad, for cricket, football or pickleball. Enquire about your team outing and café plans.",
+      "canonical": "https://www.club7.org.in/events/corporate",
+      "h1": [
+        "Team outings. Into the game."
+      ],
+      "schemas": 3,
+      "initialHtmlBytes": 57519,
+      "responseMs": 42
+    },
+    {
+      "path": "/events/tournament",
+      "status": 200,
+      "title": "Cricket & Football Tournaments in Faridabad | Club 7 Arena",
+      "description": "Enquire about cricket, football and pickleball tournaments at Club 7 Arena, Sector 89, Faridabad. Share your team details for upcoming event information.",
+      "canonical": "https://www.club7.org.in/events/tournament",
+      "h1": [
+        "Sports tournaments. Bring your squad."
+      ],
+      "schemas": 3,
+      "initialHtmlBytes": 51726,
+      "responseMs": 41
+    },
+    {
+      "path": "/location",
+      "status": 200,
+      "title": "Contact & Directions | Sector 89, Faridabad | Club 7 Arena",
+      "description": "Find Club 7 Arena at Plot 7, Kheri Kala, near Power House, Sector 89, Faridabad. Get directions or call 9911046717 for sports and group enquiries.",
+      "canonical": "https://www.club7.org.in/location",
+      "h1": [
+        "Your next stop. Club 7."
+      ],
+      "schemas": 1,
+      "initialHtmlBytes": 30068,
+      "responseMs": 38
+    },
+    {
+      "path": "/socials",
+      "status": 200,
+      "title": "Photos, Reels & Sports Moments in Faridabad | Club 7 Arena",
+      "description": "See real Club 7 Arena sports and celebration moments in Sector 89, Faridabad. Explore Instagram reels and plan your next visit to the ground.",
+      "canonical": "https://www.club7.org.in/socials",
+      "h1": [
+        "Less scrolling. More living."
+      ],
+      "schemas": 1,
+      "initialHtmlBytes": 30514,
+      "responseMs": 40
+    },
+    {
+      "path": "/sports/box-cricket",
+      "status": 200,
+      "title": "Box Cricket in Faridabad | Club 7 Arena",
+      "description": "Book box cricket in Sector 89, Faridabad at Club 7 Arena. Explore Turf 1 and Turf 2, available timings, flexible durations and café pre-orders.",
+      "canonical": "https://www.club7.org.in/sports/box-cricket",
+      "h1": [
+        "Box Cricket in Faridabad"
+      ],
+      "schemas": 3,
+      "initialHtmlBytes": 37192,
+      "responseMs": 39
+    },
+    {
+      "path": "/sports/football",
+      "status": 200,
+      "title": "Football in Faridabad | Club 7 Arena",
+      "description": "Find football turf bookings at Club 7 Arena, Sector 89, Faridabad. Check Turf 2 availability, choose your session duration and plan food with your game.",
+      "canonical": "https://www.club7.org.in/sports/football",
+      "h1": [
+        "Football in Faridabad"
+      ],
+      "schemas": 3,
+      "initialHtmlBytes": 37186,
+      "responseMs": 43
+    },
+    {
+      "path": "/sports/pickleball",
+      "status": 200,
+      "title": "Pickleball in Faridabad | Club 7 Arena",
+      "description": "Book a pickleball court at Club 7 Arena in Sector 89, Faridabad. See available sessions, current court prices, directions and on-site café options.",
+      "canonical": "https://www.club7.org.in/sports/pickleball",
+      "h1": [
+        "Pickleball in Faridabad"
+      ],
+      "schemas": 3,
+      "initialHtmlBytes": 36621,
+      "responseMs": 43
+    }
+  ],
+  "links": [
+    {
+      "from": "/",
+      "target": "/",
+      "status": 200
+    },
+    {
+      "from": "/",
+      "target": "/play",
+      "status": 200
+    },
+    {
+      "from": "/",
+      "target": "/events",
+      "status": 200
+    },
+    {
+      "from": "/",
+      "target": "/events/birthday",
+      "status": 200
+    },
+    {
+      "from": "/",
+      "target": "/events/corporate",
+      "status": 200
+    },
+    {
+      "from": "/",
+      "target": "/events/tournament",
+      "status": 200
+    },
+    {
+      "from": "/",
+      "target": "/academy",
+      "status": 200
+    },
+    {
+      "from": "/",
+      "target": "/location",
+      "status": 200
+    },
+    {
+      "from": "/",
+      "target": "/socials",
+      "status": 200
+    },
+    {
+      "from": "/",
+      "target": "/play#book-enquiry",
+      "status": 200
+    },
+    {
+      "from": "/",
+      "target": "/#the-ground",
+      "status": 200
+    },
+    {
+      "from": "/",
+      "target": "/play?sport=cricket",
+      "status": 200
+    },
+    {
+      "from": "/",
+      "target": "/play?sport=football",
+      "status": 200
+    },
+    {
+      "from": "/",
+      "target": "/play?sport=pickleball",
+      "status": 200
+    },
+    {
+      "from": "/",
+      "target": "/#the-cafe",
+      "status": 200
+    },
+    {
+      "from": "/",
+      "target": "/#visit",
+      "status": 200
+    },
+    {
+      "from": "/",
+      "target": "/sports/box-cricket",
+      "status": 200
+    },
+    {
+      "from": "/",
+      "target": "/sports/football",
+      "status": 200
+    },
+    {
+      "from": "/",
+      "target": "/sports/pickleball",
+      "status": 200
+    },
+    {
+      "from": "/play",
+      "target": "/play#slot-title",
+      "status": 200
+    },
+    {
+      "from": "/play",
+      "target": "/play#details-title",
+      "status": 200
+    },
+    {
+      "from": "/play",
+      "target": "/play#cafe-title",
+      "status": 200
+    },
+    {
+      "from": "/play",
+      "target": "/play#booking-summary",
+      "status": 200
+    },
+    {
+      "from": "/academy",
+      "target": "/academy#academy-enquiry",
+      "status": 200
+    },
+    {
+      "from": "/academy",
+      "target": "/academy#academy-session",
+      "status": 200
+    },
+    {
+      "from": "/events",
+      "target": "/events#whats-on",
+      "status": 200
+    },
+    {
+      "from": "/events/birthday",
+      "target": "/events/birthday#plan",
+      "status": 200
+    },
+    {
+      "from": "/events/birthday",
+      "target": "/events/birthday#gallery",
+      "status": 200
+    },
+    {
+      "from": "/events/corporate",
+      "target": "/events/corporate#plan",
+      "status": 200
+    },
+    {
+      "from": "/events/corporate",
+      "target": "/events/corporate#how-it-works",
+      "status": 200
+    },
+    {
+      "from": "/events/tournament",
+      "target": "/events/tournament#register",
+      "status": 200
+    },
+    {
+      "from": "/events/tournament",
+      "target": "/events/tournament#how-it-works",
+      "status": 200
+    }
+  ],
+  "resources": [
+    {
+      "path": "/_next/static/chunks/4bd1b696-f3ceef515be44922.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "path": "/_next/static/chunks/3794-a138cecc9f3d5263.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "path": "/_next/static/chunks/8500-9c4c5e05eb282513.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "path": "/_next/static/chunks/main-app-dba6475819267cd9.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "path": "/_next/static/chunks/polyfills-42372ed130431b0a.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "path": "/_next/static/chunks/app/page-05a277da02119809.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "path": "/_next/static/chunks/8437-9f1543d3f7ece119.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "path": "/_next/static/chunks/app/layout-1c9b8c87baf54872.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "path": "/venue/drone-hero-clean.webp",
+      "status": 200,
+      "contentType": "image/webp"
+    },
+    {
+      "path": "/venue/drone-hero-green.mp4",
+      "status": 200,
+      "contentType": "video/mp4"
+    },
+    {
+      "path": "/_next/image?url=%2Fvenue%2Fturf-top-down-night-clean.webp&w=3840&q=90",
+      "status": 200,
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/_next/image?url=%2Fvenue%2Fnight-aerial-clean.webp&w=3840&q=90",
+      "status": 200,
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/_next/image?url=%2Facademy%2Fcoach-guidance-clean.webp&w=3840&q=90",
+      "status": 200,
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/_next/static/css/fe7662b66ff40994.css",
+      "status": 200,
+      "contentType": "text/css; charset=UTF-8"
+    },
+    {
+      "path": "/_next/static/chunks/webpack-61b38233a8d4ed00.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "path": "/_next/image?url=%2Fvenue%2Fentrance-video-still.jpg&w=3840&q=90",
+      "status": 200,
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/_next/static/css/579cc7a0d0a1b269.css",
+      "status": 200,
+      "contentType": "text/css; charset=UTF-8"
+    },
+    {
+      "path": "/_next/static/chunks/app/play/page-6b9ad8425e418e49.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "path": "/academy/coach-guidance-clean.webp",
+      "status": 200,
+      "contentType": "image/webp"
+    },
+    {
+      "path": "/_next/static/chunks/app/academy/page-92b7eef5b202d7bb.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "path": "/_next/static/chunks/app/events/page-7dc670abbc744440.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "path": "/academy/coaching-session.mp4",
+      "status": 200,
+      "contentType": "video/mp4"
+    },
+    {
+      "path": "/_next/static/css/d0fcf1684f7b6115.css",
+      "status": 200,
+      "contentType": "text/css; charset=UTF-8"
+    },
+    {
+      "path": "/_next/image?url=%2Facademy%2Fbatting-practice-clean.webp&w=3840&q=90",
+      "status": 200,
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/_next/static/css/a5e9086ddc46d302.css",
+      "status": 200,
+      "contentType": "text/css; charset=UTF-8"
+    },
+    {
+      "path": "/_next/static/chunks/4095-17dc913528edd4e5.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "path": "/_next/static/chunks/app/events/birthday/page-d07c0c1ea56d3a1a.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "path": "/_next/image?url=%2Fbirthday%2Fcake-celebration.jpg&w=3840&q=90",
+      "status": 200,
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/_next/static/chunks/app/events/corporate/page-8281570f650d3ddb.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "path": "/birthday/birthday-poster.jpg",
+      "status": 200,
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/birthday/birthday-at-club7.mp4",
+      "status": 200,
+      "contentType": "video/mp4"
+    },
+    {
+      "path": "/_next/image?url=%2Fcorporate%2Fteam-day-original.jpg&w=3840&q=90",
+      "status": 200,
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/corporate/team-cricket-clean.mp4",
+      "status": 200,
+      "contentType": "video/mp4"
+    },
+    {
+      "path": "/corporate/team-cricket-clean-poster.webp",
+      "status": 200,
+      "contentType": "image/webp"
+    },
+    {
+      "path": "/_next/image?url=%2Fcorporate%2Fcricket-team.jpg&w=3840&q=90",
+      "status": 200,
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/_next/image?url=%2Fcorporate%2Ftrophy-presentation.jpg&w=3840&q=90",
+      "status": 200,
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/_next/static/chunks/509-891eba8590fabf0e.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "path": "/_next/static/chunks/app/location/page-28d97e3832122acc.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "path": "/_next/static/chunks/app/events/tournament/page-83872645c0068db5.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "path": "/_next/static/css/349765a80e731f70.css",
+      "status": 200,
+      "contentType": "text/css; charset=UTF-8"
+    },
+    {
+      "path": "/_next/static/chunks/app/socials/page-48cea787b11e8cff.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "path": "/_next/static/chunks/app/sports/%5Bsport%5D/page-a3ff3c9042d12fc2.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "path": "/_next/image?url=%2Fvenue%2Fnight-aerial-clean.webp&w=3840&q=75",
+      "status": 200,
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/_next/image?url=%2Fvenue%2Fturf-top-down-night-clean.webp&w=3840&q=75",
+      "status": 200,
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/_next/image?url=%2Fvenue%2Fpickleball.jpg&w=3840&q=75",
+      "status": 200,
+      "contentType": "image/png"
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    "HTTP probes do not prove Google indexing, real Googlebot accessibility or structured-data rich-result eligibility."
+  ],
+  "checks": [
+    "Initial HTML metadata and business entity",
+    "Unique titles/descriptions and single H1",
+    "Canonical and social URLs",
+    "Indexing directives and dynamic sitemap",
+    "Internal links and fragment targets",
+    "CSS, JavaScript, images and media accessibility",
+    "Booking query consolidation",
+    "Real 404s and private API authentication"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-14",
+  "environment": "Local production build, browser viewport emulation",
+  "widths": [
+    320,
+    375,
+    768,
+    1440
+  ],
+  "height": 900,
+  "paths": [
+    "/",
+    "/play",
+    "/academy",
+    "/events",
+    "/events/birthday",
+    "/events/corporate",
+    "/events/tournament",
+    "/location",
+    "/socials",
+    "/sports/box-cricket",
+    "/sports/football",
+    "/sports/pickleball"
+  ],
+  "pageViewportChecks": 48,
+  "horizontalOverflowFailures": 0,
+  "missingOrDuplicateH1Failures": 0,
+  "analyticsScriptsWhenDisabled": 0,
+  "analyticsConsentWhenDisabled": false,
+  "visualReview": [
+    "375px home brand/video/poster",
+    "320px booking header, duration and form",
+    "1440px home composition"
+  ],
+  "resolvedDuringReview": "Brand label initially inherited mobile headline font; fixed with a scoped selector and visually rechecked.",
+  "transientSample": "One immediate 320px booking sample reported headingTop=0 during navigation. Recheck after settled AX/screenshot showed scrollY=0, headingTop=136.5 and headerBottom=68; no persistent overlap observed.",
+  "limitations": "Not every physical device; no field CWV certification; optional enabled GA4 delivery/consent flow requires client account configuration."
+}

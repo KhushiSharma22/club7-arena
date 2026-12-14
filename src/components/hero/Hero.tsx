@@ -23,6 +23,7 @@ export default function Hero() {
                 without ballooning into comic-huge on very wide
                 monitors; still the same tight leading/tracking. */}
             <h1 className="mt-3 -ml-1 md:-ml-2">
+              <span className="home-hero-brand">Club 7 Arena · Sector 89, Faridabad</span>
               <span
                 className={`c7-anim-headline block font-display text-[clamp(3.5rem,3.2vw+2.85rem,9.5rem)] uppercase leading-[0.92] tracking-[-0.01em] text-c7-ink ${entrance(
                   850

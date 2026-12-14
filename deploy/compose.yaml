@@ -5,6 +5,9 @@ services:
       context: ..
       args:
         APP_ORIGIN: ${APP_ORIGIN:?Set APP_ORIGIN in the private environment}
+        GOOGLE_SITE_VERIFICATION: ${GOOGLE_SITE_VERIFICATION:-}
+        NEXT_PUBLIC_GA4_ID: ${NEXT_PUBLIC_GA4_ID:-}
+        NEXT_PUBLIC_ANALYTICS_ENABLED: ${NEXT_PUBLIC_ANALYTICS_ENABLED:-false}
     env_file: ${CLUB7_ENV_FILE:-../.data/production.env}
     environment:
       NODE_ENV: production

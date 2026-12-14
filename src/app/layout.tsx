@@ -1,3 +1,5 @@
+import Analytics from '@/components/site/Analytics';
+import {BUSINESS} from '@/lib/business';
 import Link from 'next/link';
 import { SubmissionProvider } from "@/components/site/SubmissionFlow";
 import { isClientPreview } from "@/lib/preview-mode";
@@ -27,9 +29,10 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  ...pageMetadata({title:"Box Cricket & Football Turf in Faridabad",description:"Explore box cricket, football and pickleball at Club 7 Arena, Sector 89, Faridabad. Find cricket coaching for kids, birthdays, team outings and a café.",path:"/"}),
+  ...pageMetadata({title:"Club 7 Faridabad | Cricket, Football & Pickleball",brandSuffix:false,description:"Explore box cricket, football and pickleball at Club 7 Arena, Sector 89, Faridabad. Find cricket coaching for kids, birthdays, team outings and a café.",path:"/"}),
   metadataBase:new URL(SITE_ORIGIN),
   applicationName:SITE_NAME,
+  ...(process.env.GOOGLE_SITE_VERIFICATION?{verification:{google:process.env.GOOGLE_SITE_VERIFICATION}}:{}),
   robots:isClientPreview()?{index:false,follow:false}:{index:true,follow:true,googleBot:{index:true,follow:true,"max-image-preview":"large","max-snippet":-1,"max-video-preview":-1}},
 };
 
@@ -43,8 +46,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <StructuredData data={venueData}/>
         <PublicChrome><SiteHeader /></PublicChrome>
         <SubmissionProvider enabled={!isClientPreview()}>{children}</SubmissionProvider>
-        <PublicChrome><footer className="site-contact-footer"><div className="site-footer-address"><strong>Club 7 Arena</strong><address>Plot 7, Kheri Kala, near Power House<br/>Sector 89, Faridabad, Haryana</address></div><nav className="site-footer-links" aria-label="Explore the venue"><Link href="/sports/box-cricket">Box cricket</Link><Link href="/sports/football">Football</Link><Link href="/sports/pickleball">Pickleball</Link><Link href="/academy">Cricket coaching</Link><Link href="/events">Events</Link><Link href="/location">Directions & contact</Link></nav><a href="tel:+919911046717">Call us: 9911046717</a><a href="https://wa.me/919911046717" target="_blank" rel="noopener noreferrer">WhatsApp: 9911046717 ↗</a></footer>
-        <WhatsAppFloat /></PublicChrome>
+        <PublicChrome><footer className="site-contact-footer"><div className="site-footer-address"><strong>{BUSINESS.name}</strong><address>{BUSINESS.street}<br/>{BUSINESS.city}, {BUSINESS.region}</address></div><nav className="site-footer-links" aria-label="Explore the venue"><Link href="/sports/box-cricket">Box cricket</Link><Link href="/sports/football">Football</Link><Link href="/sports/pickleball">Pickleball</Link><Link href="/academy">Cricket coaching</Link><Link href="/events">Events</Link><Link href="/location">Directions & contact</Link></nav><a href={`tel:${BUSINESS.phone}`}>Call us: {BUSINESS.displayPhone}</a><a href={`https://wa.me/${BUSINESS.whatsappNumber}`} target="_blank" rel="noopener noreferrer">WhatsApp: {BUSINESS.displayPhone} ↗</a></footer>
+        <WhatsAppFloat /><Analytics id={process.env.NEXT_PUBLIC_GA4_ID} enabled={!isClientPreview()&&process.env.NEXT_PUBLIC_ANALYTICS_ENABLED==="true"}/></PublicChrome>
       </body>
     </html>
   );
