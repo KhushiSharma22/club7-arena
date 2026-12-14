@@ -1,14 +1,12 @@
-import type { Metadata } from "next";
+import PageContext from "@/components/seo/PageContext";
+import {pageMetadata} from "@/lib/seo";
 import "../events.css";
 import EventsHero from "@/components/events/EventsHero";
 import HowItWorks from "@/components/events/HowItWorks";
 import TournamentForm from "@/components/events/TournamentForm";
 import EventsClosing from "@/components/events/EventsClosing";
 
-export const metadata: Metadata = {
-  title: "Tournaments",
-  description: "Register your team for the next tournament at Club 7 — box cricket, football or pickleball, Sector 89, Faridabad.",
-};
+export const metadata = pageMetadata({"title": "Cricket & Football Tournaments in Faridabad", "description": "Enquire about cricket, football and pickleball tournaments at Club 7 Arena, Sector 89, Faridabad. Share your team details for upcoming event information.", "path": "/events/tournament"});
 
 const STEPS = [
   { number: "01", title: "Register your team", text: "Tell us your team name and captain, then choose a sport. The team size is set by Club 7." },
@@ -21,7 +19,7 @@ export default function TournamentPage() {
     <main className="events-page">
       <EventsHero
         eyebrow="Tournaments at Club 7"
-        lines={["Bring your", "squad."]}
+        lines={["Sports tournaments.", "Bring your squad."]}
         intro="Box cricket, football or pickleball — get your team on our list for the next tournament at Club 7."
         primary={{ label: "Register your team", href: "#register" }}
         secondary={{ label: "How it works", href: "#how-it-works" }}
@@ -41,6 +39,6 @@ export default function TournamentPage() {
         planLabel="Register Your Team"
         tagLine="Box Cricket / Football / Pickleball"
       />
-    </main>
+    <PageContext title="Organise a tournament at Club 7" paragraphs={["Bring your cricket or football group to Club 7 Arena in Sector 89, Faridabad. Share the sport, preferred date and team requirements when enquiring about a competition.", "For a listed tournament, check its event page for the actual date, entry information and players per team before registering. Team formats are managed by the organiser."]} path="/events/tournament" label="Organise a tournament at Club 7" service="Organise a tournament at Club 7" links={[{label:"Sports & booking",href:"/play"},{label:"Directions & contact",href:"/location"},{label:"All events",href:"/events"}]}/></main>
   );
 }

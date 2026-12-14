@@ -1,0 +1,18 @@
+import {test,after} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {pageMetadata,jsonLd,venueData,SITE_ORIGIN} from '../src/lib/seo';
+import {sports} from '../src/lib/sports-seo';
+const directory=mkdtempSync(join(tmpdir(),'club7-seo-'));
+process.env.CLUB7_DB_PATH=join(directory,'test.sqlite');
+import sitemap from '../src/app/sitemap';
+import robots from '../src/app/robots';
+import {getDb} from '../src/lib/server/db';
+after(()=>{getDb().close();rmSync(directory,{recursive:true,force:true});});
+test('page metadata uses one production canonical and matching social URLs',()=>{const metadata=pageMetadata({title:'Football in Faridabad',description:'A football session.',path:'/sports/football'});assert.equal(metadata.alternates?.canonical,SITE_ORIGIN+'/sports/football');assert.equal(metadata.openGraph?.url,SITE_ORIGIN+'/sports/football');assert.deepEqual(metadata.title,{absolute:'Football in Faridabad | Club 7 Arena'});assert.deepEqual(pageMetadata({title:'Preview',description:'Preview',path:'/events/test',noIndex:true}).robots,{index:false,follow:false});});
+test('structured data cannot terminate the script element',()=>{const payload={name:'</script><script>alert(1)</script>'};const encoded=jsonLd(payload);assert.ok(!encoded.includes('<'));assert.deepEqual(JSON.parse(encoded),payload);assert.ok(!JSON.stringify(venueData).includes('aggregateRating'));});
+test('sports explain the actual shared-turf constraint without inventing rates',()=>{assert.match(sports['box-cricket'].details.join(' '),/Turf 1.*dedicated to cricket/);assert.match(sports.football.details.join(' '),/shared with cricket/);for(const sport of Object.values(sports))assert.ok(!/₹\d/.test(JSON.stringify(sport)));});
+test('sitemap only exposes published events and canonical public pages',()=>{const db=getDb();const now=Date.now();const insert=db.prepare('INSERT INTO events(id,slug,name,category,status,summary,description,location,cover,createdAt,updatedAt,deletedAt) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)');for(const [id,status,deleted] of [['public','published',null],['draft','draft',null],['archived','archived',null],['trash','published',now]] as const)insert.run(id,id,id,'social',status,'Summary','Description','Club 7','/venue/pickleball.jpg',now,now,deleted);const result=sitemap(),urls=result.map(item=>item.url);assert.ok(urls.includes(SITE_ORIGIN+'/events/public'));for(const slug of ['draft','archived','trash'])assert.ok(!urls.includes(SITE_ORIGIN+'/events/'+slug));assert.equal(urls.filter(url=>url.includes('/sports/')).length,3);assert.ok(urls.every(url=>!url.includes('?')&&!url.includes('/admin')&&!url.includes('/api/')));assert.equal(result.find(item=>item.url.endsWith('/events/public'))?.lastModified instanceof Date,true);});
+test('preview build blocks crawling and has no sitemap inventory',()=>{process.env.CLUB7_PREVIEW_MODE='1';try{assert.deepEqual(sitemap(),[]);assert.deepEqual(robots(),{rules:{userAgent:'*',disallow:'/'}});}finally{delete process.env.CLUB7_PREVIEW_MODE;}});

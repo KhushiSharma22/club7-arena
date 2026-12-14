@@ -1,11 +1,10 @@
+import {pageMetadata} from "@/lib/seo";
 import { Suspense } from "react";
-import type { Metadata } from "next";
 import PlayPageClient from "@/components/play/PlayPageClient";
 
-export const metadata: Metadata = {
-  title: "Book a Slot",
-  description: "Choose your sport, date and time, add your group details and review your booking at Club 7.",
-};
+export const metadata = pageMetadata({"title": "Book Cricket, Football & Pickleball in Faridabad", "description": "Check Club 7 Arena’s published slots for cricket, football and pickleball in Sector 89, Faridabad. Choose your duration and add an optional café pre-order.", "path": "/play"});
+
+export const dynamic = 'force-dynamic';
 
 export default function PlayPage() {
   return (

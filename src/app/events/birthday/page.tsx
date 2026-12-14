@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import PageContext from "@/components/seo/PageContext";
+import {pageMetadata} from "@/lib/seo";
 import "../events.css";
 import OccasionGuide from "@/components/events/OccasionGuide";
 import EventsHero from "@/components/events/EventsHero";
@@ -7,17 +8,14 @@ import EventGallery from "@/components/events/EventGallery";
 import EnquiryForm from "@/components/events/EnquiryForm";
 import EventsClosing from "@/components/events/EventsClosing";
 
-export const metadata: Metadata = {
-  title: "Birthday Parties",
-  description: "Cake can wait, match point first. Plan a birthday at Club 7 — box cricket, football, pickleball and the café, Sector 89, Faridabad.",
-};
+export const metadata = pageMetadata({"title": "Sports Birthday Parties in Faridabad", "description": "Plan a sports birthday at Club 7 Arena, Sector 89, Faridabad. Explore cricket, football, pickleball, cake-cutting and café arrangements for your group.", "path": "/events/birthday", "image": "/birthday/cake-celebration.jpg"});
 
 export default function BirthdayPage() {
   return (
     <main className="events-page birthday-page">
       <EventsHero
         eyebrow="Birthdays at Club 7"
-        lines={["Big cheers.", "Bigger memories."]}
+        lines={["Birthday parties.", "Made for play."]}
         intro="Their favourite people. A game they love. And that big cake-cutting moment. Celebrate a birthday with room to play, cheer and be together."
         primary={{ label: "Plan the birthday", href: "#plan" }}
         secondary={{ label: "See the gallery", href: "#gallery" }}
@@ -44,6 +42,6 @@ export default function BirthdayPage() {
         planLabel="Plan the Birthday"
         tagLine="Box Cricket / Football / Pickleball / Café"
       />
-    </main>
+    <PageContext title="A sports birthday at Club 7" paragraphs={["Bring the birthday group to Sector 89, Faridabad for games, celebration and food at Club 7 Arena. Tell the team the age group, number of guests and preferred date so they can help plan the day.", "Use the birthday enquiry form to discuss the sports, food and celebration arrangements you need. Event availability and the final plan are confirmed directly by the venue."]} path="/events/birthday" label="A sports birthday at Club 7" service="A sports birthday at Club 7" links={[{label:"Sports & booking",href:"/play"},{label:"Directions & contact",href:"/location"},{label:"All events",href:"/events"}]}/></main>
   );
 }

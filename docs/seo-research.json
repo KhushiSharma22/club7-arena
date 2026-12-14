@@ -1,0 +1,161 @@
+{
+  "date": "2026-12-14",
+  "site": "https://www.club7.org.in",
+  "method": "Qualitative local search intent and competitor research, primary Google Search Central guidance, repository audit and rendered-page validation. No paid keyword volume or ranking dataset used.",
+  "findings_before": [
+    "Missing sitemap and robots routes",
+    "Generic titles and inherited home social metadata",
+    "No explicit per-page canonical URLs",
+    "Sports information dependent on booking query parameters",
+    "Insufficient crawlable sport-specific information and internal links",
+    "Dynamic event metadata missing canonical and preview-query indexing protection"
+  ],
+  "keyword_intent_map": [
+    {
+      "path": "/",
+      "primary": "sports turf in Faridabad",
+      "supporting": [
+        "box cricket Faridabad",
+        "football turf Sector 89",
+        "Club 7 Arena"
+      ],
+      "intent": "Discover the venue and choose an activity"
+    },
+    {
+      "path": "/sports/box-cricket",
+      "primary": "box cricket in Faridabad",
+      "supporting": [
+        "cricket turf Sector 89",
+        "box cricket booking Faridabad"
+      ],
+      "intent": "Understand actual cricket facilities and book"
+    },
+    {
+      "path": "/sports/football",
+      "primary": "football turf in Faridabad",
+      "supporting": [
+        "football ground Sector 89",
+        "football turf booking"
+      ],
+      "intent": "Find football availability and shared-turf rules"
+    },
+    {
+      "path": "/sports/pickleball",
+      "primary": "pickleball court in Faridabad",
+      "supporting": [
+        "pickleball Sector 89",
+        "pickleball booking"
+      ],
+      "intent": "Find the court, booking and directions"
+    },
+    {
+      "path": "/academy",
+      "primary": "cricket coaching for kids in Faridabad",
+      "supporting": [
+        "cricket academy Sector 89"
+      ],
+      "intent": "Ask about current coaching batches without publishing fees"
+    },
+    {
+      "path": "/events/birthday",
+      "primary": "sports birthday parties in Faridabad",
+      "intent": "Plan a sports celebration"
+    },
+    {
+      "path": "/events/corporate",
+      "primary": "corporate team outings in Faridabad",
+      "intent": "Plan a group sports outing"
+    },
+    {
+      "path": "/events/tournament",
+      "primary": "cricket and football tournaments in Faridabad",
+      "intent": "Find registration and team formats"
+    },
+    {
+      "path": "/events",
+      "primary": "sports events in Faridabad",
+      "intent": "Browse real published events"
+    },
+    {
+      "path": "/location",
+      "primary": "Club 7 Arena address and contact",
+      "intent": "Get directions or call"
+    },
+    {
+      "path": "/play",
+      "primary": "book cricket football pickleball Faridabad",
+      "intent": "Complete booking; sport query variants canonicalise to /play"
+    },
+    {
+      "path": "/socials",
+      "primary": "Club 7 Arena photos",
+      "intent": "Explore venue media"
+    }
+  ],
+  "implementation": [
+    "Unique title, description, canonical, Open Graph and Twitter metadata",
+    "Three substantive sports pages with actual turf rules, minimum durations and booking links",
+    "Helpful local service content on home, academy and occasion pages",
+    "Consistent venue address and phone in footer and SportsActivityLocation schema",
+    "WebSite, Service and BreadcrumbList schema; real dated CMS events get Event or SportsEvent schema",
+    "Dynamic sitemap includes published CMS events only; draft, archive, trash and private APIs excluded",
+    "Robots crawl rules preserve public event media while disallowing private API/admin paths",
+    "Preview builds block indexing; event preview query gets noindex",
+    "No fabricated ratings, awards, prices, location coordinates, search volumes or coaching qualifications"
+  ],
+  "sources": [
+    {
+      "url": "https://developers.google.com/search/docs/essentials",
+      "used_for": "Helpful people-first content, crawlable links, descriptive words in prominent positions"
+    },
+    {
+      "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+      "used_for": "Unique descriptive titles and summaries; useful page structure"
+    },
+    {
+      "url": "https://developers.google.com/search/docs/appearance/title-link",
+      "used_for": "Avoid repeated titles and keyword stuffing; no fixed character-limit guarantee"
+    },
+    {
+      "url": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls",
+      "used_for": "Canonical URLs and consistent sitemap/internal links"
+    },
+    {
+      "url": "https://developers.google.com/search/docs/appearance/structured-data/local-business",
+      "used_for": "Accurate local business structured data without invented review stars"
+    },
+    {
+      "url": "https://developers.google.com/search/docs/appearance/structured-data/event",
+      "used_for": "Only real dated events receive event schema, with actual location and dates"
+    },
+    {
+      "url": "https://developers.google.com/search/blog/2023/08/howto-faq-changes",
+      "used_for": "No promise of FAQ rich results for this commercial venue"
+    },
+    {
+      "url": "https://hudle.in/venues/club-7-sector-89/893039",
+      "used_for": "Cross-check venue locality and actual sports facilities; no third-party prices copied"
+    },
+    {
+      "url": "https://www.tapturf.in/faridabad/football",
+      "used_for": "Competitive intent: sport plus locality plus booking availability"
+    },
+    {
+      "url": "https://www.district.in/play/sportify-sports-turf-badminton-sector-84-faridabad-slots-booking",
+      "used_for": "Competitive intent: facility information and booking actions"
+    }
+  ],
+  "external_next_steps": [
+    "Owner must verify Google Search Console domain property and submit https://www.club7.org.in/sitemap.xml",
+    "Inspect key URLs in Search Console after deployment; actual indexing is not confirmed by code tests",
+    "Verify Google Business Profile website, address, phone and hours with owner; collect genuine customer reviews",
+    "Monitor Search Console impressions, queries, indexing and Core Web Vitals after sufficient real traffic; no immediate rank guarantee",
+    "Confirm any future changes in hours, facilities, prices and coaching with owner before updating content"
+  ],
+  "limitations": [
+    "Search rankings and indexing cannot be guaranteed",
+    "No Search Console or Google Business Profile changes performed",
+    "No measured keyword volumes or guaranteed traffic forecasts",
+    "Lab/browser checks do not establish real-user Core Web Vitals or every physical device compatibility"
+  ]
+}

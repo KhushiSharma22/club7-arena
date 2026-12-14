@@ -1,0 +1,10 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import {notFound} from 'next/navigation';
+import {sports,type SportSlug} from '@/lib/sports-seo';
+import {pageMetadata} from '@/lib/seo';
+import PageContext from '@/components/seo/PageContext';
+export function generateStaticParams(){return Object.keys(sports).map(sport=>({sport}));}
+function getSport(slug:string){return Object.prototype.hasOwnProperty.call(sports,slug)?sports[slug as SportSlug]:null;}
+export async function generateMetadata({params}:{params:Promise<{sport:string}>}){const {sport}=await params;const data=getSport(sport);return data?pageMetadata({title:`${data.name} in Faridabad`,description:data.description,path:`/sports/${sport}`,image:data.image}):{title:'Sport not found',robots:{index:false,follow:false}};}
+export default async function SportPage({params}:{params:Promise<{sport:string}>}){const {sport}=await params;const data=getSport(sport);if(!data)notFound();return <main className="sport-guide"><header className="sport-guide-hero"><div><p className="venue-kicker">CLUB 7 / SECTOR 89</p><h1>{data.name} in Faridabad</h1><p>{data.intro}</p><Link className="sport-book" href={`/play?sport=${data.booking}`}>Check availability & book ↗</Link></div><Image src={data.image} alt={`${data.name} facilities at Club 7 Arena, Sector 89, Faridabad`} width={1280} height={960} priority sizes="(max-width: 760px) 100vw, 50vw"/></header><PageContext title={`Plan your ${data.name.toLowerCase()} session`} paragraphs={[...data.details]} path={`/sports/${sport}`} label={data.name} service={`${data.name} booking in Faridabad`} links={[{label:'Book a session',href:`/play?sport=${data.booking}`},{label:'Directions & contact',href:'/location'},{label:'Cricket coaching',href:'/academy'},{label:'Group events',href:'/events'}]}/><section className="sport-faq"><h2>Before you visit</h2>{data.faq.map(([question,answer])=><details key={question}><summary>{question}</summary><p>{answer}</p></details>)}<p>Need help planning? <a href="tel:+919911046717">Call 9911046717</a>.</p></section></main>;}

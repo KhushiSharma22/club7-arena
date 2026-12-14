@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
+import {pageMetadata} from "@/lib/seo";
 import SocialView from "@/components/discover/SocialView";
 import "@/styles/discover.css";
-export const metadata: Metadata = { title: "Socials", description: "The social side of Club 7. Courtside moments, nights under the lights and a closer look at our arena." };
+export const metadata = pageMetadata({"title": "Photos, Reels & Sports Moments in Faridabad", "description": "See real Club 7 Arena sports and celebration moments in Sector 89, Faridabad. Explore Instagram reels and plan your next visit to the ground.", "path": "/socials"});
 export default function SocialsPage() { return <SocialView />; }

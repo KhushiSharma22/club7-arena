@@ -91,7 +91,7 @@ export default function BookingFlow({ activeId, onSelect }: { activeId: PlaySpor
   function chooseDate(next: string) { setDate(next); setSelection(null); setNotice(""); }
   return (
     <main className="booking-page" id="book-enquiry">
-      <header className="booking-heading"><p>CLUB 7 / BOOK A SLOT</p><h1>Make time for your game.</h1><span>Choose a slot, add your details and complete secure checkout.</span></header>
+      <header className="booking-heading"><p>CLUB 7 / BOOK A SLOT</p><h1>Book your game in Faridabad.</h1><span>Choose a slot, add your details and complete secure checkout.</span></header>
       <div className="booking-preview-note"><strong>Venue-managed slots</strong><span>Prices are set by Club 7. Your slot is held for 15 minutes during secure checkout. Booking is confirmed after payment verification.</span></div>
       {receipt ? <PaymentReceipt initial={receipt} onUpdate={next=>{setReceipt(next);try{sessionStorage.setItem("club7_checkout",JSON.stringify(next));}catch{}}} onDone={()=>{setReceipt(null);setCart([]);setCafeNotes("");setNotice("");setRefresh(v=>v+1);try{sessionStorage.removeItem("club7_checkout");}catch{}}}/> :
       <form className="booking-layout" onSubmit={submit}>

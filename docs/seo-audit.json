@@ -1,0 +1,152 @@
+{
+  "origin": "http://127.0.0.1:3009",
+  "date": "2026-12-14T11:43:27.204Z",
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "title": "Box Cricket &amp; Football Turf in Faridabad | Club 7 Arena",
+      "description": "Explore box cricket, football and pickleball at Club 7 Arena, Sector 89, Faridabad. Find cricket coaching for kids, birthdays, team outings and a caf\u00e9.",
+      "canonical": "https://www.club7.org.in",
+      "schemas": 1,
+      "images": 4
+    },
+    {
+      "path": "/play",
+      "status": 200,
+      "title": "Book Cricket, Football &amp; Pickleball in Faridabad | Club 7 Arena",
+      "description": "Check Club 7 Arena\u2019s published slots for cricket, football and pickleball in Sector 89, Faridabad. Choose your duration and add an optional caf\u00e9 pre-order.",
+      "canonical": "https://www.club7.org.in/play",
+      "schemas": 1,
+      "images": 0
+    },
+    {
+      "path": "/academy",
+      "status": 200,
+      "title": "Cricket Coaching for Kids in Faridabad | Club 7 Arena",
+      "description": "Explore coach-led cricket for kids at Club 7 Arena, Sector 89, Faridabad. Enquire about current batches, session timings and joining details.",
+      "canonical": "https://www.club7.org.in/academy",
+      "schemas": 3,
+      "images": 2
+    },
+    {
+      "path": "/events",
+      "status": 200,
+      "title": "Sports Events &amp; Celebrations in Faridabad | Club 7 Arena",
+      "description": "Explore upcoming events, cricket and football tournaments, birthday parties and corporate team days at Club 7 Arena in Sector 89, Faridabad.",
+      "canonical": "https://www.club7.org.in/events",
+      "schemas": 1,
+      "images": 0
+    },
+    {
+      "path": "/events/birthday",
+      "status": 200,
+      "title": "Sports Birthday Parties in Faridabad | Club 7 Arena",
+      "description": "Plan a sports birthday at Club 7 Arena, Sector 89, Faridabad. Explore cricket, football, pickleball, cake-cutting and caf\u00e9 arrangements for your group.",
+      "canonical": "https://www.club7.org.in/events/birthday",
+      "schemas": 3,
+      "images": 1
+    },
+    {
+      "path": "/events/corporate",
+      "status": 200,
+      "title": "Corporate Team Outings in Faridabad | Club 7 Arena",
+      "description": "Bring colleagues together at Club 7 Arena, Sector 89, Faridabad, for cricket, football or pickleball. Enquire about your team outing and caf\u00e9 plans.",
+      "canonical": "https://www.club7.org.in/events/corporate",
+      "schemas": 3,
+      "images": 3
+    },
+    {
+      "path": "/events/tournament",
+      "status": 200,
+      "title": "Cricket &amp; Football Tournaments in Faridabad | Club 7 Arena",
+      "description": "Enquire about cricket, football and pickleball tournaments at Club 7 Arena, Sector 89, Faridabad. Share your team details for upcoming event information.",
+      "canonical": "https://www.club7.org.in/events/tournament",
+      "schemas": 3,
+      "images": 1
+    },
+    {
+      "path": "/location",
+      "status": 200,
+      "title": "Contact &amp; Directions | Sector 89, Faridabad | Club 7 Arena",
+      "description": "Find Club 7 Arena at Plot 7, Kheri Kala, near Power House, Sector 89, Faridabad. Get directions or call 9911046717 for sports and group enquiries.",
+      "canonical": "https://www.club7.org.in/location",
+      "schemas": 1,
+      "images": 0
+    },
+    {
+      "path": "/socials",
+      "status": 200,
+      "title": "Photos, Reels &amp; Sports Moments in Faridabad | Club 7 Arena",
+      "description": "See real Club 7 Arena sports and celebration moments in Sector 89, Faridabad. Explore Instagram reels and plan your next visit to the ground.",
+      "canonical": "https://www.club7.org.in/socials",
+      "schemas": 1,
+      "images": 0
+    },
+    {
+      "path": "/sports/box-cricket",
+      "status": 200,
+      "title": "Box Cricket in Faridabad | Club 7 Arena",
+      "description": "Book box cricket in Sector 89, Faridabad at Club 7 Arena. Explore Turf 1 and Turf 2, available timings, flexible durations and caf\u00e9 pre-orders.",
+      "canonical": "https://www.club7.org.in/sports/box-cricket",
+      "schemas": 3,
+      "images": 1
+    },
+    {
+      "path": "/sports/football",
+      "status": 200,
+      "title": "Football in Faridabad | Club 7 Arena",
+      "description": "Find football turf bookings at Club 7 Arena, Sector 89, Faridabad. Check Turf 2 availability, choose your session duration and plan food with your game.",
+      "canonical": "https://www.club7.org.in/sports/football",
+      "schemas": 3,
+      "images": 1
+    },
+    {
+      "path": "/sports/pickleball",
+      "status": 200,
+      "title": "Pickleball in Faridabad | Club 7 Arena",
+      "description": "Book a pickleball court at Club 7 Arena in Sector 89, Faridabad. See available sessions, current court prices, directions and on-site caf\u00e9 options.",
+      "canonical": "https://www.club7.org.in/sports/pickleball",
+      "schemas": 3,
+      "images": 1
+    }
+  ],
+  "checks": [
+    "12 public pages return 200 and have one H1",
+    "Unique titles and descriptions",
+    "Self canonical and matching Open Graph URL",
+    "JSON-LD parses",
+    "All image elements have alt attributes",
+    "Three booking query variants consolidate to /play",
+    "Robots and 12 sitemap entries verified",
+    "Admin noindex",
+    "Invalid sport/event return 404"
+  ],
+  "responsive": {
+    "testedWidths": [
+      320,
+      375,
+      768,
+      1440
+    ],
+    "routes": [
+      "/",
+      "/academy",
+      "/events/birthday",
+      "/events/corporate",
+      "/events/tournament",
+      "/sports/box-cricket",
+      "/sports/football",
+      "/sports/pickleball"
+    ],
+    "pageViewportChecks": 32,
+    "horizontalOverflowFailures": 0,
+    "singleH1Failures": 0,
+    "visualReview": [
+      "375px cricket landing hero",
+      "1440px football landing hero",
+      "320px mobile footer"
+    ],
+    "limitation": "Browser viewport emulation, not physical device certification"
+  }
+}

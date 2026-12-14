@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import PageContext from "@/components/seo/PageContext";
+import {pageMetadata} from "@/lib/seo";
 import "../events.css";
 import OccasionGuide from "@/components/events/OccasionGuide";
 import EventsHero from "@/components/events/EventsHero";
@@ -7,17 +8,14 @@ import PeopleMoment from "@/components/events/PeopleMoment";
 import EnquiryForm from "@/components/events/EnquiryForm";
 import EventsClosing from "@/components/events/EventsClosing";
 
-export const metadata: Metadata = {
-  title: "Corporate & Team Days",
-  description: "Get the team off their screens. Corporate outings and team days at Club 7 — box cricket, football, pickleball and the café, Sector 89, Faridabad.",
-};
+export const metadata = pageMetadata({"title": "Corporate Team Outings in Faridabad", "description": "Bring colleagues together at Club 7 Arena, Sector 89, Faridabad, for cricket, football or pickleball. Enquire about your team outing and café plans.", "path": "/events/corporate", "image": "/corporate/team-day-original.jpg"});
 
 export default function CorporatePage() {
   return (
     <main className="events-page corporate-page">
       <EventsHero
         eyebrow="Corporate & Team Days"
-        lines={["Out of office.", "Into the game."]}
+        lines={["Team outings.", "Into the game."]}
         intro="Trade the meeting room for a match. Bring your colleagues together for cricket, football or pickleball—and keep the conversation going at the café."
         primary={{ label: "Plan the team day", href: "#plan" }}
         secondary={{ label: "How it works", href: "#how-it-works" }}
@@ -46,6 +44,6 @@ export default function CorporatePage() {
         planLabel="Plan the Team Day"
         tagLine="Box Cricket / Football / Pickleball / Café"
       />
-    </main>
+    <PageContext title="Corporate sports outings in Faridabad" paragraphs={["Plan time together beyond the office with a sports outing at Club 7 Arena, Sector 89. Share your team size, preferred date and games so the venue can discuss a suitable plan.", "Cricket, football and caf\u00e9 arrangements can be discussed together for your group. Submit an enquiry for event planning, or use the booking calendar when you only need an available sports session."]} path="/events/corporate" label="Corporate sports outings in Faridabad" service="Corporate sports outings in Faridabad" links={[{label:"Sports & booking",href:"/play"},{label:"Directions & contact",href:"/location"},{label:"All events",href:"/events"}]}/></main>
   );
 }

@@ -1,3 +1,4 @@
+import PageContext from "@/components/seo/PageContext";
 import HomeCoaching from "@/components/academy/HomeCoaching";
 import Hero from "@/components/hero/Hero";
 import GroundSection from "@/components/ground/GroundSection";
@@ -20,7 +21,7 @@ export default function Home() {
       <HomeCoaching />
       <WallSection />
       <CafeSection />
-      <YourMoveSection />
+      <PageContext title="Your sports ground in Sector 89, Faridabad" paragraphs={["Club 7 Arena brings box cricket, football and pickleball together at Plot 7, Kheri Kala, near Power House. Choose a sport, check the published sessions and plan a game with your friends or colleagues.","There is more to a visit than a match: children can join coach-led cricket sessions, groups can enquire about sports birthdays and corporate outings, and the on-site café offers food alongside your game."]} links={[{label:'Box cricket facilities',href:'/sports/box-cricket'},{label:'Football turf',href:'/sports/football'},{label:'Pickleball court',href:'/sports/pickleball'},{label:'Find Club 7',href:'/location'}]}/><YourMoveSection />
     </main>
   );
 }
