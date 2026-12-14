@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-14T12:33:02.034Z",
+  "method": "Unique initial-HTML script URLs from the route crawl fetched with identity transfer encoding. Aggregate asset set is not a per-page mobile bundle size. Image candidates are deterministic file sizes, not measured LCP.",
+  "javascript": [
+    {
+      "path": "/_next/static/chunks/main-app-dba6475819267cd9.js",
+      "status": 200,
+      "decodedBytes": 516
+    },
+    {
+      "path": "/_next/static/chunks/8500-9c4c5e05eb282513.js",
+      "status": 200,
+      "decodedBytes": 7727
+    },
+    {
+      "path": "/_next/static/chunks/4bd1b696-f3ceef515be44922.js",
+      "status": 200,
+      "decodedBytes": 204654
+    },
+    {
+      "path": "/_next/static/chunks/3794-a138cecc9f3d5263.js",
+      "status": 200,
+      "decodedBytes": 244479
+    },
+    {
+      "path": "/_next/static/chunks/8437-9f1543d3f7ece119.js",
+      "status": 200,
+      "decodedBytes": 14387
+    },
+    {
+      "path": "/_next/static/chunks/app/page-5980180584c67487.js",
+      "status": 200,
+      "decodedBytes": 21181
+    },
+    {
+      "path": "/_next/static/chunks/polyfills-42372ed130431b0a.js",
+      "status": 200,
+      "decodedBytes": 112594
+    },
+    {
+      "path": "/_next/static/chunks/app/layout-aa712c4fe196c94a.js",
+      "status": 200,
+      "decodedBytes": 28604
+    },
+    {
+      "path": "/_next/static/chunks/webpack-6cf1fee809f70eb4.js",
+      "status": 200,
+      "decodedBytes": 3389
+    },
+    {
+      "path": "/_next/static/chunks/app/play/page-0edc89d69054ca90.js",
+      "status": 200,
+      "decodedBytes": 42050
+    },
+    {
+      "path": "/_next/static/chunks/app/academy/page-29150511458d9d33.js",
+      "status": 200,
+      "decodedBytes": 8176
+    },
+    {
+      "path": "/_next/static/chunks/app/events/page-7dc670abbc744440.js",
+      "status": 200,
+      "decodedBytes": 249
+    },
+    {
+      "path": "/_next/static/chunks/app/events/birthday/page-d07c0c1ea56d3a1a.js",
+      "status": 200,
+      "decodedBytes": 144
+    },
+    {
+      "path": "/_next/static/chunks/app/events/corporate/page-8281570f650d3ddb.js",
+      "status": 200,
+      "decodedBytes": 144
+    },
+    {
+      "path": "/_next/static/chunks/4095-6d0793e401b7277b.js",
+      "status": 200,
+      "decodedBytes": 15501
+    },
+    {
+      "path": "/_next/static/chunks/app/events/tournament/page-83872645c0068db5.js",
+      "status": 200,
+      "decodedBytes": 2962
+    },
+    {
+      "path": "/_next/static/chunks/app/location/page-b80e8de2aec978bb.js",
+      "status": 200,
+      "decodedBytes": 6451
+    },
+    {
+      "path": "/_next/static/chunks/app/sports/%5Bsport%5D/page-a3ff3c9042d12fc2.js",
+      "status": 200,
+      "decodedBytes": 236
+    },
+    {
+      "path": "/_next/static/chunks/509-b6760af2eb1a388e.js",
+      "status": 200,
+      "decodedBytes": 13833
+    },
+    {
+      "path": "/_next/static/chunks/app/socials/page-61df4c610a884d3e.js",
+      "status": 200,
+      "decodedBytes": 4424
+    }
+  ],
+  "totalUniqueJavascriptBytes": 731701,
+  "poster": [
+    {
+      "path": "/venue/drone-hero-clean.webp",
+      "status": 200,
+      "bytes": 128472,
+      "contentType": "image/webp"
+    },
+    {
+      "path": "/_next/image?url=%2Fvenue%2Fdrone-hero-clean.webp&w=750&q=75",
+      "status": 200,
+      "bytes": 19917,
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/_next/image?url=%2Fvenue%2Fdrone-hero-clean.webp&w=1920&q=75",
+      "status": 200,
+      "bytes": 77043,
+      "contentType": "image/jpeg"
+    }
+  ]
+}

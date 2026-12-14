@@ -16,7 +16,7 @@ The previous deployment already included unique metadata, canonical URLs, sitema
 | `HeroMedia.tsx` | Preloaded responsive poster; decorative video starts after page load and respects reduced motion/data saving |
 | `LocationView.tsx`, `constants.ts`, `venue-map-data.ts` | Consistent directions and phone; exact place reference; accurate Turf 1/Turf 2 description |
 | `events/corporate/page.tsx` | More explicit corporate sports intent and useful company/event planning prompts |
-| `analytics.ts`, `Analytics.tsx`, submission/receipt components | Optional consent-first, allowlisted anonymous interactions; successful server response/verified receipt triggers only |
+| `analytics.ts`, `Analytics.tsx`, `AnalyticsGate.tsx`, submission/receipt components | Optional consent-first, allowlisted anonymous interactions; successful server response/verified receipt triggers only |
 | `scripts/seo-audit.mjs`, `seo-audit.ts`, package script | Reusable production-build crawl, internal link/resource/fragment checks, identity, indexability and auth/404 checks |
 | `tests/seo-validation.test.ts`, `tests/seo.test.ts` | Parser regression, privacy allowlist, route sanitisation, canonical/entity checks |
 | `scripts/backend-smoke.ts` | Existing smoke test updated to use current tournament settings and quote keys, matching current APIs |

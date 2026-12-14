@@ -17,8 +17,9 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
-      - run: npm run lint && npx tsc --noEmit && npm test
+      - run: npm run lint && npm test
       - run: npm run build -- --webpack
+      - run: npx tsc --noEmit
       - name: Check rendered production build
         run: |
           npm run start -- --hostname 127.0.0.1 --port 3007 > /tmp/club7-next.log 2>&1 &

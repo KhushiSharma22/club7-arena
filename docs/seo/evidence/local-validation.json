@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-14T12:27:55.466Z",
+  "date": "2026-12-14T12:34:39.643Z",
   "origin": "http://127.0.0.1:3009",
   "pages": [
     {
@@ -12,8 +12,8 @@
         "Club 7 Arena · Sector 89, Faridabad Play Late. Stay Later."
       ],
       "schemas": 1,
-      "initialHtmlBytes": 61277,
-      "responseMs": 4
+      "initialHtmlBytes": 61177,
+      "responseMs": 16
     },
     {
       "path": "/play",
@@ -25,8 +25,8 @@
         "Book your game in Faridabad."
       ],
       "schemas": 1,
-      "initialHtmlBytes": 35075,
-      "responseMs": 11
+      "initialHtmlBytes": 34975,
+      "responseMs": 58
     },
     {
       "path": "/academy",
@@ -38,8 +38,8 @@
         "Cricket coaching. Big innings."
       ],
       "schemas": 3,
-      "initialHtmlBytes": 49208,
-      "responseMs": 4
+      "initialHtmlBytes": 49108,
+      "responseMs": 9
     },
     {
       "path": "/events",
@@ -51,8 +51,8 @@
         "Events in Faridabad."
       ],
       "schemas": 1,
-      "initialHtmlBytes": 32440,
-      "responseMs": 7
+      "initialHtmlBytes": 32340,
+      "responseMs": 57
     },
     {
       "path": "/events/birthday",
@@ -64,8 +64,8 @@
         "Birthday parties. Made for play."
       ],
       "schemas": 3,
-      "initialHtmlBytes": 58954,
-      "responseMs": 4
+      "initialHtmlBytes": 58854,
+      "responseMs": 11
     },
     {
       "path": "/events/corporate",
@@ -77,8 +77,8 @@
         "Team outings. Into the game."
       ],
       "schemas": 3,
-      "initialHtmlBytes": 58940,
-      "responseMs": 4
+      "initialHtmlBytes": 58840,
+      "responseMs": 10
     },
     {
       "path": "/events/tournament",
@@ -90,8 +90,8 @@
         "Sports tournaments. Bring your squad."
       ],
       "schemas": 3,
-      "initialHtmlBytes": 52841,
-      "responseMs": 4
+      "initialHtmlBytes": 52741,
+      "responseMs": 12
     },
     {
       "path": "/location",
@@ -103,8 +103,8 @@
         "Your next stop. Club 7."
       ],
       "schemas": 1,
-      "initialHtmlBytes": 31271,
-      "responseMs": 2
+      "initialHtmlBytes": 31214,
+      "responseMs": 9
     },
     {
       "path": "/socials",
@@ -116,8 +116,8 @@
         "Less scrolling. More living."
       ],
       "schemas": 1,
-      "initialHtmlBytes": 31726,
-      "responseMs": 2
+      "initialHtmlBytes": 31669,
+      "responseMs": 9
     },
     {
       "path": "/sports/box-cricket",
@@ -129,8 +129,8 @@
         "Box Cricket in Faridabad"
       ],
       "schemas": 3,
-      "initialHtmlBytes": 38528,
-      "responseMs": 3
+      "initialHtmlBytes": 38471,
+      "responseMs": 10
     },
     {
       "path": "/sports/football",
@@ -142,8 +142,8 @@
         "Football in Faridabad"
       ],
       "schemas": 3,
-      "initialHtmlBytes": 38522,
-      "responseMs": 3
+      "initialHtmlBytes": 38465,
+      "responseMs": 8
     },
     {
       "path": "/sports/pickleball",
@@ -155,8 +155,8 @@
         "Pickleball in Faridabad"
       ],
       "schemas": 3,
-      "initialHtmlBytes": 37957,
-      "responseMs": 3
+      "initialHtmlBytes": 37900,
+      "responseMs": 7
     }
   ],
   "links": [
@@ -351,17 +351,17 @@
       "cacheControl": "public, max-age=31536000, immutable"
     },
     {
-      "path": "/_next/static/chunks/12zzghlqdi8c5.js",
+      "path": "/_next/static/chunks/19hx9dqfr356k.js",
       "status": 200,
       "contentType": "application/javascript; charset=UTF-8",
-      "contentLength": "13756",
+      "contentLength": "22143",
       "cacheControl": "public, max-age=31536000, immutable"
     },
     {
-      "path": "/_next/static/chunks/0o2p_l1us-03g.js",
+      "path": "/_next/static/chunks/2ybt7j7_8o69o.js",
       "status": 200,
       "contentType": "application/javascript; charset=UTF-8",
-      "contentLength": "35253",
+      "contentLength": "26876",
       "cacheControl": "public, max-age=31536000, immutable"
     },
     {
