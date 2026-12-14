@@ -100,7 +100,7 @@
     "WebSite, Service and BreadcrumbList schema; real dated CMS events get Event or SportsEvent schema",
     "Dynamic sitemap includes published CMS events only; draft, archive, trash and private APIs excluded",
     "Robots crawl rules preserve public event media while disallowing private API/admin paths",
-    "Preview builds block indexing; event preview query gets noindex",
+    "Preview builds use noindex while allowing public crawling so crawlers can read the directive; event preview query gets noindex",
     "No fabricated ratings, awards, prices, location coordinates, search volumes or coaching qualifications"
   ],
   "sources": [
