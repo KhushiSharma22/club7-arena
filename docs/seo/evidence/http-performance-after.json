@@ -1,105 +1,105 @@
 {
   "method": "Three sequential curl samples per route from the same Mac/network. No CPU/network throttling. HTTP timings only, not Core Web Vitals. Each curl opens a fresh connection; server/image caches are not controlled.",
-  "date": "2026-12-14T12:33:01.092Z",
+  "date": "2026-12-14T12:37:24.030Z",
   "rows": [
     {
       "path": "/",
       "sample": 1,
       "status": 200,
-      "dnsSeconds": 0.001909,
-      "tlsReadySeconds": 0.072048,
-      "ttfbSeconds": 0.108954,
-      "totalSeconds": 0.176104,
-      "htmlTransferBytes": 60637,
-      "bytesPerSecond": 344324
+      "dnsSeconds": 0.003591,
+      "tlsReadySeconds": 0.088756,
+      "ttfbSeconds": 0.130136,
+      "totalSeconds": 0.208689,
+      "htmlTransferBytes": 60530,
+      "bytesPerSecond": 290048
     },
     {
       "path": "/",
       "sample": 2,
       "status": 200,
-      "dnsSeconds": 0.002578,
-      "tlsReadySeconds": 0.085098,
-      "ttfbSeconds": 0.130591,
-      "totalSeconds": 0.20646,
-      "htmlTransferBytes": 60637,
-      "bytesPerSecond": 293698
+      "dnsSeconds": 0.001937,
+      "tlsReadySeconds": 0.07178,
+      "ttfbSeconds": 0.110104,
+      "totalSeconds": 0.179666,
+      "htmlTransferBytes": 60530,
+      "bytesPerSecond": 336902
     },
     {
       "path": "/",
       "sample": 3,
       "status": 200,
-      "dnsSeconds": 0.00366,
-      "tlsReadySeconds": 0.081804,
-      "ttfbSeconds": 0.124514,
-      "totalSeconds": 0.202041,
-      "htmlTransferBytes": 60637,
-      "bytesPerSecond": 300122
+      "dnsSeconds": 0.002678,
+      "tlsReadySeconds": 0.074174,
+      "ttfbSeconds": 0.115246,
+      "totalSeconds": 0.184843,
+      "htmlTransferBytes": 60530,
+      "bytesPerSecond": 327467
     },
     {
       "path": "/play",
       "sample": 1,
       "status": 200,
-      "dnsSeconds": 0.00236,
-      "tlsReadySeconds": 0.069833,
-      "ttfbSeconds": 0.113555,
-      "totalSeconds": 0.163219,
-      "htmlTransferBytes": 34212,
-      "bytesPerSecond": 209607
+      "dnsSeconds": 0.002198,
+      "tlsReadySeconds": 0.066579,
+      "ttfbSeconds": 0.108307,
+      "totalSeconds": 0.1594,
+      "htmlTransferBytes": 34105,
+      "bytesPerSecond": 213958
     },
     {
       "path": "/play",
       "sample": 2,
       "status": 200,
-      "dnsSeconds": 0.002254,
-      "tlsReadySeconds": 0.066949,
-      "ttfbSeconds": 0.107737,
-      "totalSeconds": 0.1563,
-      "htmlTransferBytes": 34212,
-      "bytesPerSecond": 218886
+      "dnsSeconds": 0.002342,
+      "tlsReadySeconds": 0.068237,
+      "ttfbSeconds": 0.110348,
+      "totalSeconds": 0.163312,
+      "htmlTransferBytes": 34105,
+      "bytesPerSecond": 208833
     },
     {
       "path": "/play",
       "sample": 3,
       "status": 200,
-      "dnsSeconds": 0.002386,
-      "tlsReadySeconds": 0.066542,
-      "ttfbSeconds": 0.109871,
-      "totalSeconds": 0.160926,
-      "htmlTransferBytes": 34212,
-      "bytesPerSecond": 212594
+      "dnsSeconds": 0.00211,
+      "tlsReadySeconds": 0.086403,
+      "ttfbSeconds": 0.135545,
+      "totalSeconds": 0.209916,
+      "htmlTransferBytes": 34105,
+      "bytesPerSecond": 162469
     },
     {
       "path": "/events/corporate",
       "sample": 1,
       "status": 200,
-      "dnsSeconds": 0.002351,
-      "tlsReadySeconds": 0.06695,
-      "ttfbSeconds": 0.102818,
-      "totalSeconds": 0.165599,
-      "htmlTransferBytes": 58442,
-      "bytesPerSecond": 352912
+      "dnsSeconds": 0.003774,
+      "tlsReadySeconds": 0.072109,
+      "ttfbSeconds": 0.109244,
+      "totalSeconds": 0.173118,
+      "htmlTransferBytes": 58335,
+      "bytesPerSecond": 336966
     },
     {
       "path": "/events/corporate",
       "sample": 2,
       "status": 200,
-      "dnsSeconds": 0.003465,
-      "tlsReadySeconds": 0.069226,
-      "ttfbSeconds": 0.105434,
-      "totalSeconds": 0.169287,
-      "htmlTransferBytes": 58442,
-      "bytesPerSecond": 345224
+      "dnsSeconds": 0.004184,
+      "tlsReadySeconds": 0.078473,
+      "ttfbSeconds": 0.119864,
+      "totalSeconds": 0.189528,
+      "htmlTransferBytes": 58335,
+      "bytesPerSecond": 307790
     },
     {
       "path": "/events/corporate",
       "sample": 3,
       "status": 200,
-      "dnsSeconds": 0.002304,
-      "tlsReadySeconds": 0.068523,
-      "ttfbSeconds": 0.104636,
-      "totalSeconds": 0.167336,
-      "htmlTransferBytes": 58442,
-      "bytesPerSecond": 349249
+      "dnsSeconds": 0.002127,
+      "tlsReadySeconds": 0.073897,
+      "ttfbSeconds": 0.113802,
+      "totalSeconds": 0.18665,
+      "htmlTransferBytes": 58335,
+      "bytesPerSecond": 312536
     }
   ]
 }

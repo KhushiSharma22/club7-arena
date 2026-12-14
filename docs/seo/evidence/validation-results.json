@@ -31,5 +31,41 @@
     "businessProfileManagement": "unavailable",
     "publicBusinessProfile": "observed"
   },
-  "deployment": "pending final production verification"
+  "deployment": {
+    "status": "live and verified",
+    "production": "https://www.club7.org.in/",
+    "productionApplicationCommit": "a4df38e",
+    "publicPages": 12,
+    "internalLinks": 32,
+    "resources": 45,
+    "crawlErrors": [],
+    "appHealth": "healthy",
+    "backup": "consistent SQLite backup taken; persistent data volume retained",
+    "redirect": "HTTP apex now one-hop 301 to canonical HTTPS www; path/query retained",
+    "preview": "Vercel presentation verified noindex in HTML and X-Robots-Tag, canonical primary site",
+    "sourceBranch": "backend/razorpay-admin-2026-11-18"
+  },
+  "productionBackendSmoke": {
+    "passed": true,
+    "checks": [
+      "HTTPS public pages and health",
+      "secure staff login cookie",
+      "authenticated bookings, enquiries, events, caf\u00e9, settings, email/history APIs",
+      "CSRF rejection",
+      "unsigned webhook rejection",
+      "signed ignored health event (not a payment)",
+      "logout invalidation"
+    ]
+  },
+  "performance": "HTTP and deterministic asset measurements captured; Lighthouse/PageSpeed/browser Performance API and field CWV unavailable. No scores invented.",
+  "structuredDataValidation": "JSON parsing and selected required business/canonical invariants passed; model cross-checked with Schema.org SportsActivityLocation and WebSite definitions. No Google Rich Results or GSC validation pass claimed.",
+  "productionBrowser": {
+    "verified": true,
+    "title": "Club 7 Faridabad | Cricket, Football & Pickleball",
+    "visibleBrandH1": true,
+    "horizontalOverflow": false,
+    "analyticsVendorScriptsWhenDisabled": 0,
+    "venueCopy": "Turf 1 for cricket. Turf 2 for cricket or football.",
+    "directions": "Observed Place ID in published link"
+  }
 }

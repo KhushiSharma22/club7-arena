@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-14T12:37:17.944Z",
+  "redirects": [
+    {
+      "url": "http://club7.org.in/",
+      "status": 301,
+      "location": "https://www.club7.org.in/"
+    },
+    {
+      "url": "http://club7.org.in/play?sport=football",
+      "status": 301,
+      "location": "https://www.club7.org.in/play?sport=football"
+    },
+    {
+      "url": "https://club7.org.in/play?sport=football",
+      "status": 301,
+      "location": "https://www.club7.org.in/play?sport=football"
+    },
+    {
+      "url": "https://www.club7.org.in/academy/",
+      "status": 308,
+      "location": "/academy"
+    }
+  ],
+  "preview": {
+    "status": 200,
+    "header": "noindex, nofollow",
+    "robots": "noindex, nofollow",
+    "canonical": "https://www.club7.org.in"
+  }
+}

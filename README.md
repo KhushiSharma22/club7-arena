@@ -1,5 +1,7 @@
 # Club 7 Arena
 
+> Current production: https://www.club7.org.in/ on the persistent Hostinger VPS. The older local/launch notes below are historical. Current SEO evidence and owner dependencies are in [docs/seo/01_SEO_EXECUTIVE_SUMMARY.md](docs/seo/01_SEO_EXECUTIVE_SUMMARY.md); deployment does not by itself certify live payment or notification delivery.
+
 Next.js website with venue-managed slot inventory, Razorpay checkout and a staff enquiry inbox. Production preparation includes café ordering, durable email delivery and a persistent VPS deployment package. Check deploy/README.md for current launch requirements; deployment success is verified separately from source/build checks.
 
 ## Local backend

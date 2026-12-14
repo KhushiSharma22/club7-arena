@@ -39,8 +39,18 @@ The audit checks parseability and selected business invariants, not exhaustive S
 
 Use the existing Hostinger Compose workflow, preserve private environment/data volumes, take a consistent database backup and tag the old application image. Upload committed source, build, start app/workers, validate Caddy, reload its one-hop redirect and verify HTTPS/deep links. Never remove the data volume or overwrite the payment database for an SEO rollback. Restore prior image/config if health or booking/enquiry smoke checks fail.
 
-Final deployment status is appended after verification; Search Console, Business Profile and analytics account activation remain separate dependencies.
+Final verified deployment status is recorded below; Search Console, Business Profile and analytics account activation remain separate dependencies.
 
 ## Local acceptance result
 
 Lint, TypeScript and the production build passed. All 52 unit/integration tests passed. The isolated HTTP smoke test passed all five enquiry types, admin visibility, authentication/origin/stale-edit protection, booking visibility and concurrent shared-turf/cancellation behaviour. Forty-eight route/viewport samples at 320/375/768/1440px found no horizontal overflow or missing/duplicate H1; the corrected home hero and narrow booking page were visually rechecked. These are browser emulation checks, not universal physical-device certification. GA4 stayed disabled with no tag or consent banner on public pages.
+
+## Final production verification
+
+Production application commit: `a4df38e`. Hostinger application is healthy after the rollout. A consistent SQLite backup and prior image were retained; no production data volume was replaced. Live gate checked **12 pages, 32 internal links/fragment targets and 45 resources with 0 errors**. Production staff authentication, secure cookie, all relevant admin APIs/history, CSRF, webhook signature handling and logout passed. No real charge or customer notification was sent.
+
+HTTP apex now returns one-hop 301 to HTTPS www while retaining booking paths/query parameters. Caddy's individual-file bind mount initially retained the old configuration inode after extraction; the Caddy container was recreated with its persistent TLS volumes, and the actual redirect was rechecked. Config validation/reload alone was not accepted as proof.
+
+The existing Vercel preview was updated and verified with HTML noindex, X-Robots-Tag noindex/nofollow and primary-domain canonical; primary-site SEO validation never treated the preview as an indexable landing site. The final server-gate refinement is deployed to the main Hostinger application.
+
+See [deployment checks](evidence/deployment-verification.json), [final crawl](evidence/production-validation.json), [validation ledger](evidence/validation-results.json). The GitHub workflow is a ready-to-install manual template; no workflow run or Google console submission is claimed.

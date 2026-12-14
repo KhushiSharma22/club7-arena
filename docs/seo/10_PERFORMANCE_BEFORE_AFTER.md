@@ -4,7 +4,7 @@ Evidence captured 14 December 2026 (Asia/Kolkata). Production: https://www.club7
 
 ## What could actually be measured
 
-Normal production HTTPS/DNS and three sequential curl samples per important route were captured before implementation. They record first-byte time including connection/network overhead, HTML download time and payload. Comparable after-deployment samples will be recorded using the same Mac/network and script. These are HTTP measurements, **not** Lighthouse, CrUX, LCP or INP scores.
+Normal production HTTPS/DNS and three sequential curl samples per important route were captured before implementation. They record first-byte time including connection/network overhead, HTML download time and payload. Comparable after-deployment samples were recorded using the same Mac/network and script. These are HTTP measurements, **not** Lighthouse, CrUX, LCP or INP scores.
 
 Important routes: homepage, booking and corporate page. Responsive layout checks cover mobile/tablet/desktop separately; a viewport width is not mobile CPU/network emulation.
 
@@ -28,3 +28,21 @@ Next Font, existing compressed images, reserved media aspect ratios, lazy below-
 Run Lighthouse/PageSpeed mobile and desktop on the same three URLs after access/quota is available. Use the same Lighthouse version/presets, three runs per URL/device, median comparisons, clean profiles and equivalent cache conditions. Save reports and LCP-element/network/long-task details. Do not attribute a single noisy network result to a code improvement.
 
 Targets: p75 field LCP ≤2.5 s, INP ≤200 ms, CLS ≤0.1. Field validation needs sufficient real visits; a synthetic score does not establish Core Web Vitals success. [Google Web Vitals](https://web.dev/articles/vitals).
+
+## Actual before / after — final production release
+
+Three sequential successful HTTPS samples per URL/phase. TTFB includes DNS/connection/TLS/network/server time; this is not a browser mobile/desktop or field measurement. The primary www endpoint was used in both phases.
+
+| URL | Before median TTFB | After median TTFB | Before median HTML | After median HTML |
+|---|---:|---:|---:|---:|
+| `/` | 106.8 ms | 115.2 ms | 58233 B | 60530 B |
+| `/play` | 119.4 ms | 110.3 ms | 33637 B | 34105 B |
+| `/events/corporate` | 108.8 ms | 113.8 ms | 57519 B | 58335 B |
+
+Unique JavaScript across all crawled initial HTML pages: **711,549 → 731,708 decoded bytes** across 20 unique scripts. This is an aggregate asset set, not the payload of every individual page or a compressed mobile transfer. The change is **+20,159 bytes**; no JavaScript reduction is claimed. The server gate prevents mounting optional tracking without configuration, but the framework still includes client-module overhead. Further splitting should be judged with real browser profiling before analytics is activated.
+
+The original hero image candidate is 128,472 bytes. The existing optimizer returned 19,917 bytes at width 750/quality 75 and 77,043 bytes at width 1920/quality 75 for the sampler's no-image-format-preference request (JPEG output). These deterministic candidates demonstrate responsive alternatives; they are **not** measured browser transfer or LCP improvements. Real browsers negotiate image formats and DPR-dependent sizes. The new hero now uses responsive image markup/preload instead of only an unresponsive video poster.
+
+No causal speed-up is inferred from small HTTP timing differences. No LCP/INP/CLS/FCP/TBT pass is claimed. The remaining P3 performance work is comparable mobile/desktop Lighthouse plus p75 real-user validation when tools/account data are available.
+
+Evidence: [HTTP after samples](evidence/http-performance-after.json), [asset before](evidence/asset-metrics-before.json), [asset after](evidence/asset-metrics-after.json).
