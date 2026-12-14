@@ -29,7 +29,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  ...pageMetadata({title:"Club 7 Faridabad | Cricket, Football & Pickleball",brandSuffix:false,description:"Explore box cricket, football and pickleball at Club 7 Arena, Sector 89, Faridabad. Find cricket coaching for kids, birthdays, team outings and a café.",path:"/"}),
+  ...pageMetadata({title:"Club 7 Arena | Cricket, Football & Pickleball in Faridabad",brandSuffix:false,description:"Explore box cricket, football and pickleball at Club 7 Arena, Sector 89, Faridabad. Find cricket coaching for kids, birthdays, team outings and a café.",path:"/"}),
   metadataBase:new URL(SITE_ORIGIN),
   applicationName:SITE_NAME,
   ...(process.env.GOOGLE_SITE_VERIFICATION?{verification:{google:process.env.GOOGLE_SITE_VERIFICATION}}:{}),

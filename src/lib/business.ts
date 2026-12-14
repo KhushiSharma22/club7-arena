@@ -4,7 +4,7 @@ import {INSTAGRAM_PROFILE} from './social-data';
  */
 export const BUSINESS = {
   name: 'Club 7 Arena',
-  alternateNames: ['Club 7', 'Club 7 Sector 89'],
+  alternateNames: ['Club 7', 'Club 7 Sector 89', 'club7.org.in'],
   origin: 'https://www.club7.org.in',
   phone: '+919911046717',
   displayPhone: '9911046717',
