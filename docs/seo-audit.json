@@ -148,5 +148,22 @@
       "320px mobile footer"
     ],
     "limitation": "Browser viewport emulation, not physical device certification"
+  },
+  "productionVerification": {
+    "origin": "https://www.club7.org.in",
+    "date": "2026-12-14T11:46:39.441Z",
+    "pagesPassed": 12,
+    "checks": [
+      "12 public pages return 200 and have one H1",
+      "Unique titles and descriptions",
+      "Self canonical and matching Open Graph URL",
+      "JSON-LD parses",
+      "All image elements have alt attributes",
+      "Three booking query variants consolidate to /play",
+      "Robots and 12 sitemap entries verified",
+      "Admin noindex",
+      "Invalid sport/event return 404"
+    ],
+    "backendSmoke": "Public HTTPS, health, authenticated admin sections, secure session cookie, CSRF protection, signed/unsigned webhook handling and logout passed. No payment charged or booking fixture created."
   }
 }
