@@ -53,7 +53,7 @@ export const PLAY_SPORTS: PlaySport[] = [
     shortName: "Box Cricket",
     line: "Settle it on the pitch.",
     info: [
-      { label: "Format", value: "Box Cricket" },
+      { label: "Format", value: "7 vs 7 Box Cricket" },
       { label: "Turfs", value: "2 Turfs" },
       { label: "Location", value: "Sector 89" },
     ],

@@ -22,7 +22,8 @@ test("WhatsApp draft preserves all details and targets Club 7", () => {
   assert.equal(url.hostname, "wa.me");
   assert.equal(url.pathname, "/919911046717");
   assert.equal(url.searchParams.get("text"), message);
-  for (const value of ["Box Cricket", "2026-11-17", "19:30 IST", "90 minutes", "12 people", request.name, request.phone, request.email, request.notes]) assert.ok(message.includes(value));
+  for (const value of ["Box Cricket", "2026-11-17", "19:30 IST", "90 minutes", request.name, request.phone, request.email, request.notes]) assert.ok(message.includes(value));
+  assert.equal(message.includes("Group size"), false);
   assert.ok(message.includes("does not reserve a slot"));
   assert.equal(manualBookingMessage({...request, sport:"football"}).includes("Sport: Football"), true);
 });

@@ -28,7 +28,7 @@ export function manualBookingMessage(data: ManualBooking) {
     "Hi Club 7, I'd like to request a playing slot.",
     `Sport: ${sport}`, `Preferred date: ${data.date}`,
     `Preferred start time: ${data.time} IST`, `Duration: ${data.duration} minutes`,
-    `Group size: ${data.people} people`, `Name: ${data.name.trim()}`, `Phone: ${data.phone.trim()}`,
+    `Name: ${data.name.trim()}`, `Phone: ${data.phone.trim()}`,
     data.email.trim() ? `Email: ${data.email.trim()}` : null,
     data.notes.trim() ? `Notes: ${data.notes.trim()}` : null,
     "Please confirm availability, the total price and payment arrangements. I understand this request does not reserve a slot.",
