@@ -13,6 +13,7 @@
     "test:seed": "node --env-file-if-exists=.env.local --import tsx scripts/seed-test-slots.ts",
     "test:backend": "node --env-file-if-exists=.env.local --import tsx scripts/backend-smoke.ts",
     "email:worker": "node --env-file-if-exists=.env.local --import tsx scripts/email-worker.ts",
+    "refund:worker": "node --env-file-if-exists=.env.local --import tsx scripts/refund-worker.ts",
     "launch:check": "node --env-file-if-exists=.env.local --import tsx scripts/launch-check.ts",
     "seo:check": "node --import tsx scripts/seo-audit.mjs",
     "email:smoke": "tsx scripts/resend-smoke.ts"

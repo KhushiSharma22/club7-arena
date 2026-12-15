@@ -66,7 +66,7 @@ export default function AdminDashboard({email}: {email:string}) {
   const schedulePages=Math.max(1,Math.ceil(filteredSlots.length/20));
   const currentSchedulePage=Math.min(schedulePage,schedulePages);
   const visibleSlots=filteredSlots.slice((currentSchedulePage-1)*20,currentSchedulePage*20);
-  const reviewCount=bookings.filter(b=>b.paymentReview||(b.status==="cancelled"&&b.paymentStatus==="paid")).length;
+  const reviewCount=bookings.filter(b=>b.paymentReview||(b.status==="cancelled"&&b.paymentStatus==="paid"&&!b.refundState)).length;
   const openEnquiries=(queue="active")=>{setInboxQueue(queue);setTab("enquiries");};
   const goBookings=(filter="all",view="upcoming")=>{setBookingView(view);setPaymentFilter(filter);setTab("requests");};
   return <main className="admin-page"><header className="admin-top"><div><p className="admin-eyebrow">CLUB 7 / OPERATIONS</p><h1>Your venue. Under control.</h1><p>Bookings, customer conversations and the playing schedule, in one workspace.</p></div><div className="admin-account"><a href="/" target="_blank" rel="noopener noreferrer">View website ↗</a><span>{email}</span><button onClick={async()=>{try{await api("/api/auth/logout","POST",{});router.replace("/admin/login");router.refresh();}catch{setError("Could not sign out. Please retry.");}}}>Sign out ↗</button></div></header>

@@ -37,7 +37,7 @@ export default function BookingFlow({ activeId, onSelect }: { activeId: PlaySpor
   useEffect(()=>{const controller=new AbortController();fetch('/api/cafe/menu',{cache:'no-store',signal:controller.signal}).then(async r=>{const data=await r.json();if(!r.ok)throw new Error(data.error||'Could not load the café menu.');if(controller.signal.aborted)return;setMenu(data.items);if(menuReload){setCart(current=>current.flatMap(c=>{const item=(data.items as CafeItem[]).find(i=>i.id===c.itemId);return item?[{...c,version:item.version}]:[];}));setNotice('Café menu refreshed. Please review the basket and updated prices before continuing.');}setMenuError('');}).catch(e=>{if(!controller.signal.aborted)setMenuError(e.message);}).finally(()=>{if(!controller.signal.aborted)setMenuLoading(false);});return()=>controller.abort();},[menuReload]);
 
 
-  useEffect(()=>{const timer=setTimeout(()=>{try{const saved=JSON.parse(sessionStorage.getItem("club7_checkout")||"null");if(saved?.id&&saved?.token&&saved?.slot?.id&&saved.status==="pending")setReceipt(saved);}catch{}},0);return()=>clearTimeout(timer);},[]);
+  useEffect(()=>{const timer=setTimeout(()=>{try{const saved=JSON.parse(sessionStorage.getItem("club7_checkout")||"null");if(saved?.id&&saved?.token&&saved?.slot?.id&&["pending","confirmed","cancelled"].includes(saved.status))setReceipt(saved);}catch{}},0);return()=>clearTimeout(timer);},[]);
   useEffect(() => {
     const tick = () => setToday(toISODate(getTodayInKolkata()));
     tick(); const timer = setInterval(tick, 30000); return () => clearInterval(timer);

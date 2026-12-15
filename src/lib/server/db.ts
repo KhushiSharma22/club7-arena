@@ -59,6 +59,15 @@ export function getDb() {
       refundedPaise INTEGER NOT NULL DEFAULT 0, updatedAt INTEGER NOT NULL
     );
     CREATE INDEX IF NOT EXISTS payments_booking ON payments(bookingId,updatedAt);
+    CREATE TABLE IF NOT EXISTS bookingCancellations (
+      bookingId TEXT PRIMARY KEY REFERENCES bookings(id), paymentId TEXT, policyVersion TEXT NOT NULL,
+      gameRefundPaise INTEGER NOT NULL, cafeRefundPaise INTEGER NOT NULL, amountPaise INTEGER NOT NULL,
+      state TEXT NOT NULL CHECK(state IN ('not_eligible','queued','processing','pending','processed','needs_review')),
+      idempotencyKey TEXT UNIQUE, providerRefundId TEXT UNIQUE, attempts INTEGER NOT NULL DEFAULT 0,
+      nextAttemptAt INTEGER NOT NULL DEFAULT 0, leaseToken TEXT, leaseUntil INTEGER,
+      failureReason TEXT NOT NULL DEFAULT '', cancelledAt INTEGER NOT NULL, updatedAt INTEGER NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS booking_cancellations_due ON bookingCancellations(state,nextAttemptAt,leaseUntil);
     CREATE TABLE IF NOT EXISTS webhookEvents (id TEXT PRIMARY KEY, event TEXT NOT NULL, createdAt INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS enquiries (
       id TEXT PRIMARY KEY, type TEXT NOT NULL, name TEXT NOT NULL, phone TEXT NOT NULL,

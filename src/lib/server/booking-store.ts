@@ -137,7 +137,11 @@ const BOOKING_SELECT = `SELECT (SELECT totalPaise FROM cafeOrders WHERE bookingI
     (SELECT state FROM paymentOrders WHERE bookingId=b.id) as orderState,
     (SELECT id FROM payments WHERE bookingId=b.id ORDER BY updatedAt DESC LIMIT 1) as paymentId,
     COALESCE((SELECT SUM(amountPaise) FROM payments WHERE bookingId=b.id AND status IN ('captured','refunded')),CASE WHEN b.paymentStatus='paid' THEN b.totalPaise ELSE 0 END) as paidAmountPaise,
-    COALESCE((SELECT SUM(refundedPaise) FROM payments WHERE bookingId=b.id),0) as refundedPaise,s.sport,s.resource,b.startsAt,b.endsAt FROM bookings b JOIN slots s ON s.id = b.slotId`;
+    COALESCE((SELECT SUM(refundedPaise) FROM payments WHERE bookingId=b.id),0) as refundedPaise,
+    (SELECT state FROM bookingCancellations WHERE bookingId=b.id) as refundState,
+    (SELECT amountPaise FROM bookingCancellations WHERE bookingId=b.id) as cancellationRefundPaise,
+    (SELECT failureReason FROM bookingCancellations WHERE bookingId=b.id) as refundFailureReason,
+    s.sport,s.resource,b.startsAt,b.endsAt FROM bookings b JOIN slots s ON s.id = b.slotId`;
 export function listBookings(from: unknown, to: unknown) {
   expireHolds();
   const start = Date.parse(`${dateValue(from)}T00:00:00+05:30`), end = Date.parse(`${dateValue(to)}T00:00:00+05:30`) + 86400000;
@@ -200,7 +204,7 @@ export function bookingHistory(params: URLSearchParams) {
  if(from&&to&&to<from)throw new ApiError(400,'The end date must be after the start date.');
  const sport=params.get('sport')||'all';if(sport!=='all'){where.push('s.sport=?');args.push(sportValue(sport));}
  const payment=params.get('payment')||'all';
- if(payment==='review')where.push("(b.paymentReview=1 OR (b.status='cancelled' AND b.paymentStatus='paid'))");
+ if(payment==='review')where.push("(b.paymentReview=1 OR (b.status='cancelled' AND b.paymentStatus='paid' AND NOT EXISTS(SELECT 1 FROM bookingCancellations bc WHERE bc.bookingId=b.id)))");
  else if(['paid','pending'].includes(payment)){where.push('b.paymentStatus=?');args.push(payment);}
  else if(payment!=='all')throw new ApiError(400,'Choose a valid payment filter.');
  const q=(params.get('q')||'').trim().toLowerCase();if(q.length>100)throw new ApiError(400,'Search must be under 100 characters.');

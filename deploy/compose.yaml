@@ -44,6 +44,24 @@ services:
     logging:
       driver: json-file
       options: {max-size: 10m, max-file: '3'}
+  refund-worker:
+    image: club7-arena:production
+    command: [node, --import, tsx, scripts/refund-worker.ts]
+    env_file: ${CLUB7_ENV_FILE:-../.data/production.env}
+    environment:
+      NODE_ENV: production
+      CLUB7_DB_PATH: /app/.data/club7.sqlite
+    volumes:
+      - venue_data:/app/.data
+    depends_on:
+      app: {condition: service_healthy}
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 70s
+    profiles: [refunds]
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: '3'}
   backup-worker:
     image: club7-arena:production
     command: [node, --import, tsx, scripts/backup-worker.ts]
