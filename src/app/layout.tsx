@@ -32,6 +32,8 @@ export const metadata: Metadata = {
   ...pageMetadata({title:"Club 7 Arena | Cricket, Football & Pickleball in Faridabad",brandSuffix:false,description:"Explore box cricket, football and pickleball at Club 7 Arena, Sector 89, Faridabad. Find cricket coaching for kids, birthdays, team outings and a café.",path:"/"}),
   metadataBase:new URL(SITE_ORIGIN),
   applicationName:SITE_NAME,
+  // Keep Google's favicon discovery pointed at the stable root URL.
+  icons:{icon:[{url:"/favicon.ico",type:"image/x-icon",sizes:"256x256"}]},
   ...(process.env.GOOGLE_SITE_VERIFICATION?{verification:{google:process.env.GOOGLE_SITE_VERIFICATION}}:{}),
   robots:isClientPreview()?{index:false,follow:false}:{index:true,follow:true,googleBot:{index:true,follow:true,"max-image-preview":"large","max-snippet":-1,"max-video-preview":-1}},
 };
