@@ -1,5 +1,6 @@
-import { randomUUID } from "node:crypto";
+import { randomUUID, timingSafeEqual } from "node:crypto";
 import { queueBookingEmail } from "./email";
+import { isBookingEmailToken } from "./booking-access";
 import { cafeForBooking } from "./cafe";
 import { getDb } from "./db";
 import { hash, consumeRateLimit } from "./auth";
@@ -7,7 +8,7 @@ import { ApiError } from "./http";
 import { expireHolds, reserveSlot, text, audit } from "./booking-store";
 import { paymentConfig } from "./payment-config";
 import { razorpay, validSignature, type ProviderOrder, type ProviderPayment } from "./razorpay";
-import type { Booking } from "../booking-types";
+import type { Booking, Slot } from "../booking-types";
 import { cancellationQuote } from "../cancellation-policy";
 import { cancellationRefund, processOneCancellationRefund } from "./refunds";
 
@@ -17,8 +18,17 @@ function bookingById(id:string) {return getDb().prepare("SELECT * FROM bookings 
 export function ownedBooking(data:Record<string,unknown>) {
   const id=text(data.bookingId,"booking reference"),token=text(data.token,"booking access token",100);
   const booking=bookingById(id);
-  if(!/^[a-f0-9]{64}$/.test(token)||!booking?.checkoutTokenHash||booking.checkoutTokenHash!==hash(token))throw new ApiError(404,"Booking not found or access token is invalid.");
+  const validFormat=/^[a-f0-9]{64}$/.test(token);
+  const validCheckoutToken=validFormat&&!!booking?.checkoutTokenHash&&/^[a-f0-9]{64}$/.test(booking.checkoutTokenHash)&&timingSafeEqual(Buffer.from(hash(token),"hex"),Buffer.from(booking.checkoutTokenHash,"hex"));
+  if(!validFormat||!booking?.checkoutTokenHash||(!validCheckoutToken&&!isBookingEmailToken(token,id,booking.checkoutTokenHash)))throw new ApiError(404,"Booking not found or access token is invalid.");
   return booking;
+}
+export function customerBookingReceipt(data:Record<string,unknown>) {
+  const booking=ownedBooking(data);
+  if(booking.bookingMode!=="checkout")throw new ApiError(404,"Booking not found.");
+  const slot=getDb().prepare("SELECT id,sport,resource,startsAt,endsAt,pricePaise,maxPeople,state,version FROM slots WHERE id=?").get(booking.slotId) as Slot|undefined;
+  if(!slot)throw new ApiError(404,"Booking not found.");
+  return {...bookingReceipt(booking.id),slot,token:data.token,testMode:paymentConfig().testMode};
 }
 export function startCheckout(data:Record<string,unknown>) {
   const config=paymentConfig();
