@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
 import {join} from 'node:path';
-import {posts,publishedPosts,getPublishedPost,inlineParts} from '../src/lib/blog';
+import {posts,publishedPosts,getPublishedPost,inlineParts,isLive,type BlogPost} from '../src/lib/blog';
 import {sports} from '../src/lib/sports-seo';
 import {publicAnalyticsPath} from '../src/lib/analytics';
 import {venueData} from '../src/lib/seo';
@@ -15,8 +15,7 @@ test('posts have unique slugs, sane metadata and no prices or external links',()
     assert.match(post.slug,/^[a-z0-9-]+$/);
     assert.ok(post.title.length<=70,post.title);
     assert.ok(post.description.length>=70&&post.description.length<=160,post.slug+' description length '+post.description.length);
-    assert.match(post.publishedAt,/^\d{4}-\d{2}-\d{2}$/);
-    assert.ok(post.updatedAt>=post.publishedAt);
+    if(post.publishedAt!==null){assert.match(post.publishedAt,/^\d{4}-\d{2}-\d{2}$/);assert.ok(post.updatedAt!==null&&post.updatedAt>=post.publishedAt);}
     assert.ok(existsSync(join('public',post.image)),'missing image '+post.image);
     const text=JSON.stringify(post);
     assert.ok(!/₹\s?\d|Rs\.?\s?\d/.test(text),'no prices in posts');
@@ -31,15 +30,26 @@ test('every inline and related link in posts points to a real public route',()=>
     for(const href of hrefs)assert.match(href,PUBLIC_ROUTES,post.slug+' -> '+href);
   }
   for(const sport of Object.values(sports))assert.match(sport.guide.href,PUBLIC_ROUTES);
+  for(const sport of Object.values(sports))assert.ok(sport.guide.href.startsWith('/blog/'));
 });
 
-test('posts stay hidden until their IST publish date',()=>{
+test('posts stay hidden until scheduled and until their IST publish date',()=>{
+  const base=posts[0];
+  const unscheduled:BlogPost={...base,publishedAt:null,updatedAt:null};
+  const scheduled:BlogPost={...base,slug:'x',publishedAt:'2027-01-05',updatedAt:'2027-01-05'};
   const before=new Date('2027-01-04T18:00:00Z'); // 23:30 IST on 4 Jan
   const after=new Date('2027-01-04T18:31:00Z');  // 00:01 IST on 5 Jan
-  assert.equal(getPublishedPost('box-cricket-rules-faridabad',before),null);
-  assert.ok(getPublishedPost('box-cricket-rules-faridabad',after));
-  assert.deepEqual(publishedPosts(new Date('2026-12-01T00:00:00Z')),[]);
-  assert.equal(publishedPosts(new Date('2027-02-01T00:00:00Z'))[0].slug,'box-cricket-rules-faridabad');
+  assert.equal(isLive(unscheduled,after),false);
+  assert.equal(isLive(scheduled,before),false);
+  assert.equal(isLive(scheduled,after),true);
+  assert.deepEqual(publishedPosts(after,[unscheduled,scheduled]).map(p=>p.slug),['x']);
+});
+
+test('no post is scheduled in the repository before the campaign release commit',()=>{
+  // Dates are set from the actual campaign start in the release commit, never in advance.
+  for(const post of posts)assert.equal(post.publishedAt,null,post.slug);
+  assert.deepEqual(publishedPosts(new Date('2030-01-01T00:00:00Z')),[]);
+  assert.equal(getPublishedPost('corporate-sports-day-faridabad'),null);
 });
 
 test('inline parser only links internal paths',()=>{

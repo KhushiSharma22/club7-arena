@@ -12,8 +12,8 @@ export type BlogPost = {
   slug:string;
   title:string;          // <title> and H1
   description:string;    // meta description (<=160 chars)
-  publishedAt:string;    // ISO date (IST). Posts stay hidden until this date.
-  updatedAt:string;
+  publishedAt:string|null; // ISO date (IST). null = not scheduled yet (set in the release commit); hidden until this date.
+  updatedAt:string|null;
   image:string;
   imageAlt:string;
   readingMinutes:number;
@@ -27,8 +27,8 @@ export const posts:BlogPost[] = [
     slug:'corporate-sports-day-faridabad',
     title:'Planning a Corporate Sports Day in Faridabad: An HR Checklist',
     description:'A practical checklist for planning a corporate sports day in Faridabad: headcount, game formats, timing, food, logistics and the questions to ask a venue.',
-    publishedAt:'2026-12-16',
-    updatedAt:'2026-12-16',
+    publishedAt:null, // set to the campaign launch date in the release commit
+    updatedAt:null,
     image:'/venue/night-aerial-clean.webp',
     imageAlt:'Aerial view of the Club 7 Arena turfs at night in Sector 89, Faridabad',
     readingMinutes:5,
@@ -59,48 +59,23 @@ export const posts:BlogPost[] = [
       {type:'h2',text:'7. Send a clear invite'},
       {type:'p',text:'Include the date, start and finish times, the address and map link, what to wear, what is provided, the food plan, and a phone number for the day.'},
     ],
-  },
-  {
-    slug:'box-cricket-rules-faridabad',
-    title:'Box Cricket Rules & How to Book Your First Game in Faridabad',
-    description:'New to box cricket? How the format works, team sizes, common house rules, how long to book and how online turf booking works at Club 7 in Sector 89.',
-    publishedAt:'2027-01-05',
-    updatedAt:'2027-01-05',
-    image:'/venue/turf-top-down-night-clean.webp',
-    imageAlt:'Top-down view of a Club 7 Arena cricket turf at night',
-    readingMinutes:5,
-    related:[{label:'Box cricket in Faridabad',href:'/sports/box-cricket'},{label:'Book a slot',href:'/play?sport=cricket'},{label:'Tournaments',href:'/events/tournament'},{label:'Directions',href:'/location'}],
-    cta:{label:'Check box cricket slots',href:'/play?sport=cricket',text:'Pick a date, see the open start times on both cricket turfs and book online in a few minutes.'},
-    body:[
-      {type:'p',text:'Box cricket takes the parts of cricket people love (batting, bowling and close finishes) and fits them into a short game on an enclosed turf. It is quick to organise, it works with a small group, and nobody spends an afternoon fielding at long-off.'},
-      {type:'p',text:'If your group is new to it, here is how the format usually works and what to expect when you book your first game at Club 7.'},
-      {type:'h2',text:'How box cricket differs from regular cricket'},
-      {type:'ul',items:['It is played on an enclosed turf instead of an open ground, so the ball stays in play more often.','Teams are smaller. At Club 7, box cricket is played 7 vs 7.','Matches are short, so a one- or two-hour booking can fit several games.','Many venues use special scoring for hitting the enclosure, for example limiting or banning sixes over the top.']},
-      {type:'h2',text:'Common house rules'},
-      {type:'p',text:'There is no single official rulebook for box cricket. Each venue and group sets its own rules. Agree on these before the first ball:'},
-      {type:'ul',items:['Overs per innings and the number of overs each bowler can bowl.','What happens when the ball hits the side or roof nets: runs, a dead ball, or out if caught off the net.','Whether every player bats, and whether the last batter can bat alone.','Wides, no-balls and free hits.','The type of ball you will use.']},
-      {type:'p',text:'If you are unsure what the venue allows, ask the Club 7 team when you book.'},
-      {type:'h2',text:'How long to book'},
-      {type:'p',text:'At Club 7, cricket bookings start at one hour and can be extended in 30-minute steps when the calendar shows a continuous free window. Most groups find one to two hours enough for a few matches with a break.'},
-      {type:'p',text:'Turf 1 is used only for cricket. Turf 2 is shared with football, so a football booking on Turf 2 blocks that time for cricket, and the other way round. The calendar shows only the turfs and times that are actually free.'},
-      {type:'h2',text:'Booking your first game online'},
-      {type:'ol',items:['Open the [booking page](/play?sport=cricket) and choose Box Cricket.','Pick a date and how long you want to play, then choose from the available start times. Prices for the selected date, time and turf are shown before you pay.','Add your name, phone number and email.','Optionally add café items to your booking.','Review the total and pay through secure Razorpay checkout. Your slot is held for 15 minutes while you pay, and the booking is confirmed once payment is verified.']},
-      {type:'p',text:'Cancellation terms are published on the booking page: a full refund 48 hours or more before the start, 50% between 24 and 48 hours, and no refund within 24 hours. You can cancel online until the booking starts.'},
-      {type:'h2',text:'Playing late'},
-      {type:'p',text:'The turf and courts at Club 7 are open 24 hours, which makes after-work and late-night games possible. Check the calendar for the times available on your date.'},
-      {type:'h2',text:'Planning something bigger?'},
-      {type:'p',text:'For a league, a group of teams or an office tournament, see [tournaments at Club 7](/events/tournament) or send an enquiry about [corporate sports events](/events/corporate).'},
-    ],
-  },
+  }
 ];
 
-/** Posts whose publish date (IST) has arrived. */
-export function publishedPosts(now:Date=new Date()):BlogPost[] {
+export type PublishedPost=BlogPost&{publishedAt:string;updatedAt:string};
+
+/** True when the post has a publish date and that date (IST) has arrived. */
+export function isLive(post:BlogPost,now:Date=new Date()):post is PublishedPost {
   const today=new Date(now.getTime()+330*60*1000).toISOString().slice(0,10);
-  return posts.filter(post=>post.publishedAt<=today).sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt));
+  return post.publishedAt!==null&&post.updatedAt!==null&&post.publishedAt<=today;
 }
 
-export function getPublishedPost(slug:string,now:Date=new Date()):BlogPost|null {
+/** Posts whose publish date (IST) has arrived, newest first. */
+export function publishedPosts(now:Date=new Date(),source:BlogPost[]=posts):PublishedPost[] {
+  return source.filter((post):post is PublishedPost=>isLive(post,now)).sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt));
+}
+
+export function getPublishedPost(slug:string,now:Date=new Date()):PublishedPost|null {
   return publishedPosts(now).find(post=>post.slug===slug)??null;
 }
 
