@@ -4,7 +4,7 @@ export type ConversionEvent = typeof CONVERSION_EVENTS[number];
 const FORMS = ['birthday','corporate','tournament','academy','coaching','slot','booking','event'] as const;
 export function publicAnalyticsPath(value:string):string|null {
   const path=value.split(/[?#]/)[0];
-  return /^(?:\/(?:play|academy|location|socials)?|\/events(?:\/[a-z0-9-]+)?|\/sports\/(?:box-cricket|football|pickleball))$/.test(path)?path:null;
+  return /^(?:\/(?:play|academy|location|socials)?|\/events(?:\/[a-z0-9-]+)?|\/sports\/(?:box-cricket|football|pickleball)|\/blog(?:\/[a-z0-9-]+)?)$/.test(path)?path:null;
 }
 export function safeConversion(name:unknown,details:unknown={}) {
   if(typeof name!=='string'||!CONVERSION_EVENTS.includes(name as ConversionEvent))return null;

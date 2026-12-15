@@ -6,7 +6,7 @@ import AcademyHero from "@/components/academy/AcademyHero";
 import AcademyProgram from "@/components/academy/AcademyProgram";
 import AcademyTrial from "@/components/academy/AcademyTrial";
 
-export const metadata = pageMetadata({"title": "Cricket Coaching for Kids in Faridabad", "description": "Explore coach-led cricket for kids at Club 7 Arena, Sector 89, Faridabad. Enquire about current batches, session timings and joining details.", "path": "/academy", "image": "/academy/coach-guidance-clean.webp"});
+export const metadata = pageMetadata({"title": "Cricket Academy & Kids’ Coaching in Faridabad", "description": "Coach-led cricket coaching for kids at the Club 7 Arena academy, Sector 89, Faridabad. Enquire about current batches, session timings and joining details.", "path": "/academy", "image": "/academy/coach-guidance-clean.webp"});
 
 export default function AcademyPage() {
   return (
