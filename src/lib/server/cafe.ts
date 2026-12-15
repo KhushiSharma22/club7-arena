@@ -3,6 +3,7 @@ import {getDb} from './db';
 import {ApiError} from './http';
 import {INITIAL_CAFE_MENU} from '../cafe-menu';
 import {CAFE_STATES,type CafeItem,type CafeSummary,type CafeOrder,type CafeSelection} from '../cafe-types';
+import {isCafeServingTime} from '../cafe-schedule';
 function string(value:unknown,label:string,max:number){if(typeof value!=='string'||!value.trim()||value.trim().length>max)throw new ApiError(400,`Enter a valid ${label}.`);return value.trim();}
 function integer(value:unknown,label:string,min:number,max:number){if(typeof value!=='number'||!Number.isSafeInteger(value)||value<min||value>max)throw new ApiError(400,`Invalid ${label}.`);return value;}
 function seed(){const db=getDb();db.transaction(()=>{if(db.prepare("SELECT key FROM settings WHERE key='cafe-menu-seeded'").get())return;const insert=db.prepare('INSERT INTO cafeMenu(id,name,category,diet,pricePaise,sortOrder) VALUES(?,?,?,?,?,?)');INITIAL_CAFE_MENU.forEach((item,i)=>insert.run(randomUUID(),item.name,item.category,item.diet,item.price*100,i));db.prepare("INSERT INTO settings VALUES('cafe-menu-seeded','1',?)").run(Date.now());}).immediate();}
@@ -25,6 +26,7 @@ export function quoteCafe(data:Record<string,unknown>,startsAt:number,endsAt:num
  const selection=cafeSelection(data.cafeItems);if(!selection.length)return null;
  const serveAt=integer(data.cafeServeAt,'café serving time',startsAt,endsAt);
  if(serveAt%900000!==0)throw new ApiError(400,'Choose a café serving time in 15-minute steps.');
+ if(!isCafeServingTime(serveAt))throw new ApiError(400,'Café pre-orders are available daily from 2:00 PM to 11:00 PM IST. Choose a serving time within those hours.');
  const notes=data.cafeNotes??'';if(typeof notes!=='string'||notes.length>500)throw new ApiError(400,'Café notes must be at most 500 characters.');
  const menu=cafeMenu(true);const lines=selection.map(choice=>{const item=menu.find(i=>i.id===choice.itemId);if(!item||!item.available||item.version!==choice.version)throw new ApiError(409,'The café menu changed or an item sold out. Refresh the menu and review your basket.');return {itemId:item.id,name:item.name,category:item.category,quantity:choice.quantity,unitPricePaise:item.pricePaise,totalPaise:item.pricePaise*choice.quantity};});
  return {lines,totalPaise:lines.reduce((sum,line)=>sum+line.totalPaise,0),serveAt,notes:notes.trim(),kitchenStatus:'queued'};
