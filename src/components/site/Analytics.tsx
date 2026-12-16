@@ -18,12 +18,18 @@ export default function Analytics({id,enabled}:{id?:string;enabled:boolean}){
   const pathname=usePathname(),consent=useSyncExternalStore(subscribe,readConsent,serverConsent);
   const [ready,setReady]=useState(false),initialised=useRef(false);
   const valid=enabled&&!!id&&/^G-[A-Z0-9]+$/.test(id)&&!!publicAnalyticsPath(pathname);
+  // Queue the global set + js commands before gtag.js executes. If they arrive after the script loads, the tag sends
+  // its own load-time page_view even with config-level send_page_view:false (verified 2026-12-16 with G-WEQLB7MHRQ).
+  // This effect runs after <Script> inserts the tag but before the browser can execute it.
+  useEffect(()=>{
+    if(!valid||consent!=='granted'||initialised.current)return;
+    send('set',{send_page_view:false});send('js',new Date());initialised.current=true;
+  },[valid,consent]);
   useEffect(()=>{
     if(!valid||!ready||!id)return;
     const flags=window as unknown as Record<string,unknown>;
     flags[`ga-disable-${id}`]=consent!=='granted';
     if(consent!=='granted'){send('consent','update',{analytics_storage:'denied'});return;}
-    if(!initialised.current){send('js',new Date());initialised.current=true;}
     send('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
     const page=publicAnalyticsPath(pathname)!;
     let referrer='';try{referrer=document.referrer?new URL(document.referrer).origin:'';}catch{}
