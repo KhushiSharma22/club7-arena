@@ -18,3 +18,12 @@ export function trackConversion(name:ConversionEvent,details?:{form_type?:string
   const event=safeConversion(name,details);
   if(event)window.dispatchEvent(new CustomEvent('club7:conversion',{detail:event}));
 }
+/**
+ * gtag.js only executes commands pushed to dataLayer as an `arguments` object; plain arrays are silently
+ * ignored (verified 2026-12-16: array pushes produced no /g/collect hits). Wrap every command with this.
+ */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- the parameters only shape the arguments object
+export function gtagCommand(..._command:unknown[]):IArguments {
+  // eslint-disable-next-line prefer-rest-params
+  return arguments;
+}

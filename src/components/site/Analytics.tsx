@@ -2,7 +2,7 @@
 import Script from 'next/script';
 import {useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {usePathname} from 'next/navigation';
-import {publicAnalyticsPath,safeConversion} from '@/lib/analytics';
+import {gtagCommand,publicAnalyticsPath,safeConversion} from '@/lib/analytics';
 
 type Consent='granted'|'denied'|null;
 let memory:Consent|undefined;
@@ -11,7 +11,7 @@ function subscribe(listener:()=>void){const change=()=>{memory=undefined;listene
 function saveConsent(value:Consent){memory=value;try{if(value)localStorage.setItem('club7_analytics_consent',value);else localStorage.removeItem('club7_analytics_consent');}catch{}window.dispatchEvent(new Event('club7:analytics-consent'));}
 const serverConsent=():Consent=>null;
 declare global {interface Window{dataLayer?:unknown[];}}
-function send(...args:unknown[]){window.dataLayer=window.dataLayer||[];window.dataLayer.push(args);}
+function send(...args:unknown[]){window.dataLayer=window.dataLayer||[];window.dataLayer.push(gtagCommand(...args));}
 
 /** Off until the client supplies a GA4 ID and explicitly enables this consent-first integration. */
 export default function Analytics({id,enabled}:{id?:string;enabled:boolean}){
