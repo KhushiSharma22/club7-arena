@@ -71,13 +71,13 @@ export function availableSlots(sport: unknown, date: unknown, duration?: unknown
   expireHolds();
   const day = dateValue(date), game = sportValue(sport);
   const start = Date.parse(`${day}T00:00:00+05:30`);
-  return getDb().prepare(`SELECT ${slotColumns} FROM slots s WHERE s.sport = ? AND s.startsAt >= ? AND s.startsAt < ? AND s.startsAt > ? AND s.state = 'open' AND NOT EXISTS (SELECT 1 FROM bookings b JOIN slots occupied ON occupied.id=b.slotId WHERE b.resourceKey=s.resourceKey AND b.startsAt<s.endsAt AND b.endsAt>s.startsAt AND b.status IN ('pending','confirmed')) ORDER BY s.startsAt, s.resource`).all(game, start, start + 86400000, Date.now()) as Slot[];
+  return getDb().prepare(`SELECT ${slotColumns} FROM slots s WHERE s.sport = ? AND s.startsAt >= ? AND s.startsAt < ? AND s.startsAt > ? AND s.state = 'open' AND NOT EXISTS (SELECT 1 FROM slots closed WHERE closed.resourceKey=s.resourceKey AND closed.state='closed' AND closed.startsAt<s.endsAt AND closed.endsAt>s.startsAt) AND NOT EXISTS (SELECT 1 FROM bookings b JOIN slots occupied ON occupied.id=b.slotId WHERE b.resourceKey=s.resourceKey AND b.startsAt<s.endsAt AND b.endsAt>s.startsAt AND b.status IN ('pending','confirmed')) ORDER BY s.startsAt, s.resource`).all(game, start, start + 86400000, Date.now()) as Slot[];
 }
 export function adminSlots(from: unknown, to: unknown) {
   expireHolds();
   const start = Date.parse(`${dateValue(from)}T00:00:00+05:30`), end = Date.parse(`${dateValue(to)}T00:00:00+05:30`) + 86400000;
   if (end < start || end - start > 91 * 86400000) throw new ApiError(400, "Choose a range of up to 90 days.");
-  return getDb().prepare(`SELECT ${slotColumns}, EXISTS(SELECT 1 FROM bookings b JOIN slots occupied ON occupied.id=b.slotId WHERE b.resourceKey=s.resourceKey AND b.startsAt<s.endsAt AND b.endsAt>s.startsAt AND b.status IN ('pending','confirmed')) as booked FROM slots s WHERE startsAt >= ? AND startsAt < ? ORDER BY startsAt, resource`).all(start, end) as Slot[];
+  return getDb().prepare(`SELECT s.id,s.sport,s.resource,s.startsAt,s.endsAt,s.pricePaise,s.maxPeople,CASE WHEN s.state='closed' OR EXISTS(SELECT 1 FROM slots closed WHERE closed.resourceKey=s.resourceKey AND closed.state='closed' AND closed.startsAt<s.endsAt AND closed.endsAt>s.startsAt) THEN 'closed' ELSE 'open' END as state,s.version, EXISTS(SELECT 1 FROM bookings b JOIN slots occupied ON occupied.id=b.slotId WHERE b.resourceKey=s.resourceKey AND b.startsAt<s.endsAt AND b.endsAt>s.startsAt AND b.status IN ('pending','confirmed')) as booked FROM slots s WHERE startsAt >= ? AND startsAt < ? ORDER BY startsAt, resource`).all(start, end) as Slot[];
 }
 export function updateSlot(data: Record<string, unknown>, adminId: string) {
   expireHolds();
@@ -90,6 +90,10 @@ export function updateSlot(data: Record<string, unknown>, adminId: string) {
     if (data.state !== "open" && data.state !== "closed") throw new ApiError(400, "Invalid slot state.");
     const price = integer(data.pricePaise, "price", 0, 10000000), max = integer(data.maxPeople, "group size", 1, 100);
     db.prepare("UPDATE slots SET state = ?, pricePaise = ?, maxPeople = ?, version = version + 1 WHERE id = ?").run(data.state, price, max, id);
+    // Turf 2 is shared by cricket and football. A staff closure represents
+    // the physical resource being unavailable (including offline bookings),
+    // so close every overlapping published offer for that resource as well.
+    if(data.state === "closed") db.prepare("UPDATE slots SET state='closed', version=version+1 WHERE resourceKey=? AND id<>? AND startsAt<? AND endsAt>? AND state<>'closed'").run(resourceKey(slot.resource), id, slot.endsAt, slot.startsAt);
     audit(adminId, "slot.update", id);
     return { ok: true };
   }).immediate();
@@ -167,6 +171,7 @@ export function updateBooking(data: Record<string, unknown>, adminId: string) {
 function quoteRange(sport:Slot['sport'],resource:string,startsAt:number,duration:number):Slot|undefined{
  if(!Number.isSafeInteger(startsAt)||!Number.isInteger(duration)||duration<(sport==='pickleball'?30:60)||duration>480||duration%30||startsAt%1800000!==0)return;
  const endsAt=startsAt+duration*60000,db=getDb();
+ if(db.prepare("SELECT id FROM slots WHERE resourceKey=? AND state='closed' AND startsAt<? AND endsAt>? LIMIT 1").get(resourceKey(resource),endsAt,startsAt))return;
  const windows=db.prepare("SELECT * FROM slots WHERE sport=? AND resourceKey=? AND startsAt<? AND endsAt>? ORDER BY startsAt").all(sport,resourceKey(resource),endsAt,startsAt) as Slot[];
  let cursor=startsAt,total=0,capacity=100;const parts:unknown[]=[];
  for(const window of windows){if(window.startsAt>cursor||window.state!=='open')return;const end=Math.min(endsAt,window.endsAt);if(end<=cursor)continue;total+=Math.round(window.pricePaise*(end-cursor)/(window.endsAt-window.startsAt));capacity=Math.min(capacity,window.maxPeople);parts.push([window.id,window.version,window.pricePaise,cursor,end]);cursor=end;if(cursor===endsAt)break;}
