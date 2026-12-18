@@ -1,0 +1,90 @@
+/** Club 7 guides (blog). Plain data, no CMS.
+ * Facts used here must exist in the published site or be confirmed by the venue.
+ * Inline links use [label](/internal-path); only internal paths are rendered as links.
+ */
+export type BlogBlock =
+  | {type:'p';text:string}
+  | {type:'h2';text:string}
+  | {type:'ul';items:string[]}
+  | {type:'ol';items:string[]};
+
+export type BlogPost = {
+  slug:string;
+  title:string;          // <title> and H1
+  description:string;    // meta description (<=160 chars)
+  publishedAt:string|null; // ISO date (IST). null = not scheduled yet (set in the release commit); hidden until this date.
+  updatedAt:string|null;
+  image:string;
+  imageAlt:string;
+  readingMinutes:number;
+  related:{label:string;href:string}[];
+  cta:{label:string;href:string;text:string};
+  body:BlogBlock[];
+};
+
+export const posts:BlogPost[] = [
+  {
+    slug:'corporate-sports-day-faridabad',
+    title:'Planning a Corporate Sports Day in Faridabad: An HR Checklist',
+    description:'A practical checklist for planning a corporate sports day in Faridabad: headcount, game formats, timing, food, logistics and the questions to ask a venue.',
+    publishedAt:null, // set to the campaign launch date in the release commit
+    updatedAt:null,
+    image:'/venue/night-aerial-clean.webp',
+    imageAlt:'Aerial view of the Club 7 Arena turfs at night in Sector 89, Faridabad',
+    readingMinutes:5,
+    related:[{label:'Corporate sports events',href:'/events/corporate'},{label:'Box cricket',href:'/sports/box-cricket'},{label:'Football',href:'/sports/football'},{label:'Pickleball',href:'/sports/pickleball'}],
+    cta:{label:'Plan the team day',href:'/events/corporate',text:'Share your preferred date, headcount and sports with Club 7, and the team will discuss formats, timings and café arrangements with you.'},
+    body:[
+      {type:'p',text:'A sports outing can do more for a team than another dinner or a conference-room offsite. Colleagues from different departments end up on the same side, and the conversation carries on after the final whistle. What usually goes wrong is the planning: a format that suits only the regular players, a slot that clashes with shift timings, or food that arrives after half the group has left.'},
+      {type:'p',text:'This checklist walks through the decisions in roughly the order you will need to make them.'},
+      {type:'h2',text:'1. Start with the purpose and the headcount'},
+      {type:'p',text:'Before comparing venues, write down two things.'},
+      {type:'ul',items:['Why you are doing it. A relaxed evening for one team, a cross-department mixer and a competitive inter-team league each need a different format.','How many people will play, and how many will come along to watch. Not everyone wants to bat or chase a football, so plan for spectators and make sure food covers everyone.']},
+      {type:'p',text:'A rough number is enough to start talking to a venue. Firm it up a week before the event.'},
+      {type:'h2',text:'2. Pick formats that work for mixed abilities'},
+      {type:'p',text:'Most office groups mix people who play every week with people who have not played in years. These formats tend to work:'},
+      {type:'ul',items:['Box cricket. Short matches on an enclosed turf keep everyone involved. At Club 7, cricket is played 7 vs 7, and two turfs can host it ([box cricket at Club 7](/sports/box-cricket)).','Football. Fast and easy to rotate players in and out. At Club 7, football is played 7 vs 7 on Turf 2, which is shared with cricket, so plan both sports together if you want them at the same time ([football at Club 7](/sports/football)).','Pickleball. Quick to learn and a good option for colleagues who prefer something less physical ([pickleball at Club 7](/sports/pickleball)).','A mini-league. For bigger groups, short matches with a simple points table keep everyone busy and give the day a natural finish.']},
+      {type:'p',text:'Ask the venue how many sports can run at once for your group and what group size works best. These depend on the date and the spaces available.'},
+      {type:'h2',text:'3. Choose a time people can actually make'},
+      {type:'ul',items:['Weekday evenings suit teams on regular office hours. Many people can come straight from work.','Weekend mornings suit larger groups and families, but compete with personal plans.','Allow for travel time from the office, and think about how people will get home afterwards.']},
+      {type:'p',text:'Club 7’s turf and courts are open 24 hours, so late slots are possible. Available start times for each date are shown in the [booking calendar](/play).'},
+      {type:'h2',text:'4. Sort out food early'},
+      {type:'p',text:'Food is often what people remember. Decide whether you want snacks during play, a meal afterwards, or both, and collect dietary requirements before you confirm numbers.'},
+      {type:'p',text:'Club 7 has an on-site café. Café items can be pre-ordered with a slot booking (pre-orders run daily from 2:00 PM to 11:00 PM IST), and food for larger groups can be discussed with the team when you enquire.'},
+      {type:'h2',text:'5. Cover the logistics'},
+      {type:'ul',items:['Kit and footwear: check what the venue provides and put it in the invite.','Getting there: share the map pin. Club 7 is at Plot 7, Kheri Kala, near Power House, Sector 89, Faridabad ([directions](/location)).','Paperwork: if your finance team needs an invoice in a particular format, ask before you confirm.','Safety: ask people to warm up, keep water close, and name one person to contact on the day.']},
+      {type:'h2',text:'6. Questions to ask any venue'},
+      {type:'ol',items:['Which formats and group sizes can you handle at the same time?','What is included in the price, and what costs extra?','What equipment do you provide?','What are the cancellation and rescheduling terms?','Can food be arranged, and how far ahead do you need numbers?','Where can people who are not playing sit?']},
+      {type:'p',text:'For individual slot bookings, Club 7 publishes its cancellation policy on the booking page: a full refund 48 hours or more before the start, 50% between 24 and 48 hours, and no refund within 24 hours. Group events are confirmed directly with the venue.'},
+      {type:'h2',text:'7. Send a clear invite'},
+      {type:'p',text:'Include the date, start and finish times, the address and map link, what to wear, what is provided, the food plan, and a phone number for the day.'},
+    ],
+  }
+];
+
+export type PublishedPost=BlogPost&{publishedAt:string;updatedAt:string};
+
+/** True when the post has a publish date and that date (IST) has arrived. */
+export function isLive(post:BlogPost,now:Date=new Date()):post is PublishedPost {
+  const today=new Date(now.getTime()+330*60*1000).toISOString().slice(0,10);
+  return post.publishedAt!==null&&post.updatedAt!==null&&post.publishedAt<=today;
+}
+
+/** Posts whose publish date (IST) has arrived, newest first. */
+export function publishedPosts(now:Date=new Date(),source:BlogPost[]=posts):PublishedPost[] {
+  return source.filter((post):post is PublishedPost=>isLive(post,now)).sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt));
+}
+
+export function getPublishedPost(slug:string,now:Date=new Date()):PublishedPost|null {
+  return publishedPosts(now).find(post=>post.slug===slug)??null;
+}
+
+/** Splits text into plain strings and internal links. External or malformed links stay as text. */
+export function inlineParts(text:string):({text:string}|{text:string;href:string})[] {
+  const parts:({text:string}|{text:string;href:string})[]=[];
+  const pattern=/\[([^\]]+)\]\((\/[a-z0-9\-/?=&#]*)\)/gi;
+  let last=0;let match:RegExpExecArray|null;
+  while((match=pattern.exec(text))){if(match.index>last)parts.push({text:text.slice(last,match.index)});parts.push({text:match[1],href:match[2]});last=match.index+match[0].length;}
+  if(last<text.length)parts.push({text:text.slice(last)});
+  return parts;
+}

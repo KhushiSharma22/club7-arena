@@ -4,7 +4,7 @@ export type ConversionEvent = typeof CONVERSION_EVENTS[number];
 const FORMS = ['birthday','corporate','tournament','academy','coaching','slot','booking','event'] as const;
 export function publicAnalyticsPath(value:string):string|null {
   const path=value.split(/[?#]/)[0];
-  return /^(?:\/(?:play|academy|location|socials)?|\/events(?:\/[a-z0-9-]+)?|\/sports\/(?:box-cricket|football|pickleball))$/.test(path)?path:null;
+  return /^(?:\/(?:play|academy|location|socials)?|\/events(?:\/[a-z0-9-]+)?|\/sports\/(?:box-cricket|football|pickleball)|\/blog(?:\/[a-z0-9-]+)?)$/.test(path)?path:null;
 }
 export function safeConversion(name:unknown,details:unknown={}) {
   if(typeof name!=='string'||!CONVERSION_EVENTS.includes(name as ConversionEvent))return null;
@@ -17,4 +17,13 @@ export function trackConversion(name:ConversionEvent,details?:{form_type?:string
   if(typeof window==='undefined')return;
   const event=safeConversion(name,details);
   if(event)window.dispatchEvent(new CustomEvent('club7:conversion',{detail:event}));
+}
+/**
+ * gtag.js only executes commands pushed to dataLayer as an `arguments` object; plain arrays are silently
+ * ignored (verified 2026-12-16: array pushes produced no /g/collect hits). Wrap every command with this.
+ */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- the parameters only shape the arguments object
+export function gtagCommand(..._command:unknown[]):IArguments {
+  // eslint-disable-next-line prefer-rest-params
+  return arguments;
 }

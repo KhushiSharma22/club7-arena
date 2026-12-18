@@ -1,0 +1,76 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {existsSync} from 'node:fs';
+import {join} from 'node:path';
+import {posts,publishedPosts,getPublishedPost,inlineParts,isLive,type BlogPost} from '../src/lib/blog';
+import {sports} from '../src/lib/sports-seo';
+import {publicAnalyticsPath} from '../src/lib/analytics';
+import {venueData} from '../src/lib/seo';
+
+const PUBLIC_ROUTES=/^\/(?:$|play(?:\?sport=(?:cricket|football|pickleball))?$|academy$|location$|socials$|blog(?:\/[a-z0-9-]+)?$|events(?:\/(?:birthday|corporate|tournament))?$|sports\/(?:box-cricket|football|pickleball)$)/;
+
+test('posts have unique slugs, sane metadata and no prices or external links',()=>{
+  assert.equal(new Set(posts.map(p=>p.slug)).size,posts.length);
+  for(const post of posts){
+    assert.match(post.slug,/^[a-z0-9-]+$/);
+    assert.ok(post.title.length<=70,post.title);
+    assert.ok(post.description.length>=70&&post.description.length<=160,post.slug+' description length '+post.description.length);
+    if(post.publishedAt!==null){assert.match(post.publishedAt,/^\d{4}-\d{2}-\d{2}$/);assert.ok(post.updatedAt!==null&&post.updatedAt>=post.publishedAt);}
+    assert.ok(existsSync(join('public',post.image)),'missing image '+post.image);
+    const text=JSON.stringify(post);
+    assert.ok(!/₹\s?\d|Rs\.?\s?\d/.test(text),'no prices in posts');
+    assert.ok(!/aggregateRating|testimonial/i.test(text));
+  }
+});
+
+test('every inline and related link in posts points to a real public route',()=>{
+  for(const post of posts){
+    const hrefs=[...post.related.map(r=>r.href),post.cta.href];
+    for(const block of post.body){const texts='text' in block?[block.text]:block.items;for(const t of texts)for(const part of inlineParts(t))if('href' in part)hrefs.push(part.href);}
+    for(const href of hrefs)assert.match(href,PUBLIC_ROUTES,post.slug+' -> '+href);
+  }
+  for(const sport of Object.values(sports))assert.match(sport.guide.href,PUBLIC_ROUTES);
+  for(const sport of Object.values(sports))assert.ok(sport.guide.href.startsWith('/blog/'));
+});
+
+test('posts stay hidden until scheduled and until their IST publish date',()=>{
+  const base=posts[0];
+  const unscheduled:BlogPost={...base,publishedAt:null,updatedAt:null};
+  const scheduled:BlogPost={...base,slug:'x',publishedAt:'2027-01-05',updatedAt:'2027-01-05'};
+  const before=new Date('2027-01-04T18:00:00Z'); // 23:30 IST on 4 Jan
+  const after=new Date('2027-01-04T18:31:00Z');  // 00:01 IST on 5 Jan
+  assert.equal(isLive(unscheduled,after),false);
+  assert.equal(isLive(scheduled,before),false);
+  assert.equal(isLive(scheduled,after),true);
+  assert.deepEqual(publishedPosts(after,[unscheduled,scheduled]).map(p=>p.slug),['x']);
+});
+
+test('no post is scheduled in the repository before the campaign release commit',()=>{
+  // Dates are set from the actual campaign start in the release commit, never in advance.
+  for(const post of posts)assert.equal(post.publishedAt,null,post.slug);
+  assert.deepEqual(publishedPosts(new Date('2030-01-01T00:00:00Z')),[]);
+  assert.equal(getPublishedPost('corporate-sports-day-faridabad'),null);
+});
+
+test('inline parser only links internal paths',()=>{
+  assert.deepEqual(inlineParts('See [booking](/play) or [x](https://evil.example).'),[{text:'See '},{text:'booking',href:'/play'},{text:' or [x](https://evil.example).'}]);
+});
+
+test('analytics allowlist includes guides; venue data has geo but no ratings or postcode',()=>{
+  assert.equal(publicAnalyticsPath('/blog'),'/blog');
+  assert.equal(publicAnalyticsPath('/blog/box-cricket-rules-faridabad?utm_source=x'),'/blog/box-cricket-rules-faridabad');
+  assert.equal(publicAnalyticsPath('/admin'),null);
+  const json=JSON.stringify(venueData);
+  assert.ok(json.includes('GeoCoordinates'));
+  assert.ok(!json.includes('aggregateRating'));
+  assert.ok(!json.includes('postalCode'));
+});
+
+test('sport pages target their commercial terms with unique titles',()=>{
+  const titles=Object.values(sports).map(s=>s.title);
+  assert.equal(new Set(titles).size,titles.length);
+  assert.match(sports['box-cricket'].title,/Box Cricket.*Cricket Turf.*Faridabad/);
+  assert.match(sports.football.title,/Football Turf in Faridabad/);
+  assert.match(sports.pickleball.title,/Pickleball Court in Faridabad/);
+  for(const s of Object.values(sports))assert.ok(s.description.length<=160,s.name);
+});
