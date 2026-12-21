@@ -56,14 +56,14 @@ test('inline parser only links internal paths',()=>{
   assert.deepEqual(inlineParts('See [booking](/play) or [x](https://evil.example).'),[{text:'See '},{text:'booking',href:'/play'},{text:' or [x](https://evil.example).'}]);
 });
 
-test('analytics allowlist includes guides; venue data has geo but no ratings or postcode',()=>{
+test('analytics allowlist includes guides; venue data has geo and the confirmed postcode but no ratings',()=>{
   assert.equal(publicAnalyticsPath('/blog'),'/blog');
   assert.equal(publicAnalyticsPath('/blog/box-cricket-rules-faridabad?utm_source=x'),'/blog/box-cricket-rules-faridabad');
   assert.equal(publicAnalyticsPath('/admin'),null);
   const json=JSON.stringify(venueData);
   assert.ok(json.includes('GeoCoordinates'));
   assert.ok(!json.includes('aggregateRating'));
-  assert.ok(!json.includes('postalCode'));
+  assert.ok(json.includes('"postalCode":"121002"')); // confirmed by the client 21 Dec 2026
 });
 
 test('sport pages target their commercial terms with unique titles',()=>{

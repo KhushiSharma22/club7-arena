@@ -3,7 +3,7 @@ import type {Metadata} from 'next';
 export const SITE_ORIGIN=BUSINESS.origin;
 export const SITE_NAME=BUSINESS.name;
 export const VENUE_PHONE=BUSINESS.phone;
-export const VENUE_ADDRESS={ '@type':'PostalAddress',streetAddress:BUSINESS.street,addressLocality:BUSINESS.city,addressRegion:BUSINESS.region,addressCountry:BUSINESS.country};
+export const VENUE_ADDRESS={ '@type':'PostalAddress',streetAddress:BUSINESS.street,addressLocality:BUSINESS.city,addressRegion:BUSINESS.region,postalCode:BUSINESS.postalCode,addressCountry:BUSINESS.country};
 export const VENUE_ID=SITE_ORIGIN+'/#venue';
 export function absoluteUrl(path:string){return new URL(path,SITE_ORIGIN).href;}
 export function pageMetadata({title,description,path,image='/venue/night-aerial-clean.webp',noIndex=false,brandSuffix=true}:{title:string;description:string;path:string;image?:string;noIndex?:boolean;brandSuffix?:boolean}):Metadata{
