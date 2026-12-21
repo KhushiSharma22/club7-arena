@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
 import {join} from 'node:path';
-import {posts,publishedPosts,getPublishedPost,inlineParts,isLive,type BlogPost} from '../src/lib/blog';
+import {posts,publishedPosts,hasPublishedPosts,getPublishedPost,inlineParts,isLive,type BlogPost} from '../src/lib/blog';
 import {sports} from '../src/lib/sports-seo';
 import {publicAnalyticsPath} from '../src/lib/analytics';
 import {venueData} from '../src/lib/seo';
@@ -73,4 +73,12 @@ test('sport pages target their commercial terms with unique titles',()=>{
   assert.match(sports.football.title,/Football Turf in Faridabad/);
   assert.match(sports.pickleball.title,/Pickleball Court in Faridabad/);
   for(const s of Object.values(sports))assert.ok(s.description.length<=160,s.name);
+});
+
+test('guides index stays out of the index and footer until a post is live',()=>{
+  const draft=posts.map(post=>({...post,publishedAt:null,updatedAt:null})) as BlogPost[];
+  assert.equal(hasPublishedPosts(new Date('2026-12-21T12:00:00+05:30'),draft),false);
+  const live=posts.map((post,i)=>i===0?{...post,publishedAt:'2026-12-21',updatedAt:'2026-12-21'}:post) as BlogPost[];
+  assert.equal(hasPublishedPosts(new Date('2026-12-21T12:00:00+05:30'),live),true);
+  assert.equal(hasPublishedPosts(new Date('2026-12-20T12:00:00+05:30'),live),false);
 });

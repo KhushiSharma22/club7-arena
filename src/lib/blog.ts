@@ -71,6 +71,11 @@ export function isLive(post:BlogPost,now:Date=new Date()):post is PublishedPost 
 }
 
 /** Posts whose publish date (IST) has arrived, newest first. */
+// The guides index is only worth indexing (and linking) once at least one post is live.
+export function hasPublishedPosts(now:Date=new Date(),source:BlogPost[]=posts):boolean {
+  return publishedPosts(now,source).length>0;
+}
+
 export function publishedPosts(now:Date=new Date(),source:BlogPost[]=posts):PublishedPost[] {
   return source.filter((post):post is PublishedPost=>isLive(post,now)).sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt));
 }

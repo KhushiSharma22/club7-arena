@@ -12,6 +12,7 @@ import SiteHeader from "@/components/site/SiteHeader";
 import WhatsAppFloat from "@/components/site/WhatsAppFloat";
 import "./globals.css";
 import "@/styles/seo.css";
+import {hasPublishedPosts} from '@/lib/blog';
 
 // DISPLAY — condensed, athletic, poster/stadium-signage weight.
 const bebasNeue = Bebas_Neue({
@@ -48,7 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <StructuredData data={venueData}/>
         <PublicChrome><SiteHeader /></PublicChrome>
         <SubmissionProvider enabled={!isClientPreview()}>{children}</SubmissionProvider>
-        <PublicChrome><footer className="site-contact-footer"><div className="site-footer-address"><strong>{BUSINESS.name}</strong><address>{BUSINESS.street},{" "}<br/>{BUSINESS.city}, {BUSINESS.region}</address></div><nav className="site-footer-links" aria-label="Explore the venue"><Link href="/sports/box-cricket">Box cricket</Link><Link href="/sports/football">Football</Link><Link href="/sports/pickleball">Pickleball</Link><Link href="/academy">Cricket coaching</Link><Link href="/events">Events</Link><Link href="/location">Directions & contact</Link><Link href="/blog">Guides</Link></nav><a href={`tel:${BUSINESS.phone}`}>Call us: {BUSINESS.displayPhone}</a><a href={`https://wa.me/${BUSINESS.whatsappNumber}`} target="_blank" rel="noopener noreferrer">WhatsApp: {BUSINESS.displayPhone} ↗</a></footer>
+        <PublicChrome><footer className="site-contact-footer"><div className="site-footer-address"><strong>{BUSINESS.name}</strong><address>{BUSINESS.street},{" "}<br/>{BUSINESS.city}, {BUSINESS.region}</address></div><nav className="site-footer-links" aria-label="Explore the venue"><Link href="/sports/box-cricket">Box cricket</Link><Link href="/sports/football">Football</Link><Link href="/sports/pickleball">Pickleball</Link><Link href="/academy">Cricket coaching</Link><Link href="/events">Events</Link><Link href="/location">Directions & contact</Link>{hasPublishedPosts()&&<Link href="/blog">Guides</Link>}</nav><a href={`tel:${BUSINESS.phone}`}>Call us: {BUSINESS.displayPhone}</a><a href={`https://wa.me/${BUSINESS.whatsappNumber}`} target="_blank" rel="noopener noreferrer">WhatsApp: {BUSINESS.displayPhone} ↗</a></footer>
         <WhatsAppFloat /><AnalyticsGate/></PublicChrome>
       </body>
     </html>

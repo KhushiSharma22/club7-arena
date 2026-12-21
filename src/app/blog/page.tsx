@@ -1,14 +1,17 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import {pageMetadata,breadcrumbs,absoluteUrl,SITE_NAME} from '@/lib/seo';
-import {publishedPosts} from '@/lib/blog';
+import {publishedPosts,hasPublishedPosts} from '@/lib/blog';
 import StructuredData from '@/components/seo/StructuredData';
 import '@/styles/blog.css';
 
 // Posts carry a publish date; render per request so scheduled posts appear on their date without a redeploy.
 export const dynamic='force-dynamic';
 
-export const metadata=pageMetadata({title:'Guides: Box Cricket, Football & Pickleball in Faridabad',description:'Practical guides from Club 7 Arena in Sector 89, Faridabad: booking a turf, box cricket rules, planning team sports days and more.',path:'/blog'});
+const baseMetadata=pageMetadata({title:'Guides: Box Cricket, Football & Pickleball in Faridabad',description:'Practical guides from Club 7 Arena in Sector 89, Faridabad: booking a turf, box cricket rules, planning team sports days and more.',path:'/blog'});
+
+// An empty guides page is thin content: keep it out of the index until the first post is live.
+export function generateMetadata(){return hasPublishedPosts()?baseMetadata:{...baseMetadata,robots:{index:false,follow:true}};}
 
 const dateLabel=(iso:string)=>new Date(iso+'T00:00:00+05:30').toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kolkata'});
 
