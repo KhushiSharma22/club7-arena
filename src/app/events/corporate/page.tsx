@@ -8,7 +8,7 @@ import PeopleMoment from "@/components/events/PeopleMoment";
 import EnquiryForm from "@/components/events/EnquiryForm";
 import EventsClosing from "@/components/events/EventsClosing";
 
-export const metadata = pageMetadata({"title": "Corporate Sports Events & Team Outings in Faridabad", "description": "Bring colleagues together at Club 7 Arena, Sector 89, Faridabad, for cricket, football or pickleball. Enquire about your team outing and café plans.", "path": "/events/corporate", "image": "/corporate/team-day-original.jpg"});
+export const metadata = pageMetadata({"title": "Corporate Sports Events & Team Outings in Faridabad | Club 7", "brandSuffix": false, "description": "Bring colleagues together at Club 7 Arena, Sector 89, Faridabad, for cricket, football or pickleball. Enquire about your team outing and café plans.", "path": "/events/corporate", "image": "/corporate/team-day-original.jpg"});
 
 export default function CorporatePage() {
   return (

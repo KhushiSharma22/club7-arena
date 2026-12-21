@@ -41,7 +41,7 @@ export default function EventsHero({
               <span key={line}>{line}</span>
             ) : (
               <Fragment key={line}>
-                {line}
+                {line}{" "}
                 <br />
               </Fragment>
             )

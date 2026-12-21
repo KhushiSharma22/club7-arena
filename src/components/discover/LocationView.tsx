@@ -17,7 +17,7 @@ export default function LocationView() {
   }
   return (
     <main className="destination-page">
-      <div className="destination-heading"><p className="discover-eyebrow">The way to a good time / Faridabad</p><div><h1>Your next stop.<br /><span>Club 7.</span></h1><p>Leave the everyday behind.<br />We&apos;ll see you under the lights.</p></div></div>
+      <div className="destination-heading"><p className="discover-eyebrow">The way to a good time / Faridabad</p><div><h1>Your next stop.{" "}<br /><span>Club 7.</span></h1><p>Leave the everyday behind.<br />We&apos;ll see you under the lights.</p></div></div>
       <section className="destination-desk" aria-label="Find Club 7">
         <div className="destination-visual">
           <div className="destination-toolbar"><span>SECTOR 89 / FBD</span><div role="group" aria-label="Location view"><button aria-pressed={view === "map"} onClick={() => setView("map")}>Map</button><button aria-pressed={view === "venue"} onClick={() => setView("venue")}>The ground</button></div></div>

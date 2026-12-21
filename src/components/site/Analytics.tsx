@@ -2,7 +2,7 @@
 import Script from 'next/script';
 import {useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {usePathname} from 'next/navigation';
-import {publicAnalyticsPath,safeConversion} from '@/lib/analytics';
+import {campaignQuery,gtagCommand,publicAnalyticsPath,safeConversion} from '@/lib/analytics';
 
 type Consent='granted'|'denied'|null;
 let memory:Consent|undefined;
@@ -11,24 +11,32 @@ function subscribe(listener:()=>void){const change=()=>{memory=undefined;listene
 function saveConsent(value:Consent){memory=value;try{if(value)localStorage.setItem('club7_analytics_consent',value);else localStorage.removeItem('club7_analytics_consent');}catch{}window.dispatchEvent(new Event('club7:analytics-consent'));}
 const serverConsent=():Consent=>null;
 declare global {interface Window{dataLayer?:unknown[];}}
-function send(...args:unknown[]){window.dataLayer=window.dataLayer||[];window.dataLayer.push(args);}
+function send(...args:unknown[]){window.dataLayer=window.dataLayer||[];window.dataLayer.push(gtagCommand(...args));}
 
 /** Off until the client supplies a GA4 ID and explicitly enables this consent-first integration. */
 export default function Analytics({id,enabled}:{id?:string;enabled:boolean}){
   const pathname=usePathname(),consent=useSyncExternalStore(subscribe,readConsent,serverConsent);
   const [ready,setReady]=useState(false),initialised=useRef(false);
   const valid=enabled&&!!id&&/^G-[A-Z0-9]+$/.test(id)&&!!publicAnalyticsPath(pathname);
+  // Queue the global set + js commands before gtag.js executes. If they arrive after the script loads, the tag sends
+  // its own load-time page_view even with config-level send_page_view:false (verified 2026-12-16 with G-WEQLB7MHRQ).
+  // This effect runs after <Script> inserts the tag but before the browser can execute it.
+  useEffect(()=>{
+    if(!valid||consent!=='granted'||initialised.current)return;
+    send('set',{send_page_view:false});send('js',new Date());initialised.current=true;
+  },[valid,consent]);
   useEffect(()=>{
     if(!valid||!ready||!id)return;
     const flags=window as unknown as Record<string,unknown>;
     flags[`ga-disable-${id}`]=consent!=='granted';
     if(consent!=='granted'){send('consent','update',{analytics_storage:'denied'});return;}
-    if(!initialised.current){send('js',new Date());initialised.current=true;}
     send('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
     const page=publicAnalyticsPath(pathname)!;
     let referrer='';try{referrer=document.referrer?new URL(document.referrer).origin:'';}catch{}
-    send('config',id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+page,page_referrer:referrer});
-    send('event','page_view',{page_location:location.origin+page,page_path:page,page_referrer:referrer});
+    // Campaign tags (e.g. the Business Profile link's utm_campaign=gbp) must reach GA4 for attribution; nothing else does.
+    const landing=location.origin+page+campaignQuery(location.search);
+    send('config',id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:landing,page_referrer:referrer});
+    send('event','page_view',{page_location:landing,page_path:page,page_referrer:referrer});
     const conversion=(e:Event)=>{const detail=(e as CustomEvent).detail;const event=safeConversion(detail?.name,detail?.params);if(event)send('event',event.name,{...event.params,page_path:page,page_location:location.origin+page});};
     const click=(e:MouseEvent)=>{const link=e.target instanceof Element?e.target.closest('a'):null;if(!link)return;let url:URL;try{url=new URL(link.href,location.origin);}catch{return;}let name:string|undefined;
       if(url.protocol==='tel:')name='phone_click';
