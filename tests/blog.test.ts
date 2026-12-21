@@ -63,7 +63,7 @@ test('analytics allowlist includes guides; venue data has geo and the confirmed 
   const json=JSON.stringify(venueData);
   assert.ok(json.includes('GeoCoordinates'));
   assert.ok(!json.includes('aggregateRating'));
-  assert.ok(json.includes('"postalCode":"121002"')); // confirmed by the client 21 Dec 2026
+  assert.ok(json.includes('"postalCode":"121014"')); // confirmed by the founder 21 Dec 2026
 });
 
 test('sport pages target their commercial terms with unique titles',()=>{

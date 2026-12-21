@@ -12,7 +12,7 @@ export const BUSINESS = {
   street: 'Plot 7, Kheri Kala, near Power House, Sector 89',
   city: 'Faridabad',
   region: 'Haryana',
-  postalCode: '121002',
+  postalCode: '121014',
   country: 'IN',
   addressText: 'Club 7 Arena, Plot 7, Kheri Kala, near Power House, Sector 89, Faridabad, Haryana',
   placeId: 'ChIJFwpZlX7dDDkR8h-G9Z3kIV8',
