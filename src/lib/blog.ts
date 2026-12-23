@@ -27,8 +27,8 @@ export const posts:BlogPost[] = [
     slug:'corporate-sports-day-faridabad',
     title:'Planning a Corporate Sports Day in Faridabad: An HR Checklist',
     description:'A practical checklist for planning a corporate sports day in Faridabad: headcount, game formats, timing, food, logistics and the questions to ask a venue.',
-    publishedAt:null, // set to the campaign launch date in the release commit
-    updatedAt:null,
+    publishedAt:'2026-12-24', // approved by the client 23 Dec 2026; hidden until this date (IST)
+    updatedAt:'2026-12-24',
     image:'/venue/night-aerial-clean.webp',
     imageAlt:'Aerial view of the Club 7 Arena turfs at night in Sector 89, Faridabad',
     readingMinutes:5,

@@ -45,11 +45,14 @@ test('posts stay hidden until scheduled and until their IST publish date',()=>{
   assert.deepEqual(publishedPosts(after,[unscheduled,scheduled]).map(p=>p.slug),['x']);
 });
 
-test('no post is scheduled in the repository before the campaign release commit',()=>{
-  // Dates are set from the actual campaign start in the release commit, never in advance.
-  for(const post of posts)assert.equal(post.publishedAt,null,post.slug);
-  assert.deepEqual(publishedPosts(new Date('2030-01-01T00:00:00Z')),[]);
-  assert.equal(getPublishedPost('corporate-sports-day-faridabad'),null);
+test('only client-approved posts are scheduled, each on its agreed date',()=>{
+  // Add a line here only when the client has approved the post and its date.
+  const approved:Record<string,string>={'corporate-sports-day-faridabad':'2026-12-24'};
+  for(const post of posts)assert.equal(post.publishedAt,approved[post.slug]??null,post.slug);
+  const dayBefore=new Date('2026-12-23T23:59:00+05:30'),releaseDay=new Date('2026-12-24T00:01:00+05:30');
+  assert.deepEqual(publishedPosts(dayBefore),[]);
+  assert.equal(getPublishedPost('corporate-sports-day-faridabad',dayBefore),null);
+  assert.deepEqual(publishedPosts(releaseDay).map(p=>p.slug),['corporate-sports-day-faridabad']);
 });
 
 test('inline parser only links internal paths',()=>{
