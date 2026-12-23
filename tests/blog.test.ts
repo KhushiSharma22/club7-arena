@@ -67,6 +67,7 @@ test('analytics allowlist includes guides; venue data has geo and the confirmed 
   assert.ok(json.includes('GeoCoordinates'));
   assert.ok(!json.includes('aggregateRating'));
   assert.ok(json.includes('"postalCode":"121014"')); // confirmed by the founder 21 Dec 2026
+  assert.ok(json.includes('"latitude":28.4147933,"longitude":77.3670535')); // entrance pin, confirmed by the founder 23 Dec 2026
 });
 
 test('sport pages target their commercial terms with unique titles',()=>{
