@@ -89,6 +89,7 @@ test('guides index stays out of the index and footer until a post is live',()=>{
 test('booking page intro sits after the booking tool and states the live booking minimums',()=>{
   const page=readFileSync('src/app/play/page.tsx','utf8'),store=readFileSync('src/lib/server/booking-store.ts','utf8');
   assert.ok(page.indexOf('<PlayPageClient')<page.indexOf('<PageContext'));
+  assert.ok(page.indexOf('<PageContext')<page.indexOf('</Suspense>'),'must stream with the booking tool, or it shows first and jumps');
   assert.match(page,/minimum booking of one hour\. Pickleball starts at 30 minutes\./);
   assert.ok(store.includes("sport==='pickleball'?30:60"),'booking minimums changed: update the /play intro');
   assert.ok(!/₹\s?\d|Rs\.?\s?\d/.test(page),'no prices in the intro');
