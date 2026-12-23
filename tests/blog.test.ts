@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {existsSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {posts,publishedPosts,hasPublishedPosts,getPublishedPost,inlineParts,isLive,type BlogPost} from '../src/lib/blog';
 import {sports} from '../src/lib/sports-seo';
@@ -84,4 +84,12 @@ test('guides index stays out of the index and footer until a post is live',()=>{
   const live=posts.map((post,i)=>i===0?{...post,publishedAt:'2026-12-21',updatedAt:'2026-12-21'}:post) as BlogPost[];
   assert.equal(hasPublishedPosts(new Date('2026-12-21T12:00:00+05:30'),live),true);
   assert.equal(hasPublishedPosts(new Date('2026-12-20T12:00:00+05:30'),live),false);
+});
+
+test('booking page intro sits after the booking tool and states the live booking minimums',()=>{
+  const page=readFileSync('src/app/play/page.tsx','utf8'),store=readFileSync('src/lib/server/booking-store.ts','utf8');
+  assert.ok(page.indexOf('<PlayPageClient')<page.indexOf('<PageContext'));
+  assert.match(page,/minimum booking of one hour\. Pickleball starts at 30 minutes\./);
+  assert.ok(store.includes("sport==='pickleball'?30:60"),'booking minimums changed: update the /play intro');
+  assert.ok(!/₹\s?\d|Rs\.?\s?\d/.test(page),'no prices in the intro');
 });
