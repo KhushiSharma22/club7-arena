@@ -1,6 +1,6 @@
 import {INSTAGRAM_PROFILE} from './social-data';
 /** Confirmed venue facts from the client and existing venue/location pages.
- * Postal code, coordinates, legal operator and public email remain owner-confirmation items.
+ * Legal operator and public email remain owner-confirmation items.
  */
 export const BUSINESS = {
   name: 'Club 7 Arena',
@@ -12,12 +12,13 @@ export const BUSINESS = {
   street: 'Plot 7, Kheri Kala, near Power House, Sector 89',
   city: 'Faridabad',
   region: 'Haryana',
+  postalCode: '121014',
   country: 'IN',
   addressText: 'Club 7 Arena, Plot 7, Kheri Kala, near Power House, Sector 89, Faridabad, Haryana',
   placeId: 'ChIJFwpZlX7dDDkR8h-G9Z3kIV8',
-  // Pin of the public Google Business Profile listing (checked 2026-12-15). Postal code stays out until the owner confirms it.
-  latitude: 28.4116763,
-  longitude: 77.3707316,
+  // Public Google Business Profile pin; the founder confirmed on 23 Dec 2026 that it sits on the entrance.
+  latitude: 28.4147933,
+  longitude: 77.3670535,
   maps: 'https://www.google.com/maps/search/?api=1&query=Club%207%20Sector%2089%20Faridabad&query_place_id=ChIJFwpZlX7dDDkR8h-G9Z3kIV8',
   instagram: INSTAGRAM_PROFILE,
   hoursLabel: 'Open 24 hours',

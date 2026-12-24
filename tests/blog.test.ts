@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {existsSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {posts,publishedPosts,hasPublishedPosts,getPublishedPost,inlineParts,isLive,type BlogPost} from '../src/lib/blog';
 import {sports} from '../src/lib/sports-seo';
@@ -45,25 +45,29 @@ test('posts stay hidden until scheduled and until their IST publish date',()=>{
   assert.deepEqual(publishedPosts(after,[unscheduled,scheduled]).map(p=>p.slug),['x']);
 });
 
-test('no post is scheduled in the repository before the campaign release commit',()=>{
-  // Dates are set from the actual campaign start in the release commit, never in advance.
-  for(const post of posts)assert.equal(post.publishedAt,null,post.slug);
-  assert.deepEqual(publishedPosts(new Date('2030-01-01T00:00:00Z')),[]);
-  assert.equal(getPublishedPost('corporate-sports-day-faridabad'),null);
+test('only client-approved posts are scheduled, each on its agreed date',()=>{
+  // Add a line here only when the client has approved the post and its date.
+  const approved:Record<string,string>={'corporate-sports-day-faridabad':'2026-12-24'};
+  for(const post of posts)assert.equal(post.publishedAt,approved[post.slug]??null,post.slug);
+  const dayBefore=new Date('2026-12-23T23:59:00+05:30'),releaseDay=new Date('2026-12-24T00:01:00+05:30');
+  assert.deepEqual(publishedPosts(dayBefore),[]);
+  assert.equal(getPublishedPost('corporate-sports-day-faridabad',dayBefore),null);
+  assert.deepEqual(publishedPosts(releaseDay).map(p=>p.slug),['corporate-sports-day-faridabad']);
 });
 
 test('inline parser only links internal paths',()=>{
   assert.deepEqual(inlineParts('See [booking](/play) or [x](https://evil.example).'),[{text:'See '},{text:'booking',href:'/play'},{text:' or [x](https://evil.example).'}]);
 });
 
-test('analytics allowlist includes guides; venue data has geo but no ratings or postcode',()=>{
+test('analytics allowlist includes guides; venue data has geo and the confirmed postcode but no ratings',()=>{
   assert.equal(publicAnalyticsPath('/blog'),'/blog');
   assert.equal(publicAnalyticsPath('/blog/box-cricket-rules-faridabad?utm_source=x'),'/blog/box-cricket-rules-faridabad');
   assert.equal(publicAnalyticsPath('/admin'),null);
   const json=JSON.stringify(venueData);
   assert.ok(json.includes('GeoCoordinates'));
   assert.ok(!json.includes('aggregateRating'));
-  assert.ok(!json.includes('postalCode'));
+  assert.ok(json.includes('"postalCode":"121014"')); // confirmed by the founder 21 Dec 2026
+  assert.ok(json.includes('"latitude":28.4147933,"longitude":77.3670535')); // entrance pin, confirmed by the founder 23 Dec 2026
 });
 
 test('sport pages target their commercial terms with unique titles',()=>{
@@ -81,4 +85,13 @@ test('guides index stays out of the index and footer until a post is live',()=>{
   const live=posts.map((post,i)=>i===0?{...post,publishedAt:'2026-12-21',updatedAt:'2026-12-21'}:post) as BlogPost[];
   assert.equal(hasPublishedPosts(new Date('2026-12-21T12:00:00+05:30'),live),true);
   assert.equal(hasPublishedPosts(new Date('2026-12-20T12:00:00+05:30'),live),false);
+});
+
+test('booking page intro sits after the booking tool and states the live booking minimums',()=>{
+  const page=readFileSync('src/app/play/page.tsx','utf8'),store=readFileSync('src/lib/server/booking-store.ts','utf8');
+  assert.ok(page.indexOf('<PlayPageClient')<page.indexOf('<PageContext'));
+  assert.ok(page.indexOf('<PageContext')<page.indexOf('</Suspense>'),'must stream with the booking tool, or it shows first and jumps');
+  assert.match(page,/minimum booking of one hour\. Pickleball starts at 30 minutes\./);
+  assert.ok(store.includes("sport==='pickleball'?30:60"),'booking minimums changed: update the /play intro');
+  assert.ok(!/₹\s?\d|Rs\.?\s?\d/.test(page),'no prices in the intro');
 });
