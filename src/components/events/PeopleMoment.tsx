@@ -14,7 +14,7 @@ export default function PeopleMoment() {
       </div>
       <div className="corporate-photo-grid">
         {photos.map((photo) => <figure key={photo.src}>
-          <div className="corporate-photo"><Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 900px) 45vw, 100vw" quality={90} className="object-cover" /></div>
+          <div className="corporate-photo"><Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 900px) 45vw, 100vw" quality={75} className="object-cover" /></div>
           <figcaption><h3>{photo.caption}</h3><p>{photo.detail}</p></figcaption>
         </figure>)}
       </div>
