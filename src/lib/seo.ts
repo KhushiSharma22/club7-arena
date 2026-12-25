@@ -12,7 +12,7 @@ export function pageMetadata({title,description,path,image='/venue/night-aerial-
 }
 export function jsonLd(value:unknown){return JSON.stringify(value).replace(/</g,'\\u003c');}
 export function breadcrumbs(items:{name:string;path:string}[]){return {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:items.map((item,i)=>({'@type':'ListItem',position:i+1,name:item.name,item:absoluteUrl(item.path)}))};}
-export function serviceData(name:string,description:string,path:string){return {'@context':'https://schema.org','@type':'Service','@id':absoluteUrl(path)+'#service',name,description,url:absoluteUrl(path),provider:{'@id':VENUE_ID},areaServed:{'@type':'City',name:'Faridabad'}};}
+export function serviceData(name:string,description:string,path:string,extra:Record<string,unknown>={}){return {'@context':'https://schema.org','@type':'Service','@id':absoluteUrl(path)+'#service',name,description,url:absoluteUrl(path),provider:{'@id':VENUE_ID},areaServed:{'@type':'City',name:'Faridabad'},...extra};}
 export const venueData={
  '@context':'https://schema.org','@graph':[
   {'@type':'WebSite','@id':SITE_ORIGIN+'/#website',url:SITE_ORIGIN+'/',name:SITE_NAME,alternateName:[...BUSINESS.alternateNames],inLanguage:'en-IN',publisher:{'@id':VENUE_ID}},

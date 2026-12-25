@@ -4,7 +4,7 @@ import {useEnquirySubmission,SubmissionResult} from "@/components/site/Submissio
 import { useState } from "react";
 import type { ChangeEvent, FormEvent, InputHTMLAttributes } from "react";
 import { useRevealOnView } from "@/lib/useRevealOnView";
-import { WHATSAPP_HREF, whatsappHref } from "@/lib/constants";
+import { WHATSAPP_HREF, WHATSAPP_MESSAGES, whatsappHref } from "@/lib/constants";
 import { getTodayInKolkata, toISODate } from "@/lib/date-utils";
 
 type Errors = Partial<Record<"name" | "phone" | "headcount" | "email", string>>;
@@ -197,7 +197,7 @@ export default function EnquiryForm({
 
             <div className="border-t border-c7-line/15 pt-6">
               <a
-                href={WHATSAPP_HREF}
+                href={occasion === "Team Day" ? whatsappHref(WHATSAPP_MESSAGES.teamDay) : WHATSAPP_HREF}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-2 font-body text-body-sm font-medium uppercase tracking-[0.08em] text-c7-ink-dim transition-colors hover:text-c7-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-c7-red"
