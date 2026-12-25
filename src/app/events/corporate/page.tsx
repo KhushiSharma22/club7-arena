@@ -19,7 +19,7 @@ export default function CorporatePage() {
         intro="Trade the meeting room for a match. Bring your colleagues together for cricket, football or pickleball—and keep the conversation going at the café."
         primary={{ label: "Plan the team day", href: "#plan" }}
         secondary={{ label: "How it works", href: "#how-it-works" }}
-        image={{ src: "/corporate/team-day-original.jpg", alt: "Colleagues celebrating their corporate cricket day together at Club 7", sizes: "90vw" }}
+        image={{ src: "/corporate/team-day-original.jpg", alt: "Colleagues celebrating their corporate cricket day together at Club 7", sizes: "90vw", quality: 75 }}
         photoLabel="A team day, the Club 7 way."
         captionEyebrow="ON THE TURF / AT CLUB 7"
         captionTitle="Team bonding, minus the trust falls."
