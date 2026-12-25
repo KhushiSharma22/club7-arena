@@ -19,7 +19,7 @@ export default function BirthdayPage() {
         intro="Their favourite people. A game they love. And that big cake-cutting moment. Celebrate a birthday with room to play, cheer and be together."
         primary={{ label: "Plan the birthday", href: "#plan" }}
         secondary={{ label: "See the gallery", href: "#gallery" }}
-        image={{ src: "/birthday/cake-celebration.jpg", alt: "Friends gathered around a sports-themed birthday cake at Club 7" }}
+        image={{ src: "/birthday/cake-celebration.jpg", alt: "Friends gathered around a sports-themed birthday cake at Club 7", quality: 75 }}
         photoLabel="Cake can wait. Match point first."
         captionEyebrow="CLUB 7 / BIRTHDAYS"
         captionTitle="Play first. Cake after."
