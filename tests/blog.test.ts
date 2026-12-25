@@ -47,12 +47,17 @@ test('posts stay hidden until scheduled and until their IST publish date',()=>{
 
 test('only client-approved posts are scheduled, each on its agreed date',()=>{
   // Add a line here only when the client has approved the post and its date.
-  const approved:Record<string,string>={'corporate-sports-day-faridabad':'2026-12-24'};
+  const approved:Record<string,string>={'corporate-sports-day-faridabad':'2026-12-24','box-cricket-rules-faridabad':'2027-01-04'};
   for(const post of posts)assert.equal(post.publishedAt,approved[post.slug]??null,post.slug);
   const dayBefore=new Date('2026-12-23T23:59:00+05:30'),releaseDay=new Date('2026-12-24T00:01:00+05:30');
   assert.deepEqual(publishedPosts(dayBefore),[]);
   assert.equal(getPublishedPost('corporate-sports-day-faridabad',dayBefore),null);
   assert.deepEqual(publishedPosts(releaseDay).map(p=>p.slug),['corporate-sports-day-faridabad']);
+});
+
+test('the box cricket guide opens on 4 January, not before',()=>{
+  assert.equal(getPublishedPost('box-cricket-rules-faridabad',new Date('2027-01-03T23:59:00+05:30')),null);
+  assert.ok(getPublishedPost('box-cricket-rules-faridabad',new Date('2027-01-04T00:01:00+05:30')));
 });
 
 test('inline parser only links internal paths',()=>{
