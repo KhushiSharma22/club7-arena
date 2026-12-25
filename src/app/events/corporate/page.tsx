@@ -15,8 +15,8 @@ export default function CorporatePage() {
   return (
     <main className="events-page corporate-page">
       <EventsHero
-        eyebrow="Corporate sports events / Club 7"
-        lines={["Team outings", "in Faridabad."]}
+        eyebrow="Club 7 Arena / Sector 89"
+        lines={["Corporate Sports Events", "& Team Outings in Faridabad"]}
         intro="Trade the meeting room for a match. Bring your colleagues together for cricket, football or pickleball, with turf, equipment and food included."
         primary={{ label: "Get a customised quote", href: "#plan" }}
         secondary={{ label: "How it works", href: "#how-it-works" }}

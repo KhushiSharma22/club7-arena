@@ -6,14 +6,14 @@ export type Step={title:string;text:string};
 export const ACADEMY={minAge:6,maxAge:18,days:['Monday','Tuesday','Wednesday','Thursday','Friday'],opens:'16:00',closes:'18:30',ages:'6 to 18',timings:'Monday to Friday, 4:00 PM to 6:30 PM',coach:'Kanha Thakur'} as const;
 
 export const academySteps:Step[]=[
+  {title:'Start with a free trial',text:`The academy’s coach is ${ACADEMY.coach}. A free trial session is available, so ask us for a day.`},
   {title:`Ages ${ACADEMY.ages}`,text:'Just starting out or already playing? Tell us your child’s age and experience when you enquire.'},
   {title:'Monday to Friday',text:'Coaching runs from 4:00 PM to 6:30 PM at Club 7 in Sector 89, Faridabad.'},
-  {title:'Start with a free trial',text:`The academy’s coach is ${ACADEMY.coach}. A free trial session is available, so ask us for a day.`},
 ];
 export const academyQuestions:Question[]=[
+  {q:'Is there a free trial session?',a:'Yes, a free trial session is available. Send the enquiry form below or message us on WhatsApp, and the team will confirm a day with you.'},
   {q:'What age can children join the cricket academy?',a:`The academy is for ages ${ACADEMY.ages}. Share your child’s age and cricket experience when you enquire.`},
   {q:'What are the coaching days and timings?',a:`${ACADEMY.timings}. These are the academy’s coaching hours. The venue itself is open 24 hours for turf and court bookings.`},
-  {q:'Is there a free trial session?',a:'Yes, a free trial session is available. Send the enquiry form below or message us on WhatsApp, and the team will confirm a day with you.'},
   {q:'Who is the coach?',a:`The academy’s coach is ${ACADEMY.coach}.`},
   {q:'What are the cricket academy fees?',a:'Contact us for fee details. Send the enquiry form, message us on WhatsApp or call 9911046717.'},
   {q:'What should my child bring?',a:'Children need to bring their own cricket kit. If you don’t have one yet, the academy can provide guidance and help arrange equipment.'},
