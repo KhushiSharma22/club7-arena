@@ -3,6 +3,7 @@ import Script from 'next/script';
 import {useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {usePathname} from 'next/navigation';
 import {campaignQuery,gtagCommand,publicAnalyticsPath,safeConversion} from '@/lib/analytics';
+import {asSport,bookingStep,emptyFunnel,isNewConfirmation,readFunnel,recordStep,saveFunnel} from '@/lib/booking-funnel';
 
 type Consent='granted'|'denied'|null;
 let memory:Consent|undefined;
@@ -37,7 +38,17 @@ export default function Analytics({id,enabled}:{id?:string;enabled:boolean}){
     const landing=location.origin+page+campaignQuery(location.search);
     send('config',id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:landing,page_referrer:referrer});
     send('event','page_view',{page_location:landing,page_path:page,page_referrer:referrer});
-    const conversion=(e:Event)=>{const detail=(e as CustomEvent).detail;const event=safeConversion(detail?.name,detail?.params);if(event)send('event',event.name,{...event.params,page_path:page,page_location:location.origin+page});};
+    const conversion=(e:Event)=>{const detail=(e as CustomEvent).detail;const event=safeConversion(detail?.name,detail?.params);if(!event)return;
+      let params=event.params;
+      if(event.name==='booking_confirmed'){const funnel=readFunnel();if(!isNewConfirmation(funnel,location.hash))return;params=safeConversion(event.name,{sport:funnel.sport})!.params;saveFunnel(emptyFunnel());}
+      send('event',event.name,{...params,page_path:page,page_location:location.origin+page});};
+    // Booking steps: watched on the booking page only, after consent, and never allowed to interfere with the booking.
+    const funnel=(e:Event)=>{try{
+      const step=page==='/play'&&e.target instanceof Element?bookingStep(e.type,e.target):null;if(!step)return;
+      const result=recordStep(readFunnel(),step,asSport(document.querySelector<HTMLSelectElement>('#booking-sport')?.value));saveFunnel(result.state);
+      const event=result.send?safeConversion(step,{sport:result.sport}):null;
+      if(event)send('event',event.name,{...event.params,page_path:page,page_location:location.origin+page});
+    }catch{/* counting must never affect a booking */}};
     const click=(e:MouseEvent)=>{const link=e.target instanceof Element?e.target.closest('a'):null;if(!link)return;let url:URL;try{url=new URL(link.href,location.origin);}catch{return;}let name:string|undefined;
       if(url.protocol==='tel:')name='phone_click';
       else if(['wa.me','api.whatsapp.com'].includes(url.hostname))name='whatsapp_click';
@@ -45,8 +56,8 @@ export default function Analytics({id,enabled}:{id?:string;enabled:boolean}){
       else if(url.origin===location.origin&&url.pathname==='/play')name='booking_click';
       if(name)send('event',name,{page_path:page,page_location:location.origin+page});
     };
-    window.addEventListener('club7:conversion',conversion);document.addEventListener('click',click,true);
-    return()=>{window.removeEventListener('club7:conversion',conversion);document.removeEventListener('click',click,true);};
+    window.addEventListener('club7:conversion',conversion);document.addEventListener('click',click,true);document.addEventListener('click',funnel,true);document.addEventListener('submit',funnel,true);
+    return()=>{window.removeEventListener('club7:conversion',conversion);document.removeEventListener('click',click,true);document.removeEventListener('click',funnel,true);document.removeEventListener('submit',funnel,true);};
   },[valid,ready,id,consent,pathname]);
   if(!valid)return null;
   return <>{consent==='granted'&&<Script id="club7-analytics" src={`https://www.googletagmanager.com/gtag/js?id=${id}`} strategy="afterInteractive" onLoad={()=>setReady(true)} onReady={()=>setReady(true)}/>}{consent===null?<aside className="analytics-consent" aria-label="Optional website analytics"><p>May we use optional analytics to understand visits and booking interactions? We do not send your form details.</p><div><button onClick={()=>saveConsent('granted')}>Allow analytics</button><button onClick={()=>saveConsent('denied')}>Continue without analytics</button></div></aside>:<button className="analytics-settings" onClick={()=>saveConsent(null)}>Analytics preferences</button>}</>;
