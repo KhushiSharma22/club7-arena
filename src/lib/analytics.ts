@@ -1,6 +1,7 @@
 /** Only these anonymous events can cross into the optional analytics adapter. */
-export const CONVERSION_EVENTS = ['booking_click','whatsapp_click','phone_click','directions_click','enquiry_submitted','booking_confirmed'] as const;
+export const CONVERSION_EVENTS = ['booking_click','whatsapp_click','phone_click','directions_click','enquiry_submitted','slot_selected','booking_submitted','payment_attempted','booking_confirmed'] as const;
 export type ConversionEvent = typeof CONVERSION_EVENTS[number];
+const SPORTS = ['cricket','football','pickleball'] as const;
 const FORMS = ['birthday','corporate','tournament','academy','coaching','slot','booking','event'] as const;
 export function publicAnalyticsPath(value:string):string|null {
   const path=value.split(/[?#]/)[0];
@@ -21,8 +22,9 @@ export function safeConversion(name:unknown,details:unknown={}) {
   if(typeof name!=='string'||!CONVERSION_EVENTS.includes(name as ConversionEvent))return null;
   const data=details&&typeof details==='object'?details as Record<string,unknown>:{};
   const form=typeof data.form_type==='string'&&FORMS.includes(data.form_type as typeof FORMS[number])?data.form_type:undefined;
+  const sport=typeof data.sport==='string'&&SPORTS.includes(data.sport as typeof SPORTS[number])?data.sport:undefined;
   // Deliberately discard arbitrary properties: no names, contact details, notes, IDs or URLs.
-  return {name:name as ConversionEvent,params:form?{form_type:form}:{}};
+  return {name:name as ConversionEvent,params:{...(form?{form_type:form}:{}),...(sport?{sport}:{})}};
 }
 export function trackConversion(name:ConversionEvent,details?:{form_type?:string}) {
   if(typeof window==='undefined')return;
