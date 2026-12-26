@@ -148,6 +148,9 @@
 .academy-hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 9%; align-items: center; padding-top: calc(var(--header-height, 90px) + 48px); padding-bottom: 72px; }
 .academy-hero h1 { font-family: var(--font-display); text-transform: uppercase; font-size: clamp(3.5rem, 6.5vw, 6.8rem); line-height: .96; margin-top: 28px; }
 .academy-hero h1 span { color: #b9c7ad; }
+.academy-trial-highlight { display: inline-flex; flex-direction: column; gap: 4px; margin-top: 26px; padding: 14px 20px; border: 1px solid #b9c7ad66; border-left: 4px solid #dc4c51; border-radius: 6px; background: #b9c7ad14; }
+.academy-trial-highlight strong { font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 1.05; text-transform: uppercase; color: #f4efe1; }
+.academy-trial-highlight span { font-size: 13px; color: var(--events-muted); }
 .academy-hero-photo { width: 100%; max-width: 440px; aspect-ratio: 3/4; position: relative; overflow: hidden; border-radius: 7px; justify-self: end; }
 .academy-hero-photo img { object-fit: cover; object-position: 50% 59%; }
 .academy-hero-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 58%, #06110bd9); pointer-events: none; }
