@@ -3,6 +3,7 @@ import Script from 'next/script';
 import {useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {usePathname} from 'next/navigation';
 import {campaignQuery,gtagCommand,publicAnalyticsPath,safeConversion} from '@/lib/analytics';
+import {forgetSource,noteSource,takeSource} from '@/lib/visit-source';
 import {asSport,bookingStep,emptyFunnel,isNewConfirmation,readFunnel,recordStep,saveFunnel} from '@/lib/booking-funnel';
 
 type Consent='granted'|'denied'|null;
@@ -26,6 +27,11 @@ export default function Analytics({id,enabled}:{id?:string;enabled:boolean}){
     if(!valid||consent!=='granted'||initialised.current)return;
     send('set',{send_page_view:false});send('js',new Date());initialised.current=true;
   },[valid,consent]);
+  // Until the question is answered, only remember in this tab where the visit came from. Nothing is sent. A "no" deletes it.
+  useEffect(()=>{
+    const answer=readConsent();   // the stored answer: during start-up `consent` is still null for everyone
+    if(answer==='denied')forgetSource();else if(valid&&answer===null)noteSource();
+  },[valid,consent,pathname]);
   useEffect(()=>{
     if(!valid||!ready||!id)return;
     const flags=window as unknown as Record<string,unknown>;
@@ -35,7 +41,9 @@ export default function Analytics({id,enabled}:{id?:string;enabled:boolean}){
     const page=publicAnalyticsPath(pathname)!;
     let referrer='';try{referrer=document.referrer?new URL(document.referrer).origin:'';}catch{}
     // Campaign tags (e.g. the Business Profile link's utm_campaign=gbp) must reach GA4 for attribution; nothing else does.
-    const landing=location.origin+page+campaignQuery(location.search);
+    // First page view after "Allow": use the remembered source, because a Book link may have replaced it with our own address.
+    const source=takeSource();if(source)referrer=source.from;
+    const landing=location.origin+page+(source?.tags||campaignQuery(location.search));
     send('config',id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:landing,page_referrer:referrer});
     send('event','page_view',{page_location:landing,page_path:page,page_referrer:referrer});
     const conversion=(e:Event)=>{const detail=(e as CustomEvent).detail;const event=safeConversion(detail?.name,detail?.params);if(!event)return;
