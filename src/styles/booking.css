@@ -134,3 +134,6 @@
  .booking-total { align-items: flex-start; gap: 12px; }
  .booking-total strong { font-size: 27px; }
 }
+.booking-policy-line { margin: 16px 0 24px; font-size: 13px; line-height: 1.6; color: #d9ddce; }
+.booking-policy-line a { text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+#booking-policy-title { scroll-margin-top: calc(var(--header-height, 80px) + 20px); }
