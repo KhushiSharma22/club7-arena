@@ -2,7 +2,7 @@
 import Script from 'next/script';
 import {useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {usePathname} from 'next/navigation';
-import {campaignQuery,gtagCommand,publicAnalyticsPath,safeConversion} from '@/lib/analytics';
+import {campaignQuery,gtagCommand,isBookingClick,publicAnalyticsPath,safeConversion} from '@/lib/analytics';
 import {forgetSource,noteSource,takeSource} from '@/lib/visit-source';
 import {asSport,bookingStep,emptyFunnel,isNewConfirmation,readFunnel,recordStep,saveFunnel} from '@/lib/booking-funnel';
 
@@ -61,7 +61,7 @@ export default function Analytics({id,enabled}:{id?:string;enabled:boolean}){
       if(url.protocol==='tel:')name='phone_click';
       else if(['wa.me','api.whatsapp.com'].includes(url.hostname))name='whatsapp_click';
       else if(['www.google.com','maps.google.com','maps.app.goo.gl'].includes(url.hostname)&&(url.pathname.startsWith('/maps')||url.hostname==='maps.app.goo.gl'))name='directions_click';
-      else if(url.origin===location.origin&&url.pathname==='/play')name='booking_click';
+      else if(isBookingClick(url,location.origin,page))name='booking_click';
       if(name)send('event',name,{page_path:page,page_location:location.origin+page});
     };
     window.addEventListener('club7:conversion',conversion);document.addEventListener('click',click,true);document.addEventListener('click',funnel,true);document.addEventListener('submit',funnel,true);
