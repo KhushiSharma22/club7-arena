@@ -6,7 +6,7 @@ import HowItWorks from "@/components/events/HowItWorks";
 import TournamentForm from "@/components/events/TournamentForm";
 import EventsClosing from "@/components/events/EventsClosing";
 
-export const metadata = pageMetadata({"title": "Cricket & Football Tournaments in Faridabad", "description": "Enquire about cricket, football and pickleball tournaments at Club 7 Arena, Sector 89, Faridabad. Share your team details for upcoming event information.", "path": "/events/tournament"});
+export const metadata = pageMetadata({"title": "Box Cricket & Football Tournaments in Faridabad", "description": "Box cricket, football and pickleball tournaments at Club 7 Arena, Sector 89, Faridabad. Register your team or ask about hosting your own tournament.", "path": "/events/tournament"});
 
 const STEPS = [
   { number: "01", title: "Register your team", text: "Tell us your team name and captain, then choose a sport. The team size is set by Club 7." },
@@ -39,6 +39,6 @@ export default function TournamentPage() {
         planLabel="Register Your Team"
         tagLine="Box Cricket / Football / Pickleball"
       />
-    <PageContext title="Organise a tournament at Club 7" paragraphs={["Bring your cricket or football group to Club 7 Arena in Sector 89, Faridabad. Share the sport, preferred date and team requirements when enquiring about a competition.", "For a listed tournament, check its event page for the actual date, entry information and players per team before registering. Team formats are managed by the organiser."]} path="/events/tournament" label="Organise a tournament at Club 7" service="Organise a tournament at Club 7" links={[{label:"Sports & booking",href:"/play"},{label:"Box cricket in Faridabad",href:"/sports/box-cricket"},{label:"Football turf",href:"/sports/football"},{label:"Directions & contact",href:"/location"},{label:"All events",href:"/events"}]}/></main>
+    <PageContext title="Organise a tournament at Club 7" paragraphs={["Bring your cricket or football group to Club 7 Arena in Sector 89, Faridabad. Share the sport, preferred date and team requirements when enquiring about a competition.", "Box cricket at Club 7 is played 7 vs 7. Both turfs are 120 ft long and 60 ft wide, with nets 40 ft high and floodlights, so cricket matches can run on two turfs and continue after dark when the slots are free.", "Parking, washrooms, drinking water, seating and an on-site café are available at the venue. For a company tournament, the team can also arrange umpires, banners and trophies.", "For a listed tournament, check its event page for the actual date, entry information and players per team before registering. Team formats are managed by the organiser."]} path="/events/tournament" label="Organise a tournament at Club 7" service="Organise a tournament at Club 7" links={[{label:"Sports & booking",href:"/play"},{label:"Box cricket in Faridabad",href:"/sports/box-cricket"},{label:"Football turf",href:"/sports/football"},{label:"Corporate sports events",href:"/events/corporate"},{label:"Directions & contact",href:"/location"},{label:"All events",href:"/events"}]}/></main>
   );
 }
