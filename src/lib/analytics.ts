@@ -18,6 +18,8 @@ export function campaignQuery(search:string):string {
   const query=kept.toString();
   return query?`?${query}`:'';
 }
+/** A Book click leads to the booking page. Links that only move around inside that page (steps, policy) are not Book clicks. */
+export function isBookingClick(url:Pick<URL,'origin'|'pathname'>,origin:string,page:string):boolean {return url.origin===origin&&url.pathname==='/play'&&page!=='/play';}
 export function safeConversion(name:unknown,details:unknown={}) {
   if(typeof name!=='string'||!CONVERSION_EVENTS.includes(name as ConversionEvent))return null;
   const data=details&&typeof details==='object'?details as Record<string,unknown>:{};

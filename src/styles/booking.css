@@ -137,3 +137,32 @@
 .booking-policy-line { margin: 16px 0 24px; font-size: 13px; line-height: 1.6; color: #d9ddce; }
 .booking-policy-line a { text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 #booking-policy-title { scroll-margin-top: calc(var(--header-height, 80px) + 20px); }
+
+/* Phones: sport, date and the first free slots come first. Spacing only; every tap area stays at least 44px high. */
+@media (max-width: 759px) {
+ .booking-page { padding-top: calc(var(--header-height, 68px) + 14px); }
+ .booking-heading h1 { font-size: clamp(22px, 6.3vw, 30px); margin-top: 6px; }
+ .booking-heading > span { font-size: 13px; line-height: 1.5; margin-top: 6px; }
+ .booking-policy-line { font-size: 12.5px; line-height: 1.5; margin: 8px 0 12px; }
+ .booking-page .booking-layout { margin-top: 0; gap: 12px; }
+ .booking-progress { margin-bottom: 0; }
+ .booking-progress a { min-height: 44px; flex-direction: row; gap: 5px; }
+ .booking-step:first-child { padding-top: 14px; }
+ .booking-step:first-child .booking-step-title { margin-bottom: 10px; }
+ .booking-step:first-child .booking-step-title h2 { font-size: 19px; }
+ .booking-step:first-child .booking-step-title p { margin-top: 2px; }
+ .booking-step:first-child .booking-label { margin-bottom: 6px; }
+ .booking-step:first-child .booking-payment-note { margin-top: 6px; line-height: 1.5; text-align: left; color: #b3b8ab; }
+ .booking-page .booking-step .booking-date-heading { flex-direction: row; align-items: center; margin-block: 12px 8px; }
+ .booking-page .booking-step .booking-date-heading input { width: auto; flex: 0 1 200px; }
+ .booking-page .booking-step .booking-date-heading .booking-label { margin: 0; }
+ .booking-days { margin-bottom: 12px; }
+ .booking-page .booking-days button { min-height: 52px; padding-block: 6px; gap: 3px; }
+ .booking-time-heading { margin-block: 14px 8px; }
+}
+
+/* The policy and refund boxes on the light receipt were dark text on a dark box. */
+.booking-receipt .cafe-basket { background: #f5f2e9; color: #243626; border-color: #c7ccbe; }
+.booking-receipt .cafe-basket h3 { color: #182d20; font-size: 18px; margin: 0 0 8px; }
+.booking-receipt .cafe-basket p { color: #40513e; font-size: 14px; line-height: 1.65; }
+.booking-receipt .cafe-basket .cafe-basket-line { border-color: #d4d8ca; }
