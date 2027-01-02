@@ -100,7 +100,7 @@ export default function BookingFlow({ activeId, onSelect }: { activeId: PlaySpor
   </>;
   return (
     <main className="booking-page" id="book-enquiry">
-      <header className="booking-heading"><p>CLUB 7 / BOOK A SLOT</p><h1>Book your game in Faridabad.</h1><span>Choose a slot, add your details and complete secure checkout.</span></header>
+      <header className="booking-heading"><p>CLUB 7 / BOOK A SLOT</p><h1>Book your game at Club 7, Faridabad.</h1><span>Choose a slot, add your details and complete secure checkout.</span></header>
       <p className="booking-policy-line"><strong>Cancelling:</strong> 48 hours or more before start, full refund. 24 to under 48 hours, 50% refund. Less than 24 hours, no refund. <a href="#booking-policy-title">Full policy</a></p>
       {receipt ? <><PaymentReceipt initial={receipt} onUpdate={next=>{setReceipt(next);try{sessionStorage.setItem("club7_checkout",JSON.stringify(next));}catch{}}} onDone={()=>{setReceipt(null);setCart([]);setCafeNotes("");setNotice("");setRefresh(v=>v+1);try{sessionStorage.removeItem("club7_checkout");if(window.location.hash.includes("booking="))window.history.replaceState(null,"",window.location.pathname+window.location.search);}catch{}}}/>{terms}</> : linkLoading ? <><p className="booking-notice" role="status">Opening your booking…</p>{terms}</> : <>
       {notice&&<p className="booking-notice" role="alert">{notice}</p>}<form className="booking-layout" onSubmit={submit}>
